@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Cybersecurity and Zero Trust Engineering — Nguyen Van Kien | Kien Tech Publishing</title>
+  <style>
+:root {
+  --navy: #0f1f38;
+  --navy-light: #1a3358;
+  --slate: #334155;
+  --muted: #64748b;
+  --ivory: #f8f7f3;
+  --card: #ffffff;
+  --border: #dce2ec;
+  --accent: #1d4ed8;
+  --gold: #9a6b16;
+  --gold-bg: #fef9ec;
+  --green-bg: #ecfdf5;
+  --green-border: #10b981;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: #1e293b;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  background: var(--navy);
+  color: #f8fafc;
+  border-bottom: 3px solid #c99b3b;
+}
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.brand-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+.brand-sub {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.nav-links a:hover { color: #fde68a; text-decoration: none; }
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+.hero {
+  background: linear-gradient(135deg, #0f1f38 0%, #1d3557 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 38px 36px;
+  margin-bottom: 32px;
+  box-shadow: 0 10px 28px rgba(15, 31, 56, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(201, 155, 59, 0.22);
+  border: 1px solid #d4af37;
+  color: #fde68a;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.05rem;
+  margin: 0 0 12px 0;
+  line-height: 1.28;
+}
+.hero p {
+  margin: 0;
+  color: #dbeafe;
+  max-width: 820px;
+  font-size: 1.02rem;
+}
+.verify-banner {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 5px solid #16a34a;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-bottom: 34px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.verify-banner h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.12rem;
+  color: #14532d;
+}
+.verify-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px 24px;
+  font-size: 0.92rem;
+}
+.verify-item strong { color: #0f172a; }
+.section-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  color: var(--navy);
+  margin: 0 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+.book-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 28px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+@media (max-width: 760px) {
+  .book-card { grid-template-columns: 1fr; }
+  .book-cover-wrap { max-width: 220px; }
+}
+.book-cover-wrap img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+}
+.lang-pill {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  margin-bottom: 8px;
+}
+.book-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.42rem;
+  margin: 4px 0 6px 0;
+  color: var(--navy);
+}
+.book-subtitle {
+  font-size: 1rem;
+  color: var(--slate);
+  font-weight: 500;
+  margin: 0 0 14px 0;
+}
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 12px 0 18px 0;
+}
+.meta-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.meta-table td:first-child {
+  width: 190px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none !important;
+}
+.btn-primary {
+  background: var(--navy);
+  color: #ffffff;
+}
+.btn-primary:hover { background: var(--navy-light); }
+.btn-outline {
+  background: #ffffff;
+  color: var(--navy);
+  border: 1px solid #94a3b8;
+}
+.btn-outline:hover { background: #f1f5f9; }
+.sample-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 40px;
+  margin-top: 26px;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.75;
+}
+@media (max-width: 760px) {
+  .sample-box { padding: 20px 18px; }
+}
+.sample-box h1, .sample-box h2, .sample-box h3, .sample-box h4 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--navy);
+}
+.sample-box h1 {
+  font-size: 1.55rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+  margin-top: 32px;
+}
+.sample-box h2 { font-size: 1.24rem; margin-top: 26px; color: #1e3a8a; }
+.sample-box pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px 16px;
+  border-radius: 7px;
+  overflow-x: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.sample-box code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88em;
+  background: #f1f5f9;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.sample-box pre code { background: transparent; padding: 0; color: inherit; }
+.sample-box table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+}
+.sample-box th, .sample-box td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.sample-box th { background: #f1f5f9; color: var(--navy); }
+.sample-box blockquote {
+  margin: 16px 0;
+  padding: 12px 18px;
+  background: #f0f9ff;
+  border-left: 4px solid #0284c7;
+}
+.sample-box img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin: 12px auto;
+  display: block;
+}
+.sample-figure { margin: 22px 0; text-align: center; }
+.figcaption, figcaption {
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+  margin-top: 6px;
+}
+.toc-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 26px 30px;
+  margin-top: 24px;
+}
+.toc-part-label {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 18px 0 6px 0;
+}
+.toc-ch-item {
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 0.94rem;
+}
+.purchase-callout {
+  background: var(--gold-bg);
+  border: 1px solid #eab308;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-top: 28px;
+}
+footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  padding: 30px 24px;
+  font-size: 0.88rem;
+}
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+code.hash {
+  font-family: Consolas, monospace;
+  font-size: 0.8rem;
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  word-break: break-all;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <div class="brand-title">KIEN TECH PUBLISHING</div>
+      <div class="brand-sub">Official Academic &amp; Engineering Monograph Imprint of Nguyen Van Kien (Nguyễn Văn Kiên)</div>
+    </div>
+    <nav class="nav-links">
+      <a href="../index.html">Catalog</a>
+      <a href="../books/modern-cybersecurity-and-zero-trust-engineering.html">Cybersecurity (EN)</a>
+      <a href="../books/an-ninh-mang-va-bao-mat-he-thong-hien-dai.html">An Ninh Mạng (VI)</a>
+      <a href="../books/thiet-ke-he-thong-phan-tan-chiu-tai-lon.html">System Design (VI)</a>
+      <a href="../verification.html">Rights &amp; Ownership Verification</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div style="margin-bottom:16px;font-size:0.9rem;">
+    <a href="../index.html">← Back to Kien Tech Publishing Catalog</a>
+  </div>
+
+  <div class="book-card">
+    <div class="book-cover-wrap">
+      <img src="../assets/cover_cybersecurity_en.jpg" alt="Modern Cybersecurity and Zero Trust Engineering Front Cover"/>
+    </div>
+    <div>
+      <span class="lang-pill">International English Edition (English)</span>
+      <h3>Modern Cybersecurity and Zero Trust Engineering</h3>
+      <div class="book-subtitle">Enterprise Network, Cloud-Native, AI and Cryptographic Defense Architecture</div>
+      <p>Authoritative 14-chapter English reference for enterprise security architects, DevSecOps engineers, and SOC defenders. Unites low-level packet and OS hardening mechanics with NIST SP 800-207 Zero Trust control planes, DPoP/mTLS workload identity, eBPF Kubernetes confinement, MCP/RAG AI agent sandboxing, hybrid ML-KEM TLS 1.3 migration, and global NIS2/CRA/GDPR/SEC compliance.</p>
+      <table class="meta-table">
+        <tr><td>Author &amp; Copyright Holder</td><td><strong>Nguyen Van Kien</strong> (Legal Owner: Nguyen Van Kien / Nguyễn Văn Kiên)</td></tr>
+        <tr><td>Publisher Imprint</td><td><strong>Kien Tech Publishing</strong> (Sole-Proprietor Imprint of Nguyen Van Kien)</td></tr>
+        <tr><td>Catalog Identifier</td><td><strong>GGKEY:0UNWR0PJ8BA</strong></td></tr>
+        <tr><td>Publication Date</td><td>December 11, 2026</td></tr>
+        <tr><td>Extent &amp; Format</td><td>105,400 words (approx. 439 print-equivalent pages) — Reflowable EPUB 3.0</td></tr>
+        <tr><td>Digital List Price</td><td><strong>$14.99 USD</strong></td></tr>
+        <tr><td>Edition Relationship</td><td>International English sister edition; officially cross-linked to Vietnamese Edition <a href="an-ninh-mang-va-bao-mat-he-thong-hien-dai.html">GGKEY:QK9BQWZ35KC</a></td></tr>
+        <tr><td>Master EPUB SHA-256</td><td><code class="hash">5abaa0cc5e1a1e51d3b3be4134003009a758a8f05c66144f95833eb650181726</code> (Modern_Cybersecurity_Zero_Trust_AI_Defense_2026_2027.epub)</td></tr>
+      </table>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#online-sample">Read Official Free Sample Chapters</a>
+        <a class="btn btn-outline" href="mailto:ngay29t9@gmail.com?subject=Purchase%20Inquiry%20-%20GGKEY:0UNWR0PJ8BA">Direct Institutional / Reader Purchase ($14.99 USD)</a>
+        <a class="btn btn-outline" href="../verification.html">View Copyright &amp; Ownership Certificate</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toc-card">
+    <h2 class="section-heading" style="margin-bottom:12px;">Complete 14-Chapter Table of Contents (105,400 Words)</h2>
+    <div class="toc-ch-item"><strong>Preface, How to Use This Book &amp; Legal Disclaimer</strong> <span style="color:#64748b;font-size:0.84rem;">(2,284 words)</span> <span style="color:#16a34a;font-weight:700;font-size:0.8rem;">[FREE ONLINE SAMPLE BELOW]</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">1. Why 2026–2027 Transformed Security Engineering Forever • 2. Target Audience, Prerequisites &amp; Five-Part Architectural Roadmap • 3. Typographical Conventions &amp; Isolated Lab Topology • 4. Authorized Security Testing &amp; Legal Compliance Covenant</div></div><div class="toc-part-label">PART I — SECURITY ARCHITECTURE FOUNDATIONS &amp; ATTACK SURFACE ENGINEERING</div><div class="toc-ch-item"><strong>CHAPTER 1: MODERN SECURITY ARCHITECTURE, ZERO TRUST (NIST SP 800-207) &amp; ATTACK SURFACE MANAGEMENT</strong> <span style="color:#64748b;font-size:0.84rem;">(6,262 words)</span> <span style="color:#16a34a;font-weight:700;font-size:0.8rem;">[FREE ONLINE SAMPLE BELOW]</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">1.1. The Extended Six-Pillar Security Model &amp; Seven-Layer Defense-in-Depth • 1.2. Zero Trust Architecture (NIST SP 800-207) &amp; Continuous Access Evaluation • 1.3. Governance &amp; Adversary Modeling: NIST CSF 2.0, MITRE ATT&amp;CK &amp; the Pyramid of Pain • 1.4. External Attack Surface Management (EASM), Secretless OIDC &amp; PTES Governance (+2 sections)</div></div><div class="toc-ch-item"><strong>CHAPTER 2: TCP/IP &amp; IPV6 INTERNALS, AUTHORIZED NETWORK DISCOVERY &amp; INFRASTRUCTURE SERVICE HARDENING</strong> <span style="color:#64748b;font-size:0.84rem;">(6,287 words)</span> <span style="color:#16a34a;font-weight:700;font-size:0.8rem;">[FREE ONLINE SAMPLE BELOW]</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">2.1. Protocol Encapsulation, MTU Dynamics &amp; Dual-Stack IPv4/IPv6 Attack Surfaces • 2.2. TCP State-Machine Mechanics, Authorized Discovery &amp; NDR Detection Engineering • 2.3. Hardening Core Enterprise Infrastructure Services • Chapter 2 Executive Summary &amp; Production Defense Checklist (+1 sections)</div></div><div class="toc-ch-item"><strong>CHAPTER 3: NEXT-GENERATION VULNERABILITY MANAGEMENT — CVSS V4.0, EPSS, CISA KEV &amp; SOFTWARE BILL OF MATERIALS (SBOM)</strong> <span style="color:#64748b;font-size:0.84rem;">(6,052 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">3.1. The Scale Crisis in Legacy Patching &amp; CVSS v4.0 Architectural Evolution • 3.2. Risk-Based Prioritization Pipeline: Uniting FIRST EPSS, CISA KEV &amp; Asset Context • 3.3. Discovery Architecture: Authenticated, Unauthenticated &amp; Agentless Cloud Posture • 3.4. Software Supply Chain Transparency: CycloneDX 1.6 SBOM, CBOM &amp; OpenVEX Pipelines (+3 sections)</div></div><div class="toc-part-label">PART II — IDENTITY, OPERATING SYSTEM HARDENING &amp; MALWARE DEFENSE</div><div class="toc-ch-item"><strong>CHAPTER 4: PHISHING-RESISTANT IDENTITY (PASSKEYS / FIDO2) &amp; WINDOWS, LINUX AND ACTIVE DIRECTORY HARDENING</strong> <span style="color:#64748b;font-size:0.84rem;">(6,429 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">4.1. Phishing-Resistant Identity Engineering: WebAuthn / Passkeys (FIDO2) &amp; Argon2id • 4.2. Windows 11 &amp; Windows Server 2025 Silicon-to-OS Hardening • 4.3. Enterprise Linux Hardening: CIS Baselines, MAC &amp; systemd Sandboxing • 4.4. Active Directory &amp; Hybrid Microsoft Entra ID Attack-Path Defense (+2 sections)</div></div><div class="toc-ch-item"><strong>CHAPTER 5: MODERN MALWARE, INFOSTEALERS &amp; RANSOMWARE — YARA, SIGMA, EDR/XDR &amp; IMMUTABLE 3-2-1-1-0 RECOVERY</strong> <span style="color:#64748b;font-size:0.84rem;">(6,466 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">5.1. The 2026–2027 Threat Architecture: Infostealers, LOTL &amp; Multi-Extortion Ransomware • 5.2. Contained Malware Triage: Sandbox Architecture, PE/ELF Internals &amp; Entropy • 5.3. Detection-as-Code: Authoring Production YARA &amp; Sigma Pipelines • 5.4. EDR / XDR Kernel Telemetry Architecture vs. Evasion Techniques (+3 sections)</div></div><div class="toc-ch-item"><strong>CHAPTER 6: INTERNAL NETWORK SECURITY, AITM SESSION HIJACKING DEFENSE (DPOP / DBSC), NGFW &amp; NDR</strong> <span style="color:#64748b;font-size:0.84rem;">(7,241 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">6.1. Layer 2 Data-Link Threats and Enterprise Switch Hardening • 6.2. Dissecting Adversary-in-the-Middle (AiTM) Reverse-Proxy Phishing and Session Token Theft • 6.3. Cryptographic Token Binding: FIDO2, RFC 9449 DPoP, mTLS, W3C DBSC, and Continuous Access Evaluation • 6.4. Next-Generation Firewalls, Micro-Segmentation, NDR Encrypted Traffic Analysis, and Active Deception (+2 sections)</div></div><div class="toc-part-label">PART III — HUMAN-LAYER DEEPFAKE DEFENSE, ANTI-DDOS &amp; APPLICATION / API SECURITY</div><div class="toc-ch-item"><strong>CHAPTER 7: DEFENDING AGAINST AI VOICE/VIDEO DEEPFAKES, EMAIL SPOOFING (DMARC) &amp; HTTP/2-HTTP/3 DDOS ATTACKS</strong> <span style="color:#64748b;font-size:0.84rem;">(7,169 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">7.1. Cognitive Attacks in the Generative AI Era: Real-Time Deepfakes, BEC, and C2PA Provenance • 7.2. End-to-End Email Authentication Engineering: SPF, DKIM, DMARC, ARC, MTA-STS &amp; BIMI • 7.3. Dissecting Volumetric, Protocol, and Multiplexed HTTP/2–HTTP/3 DDoS Attacks • 7.4. Resilient Edge Defense Architecture: Anycast CDN/WAAP, Origin Cloaking, Nginx, and Envoy Circuit Breakers (+2 sections)</div></div><div class="toc-ch-item"><strong>CHAPTER 8: MODERN WEB &amp; API SECURITY — OWASP TOP 10 (2025–2026), OAUTH 2.1, BOLA &amp; SSRF DEFENSE</strong> <span style="color:#64748b;font-size:0.84rem;">(7,497 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">8.1. Multi-Layer Web &amp; API Defense-in-Depth Architecture • 8.2. Architectural Engineering Across the OWASP Web &amp; API Top 10 (2025–2026) • 8.3. OAuth 2.1 + PKCE, JWT Validation Pitfalls, GraphQL Cost Governance, and Supply-Chain Hygiene • Chapter 8 Executive Summary &amp; Production Defense Checklist (+1 sections)</div></div><div class="toc-ch-item"><strong>CHAPTER 9: ERADICATING SQL, NOSQL &amp; ORM INJECTION — PARAMETERIZATION, AST VALIDATION &amp; LEAST-PRIVILEGE DATA ACCESS</strong> <span style="color:#64748b;font-size:0.84rem;">(6,915 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">9.1. Root Cause of Query Injection: Control/Data Plane Conflation and AST Compilation • 9.2. Architectural Taxonomy of SQL Injection and Enterprise Detection Telemetry • 9.3. NoSQL Operator Smuggling and Hidden Modern ORM Injection Footguns • 9.4. Production Remediation Patterns (TypeScript, Python, Go) and PostgreSQL Row-Level Security (RLS) (+2 sections)</div></div><div class="toc-part-label">PART IV — WI-FI 7, MOBILE, INDUSTRIAL OT/ICS &amp; CLOUD-NATIVE KUBERNETES SECURITY</div><div class="toc-ch-item"><strong>CHAPTER 10: WIRELESS WPA3 / WI-FI 7 (802.11BE), MOBILE MASVS &amp; INDUSTRIAL OT/ICS (IEC 62443) SECURITY</strong> <span style="color:#64748b;font-size:0.84rem;">(7,443 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">10.1. Wireless Security Evolution: WPA3-SAE, 192-Bit EAP-TLS, OWE, and Wi-Fi 7 (IEEE 802.11be) MLO • 10.2. Mobile Application Security Engineering per OWASP MASVS v2 / MASTG • 10.3. Enterprise IoT and Industrial OT/ICS Security: Purdue Model (Levels 0–5) &amp; ISA/IEC 62443 • Chapter 10 Executive Summary &amp; Production Defense Checklist (+1 sections)</div></div><div class="toc-ch-item"><strong>CHAPTER 11: CLOUD-NATIVE &amp; KUBERNETES SECURITY — EBPF RUNTIME DEFENSE, CNAPP, SLSA &amp; SIGSTORE COSIGN</strong> <span style="color:#64748b;font-size:0.84rem;">(7,479 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">11.1. The Cloud Shared Responsibility Model and Multi-Cloud Control-Plane Pitfalls • 11.2. Zero-Static-Secret Cloud Identity: OIDC Federation and Metadata Hardening • 11.3. Container Isolation Internals and Hardened Image Engineering • 11.4. Production Kubernetes Hardening Architecture (+5 sections)</div></div><div class="toc-part-label">PART V — THE 2026–2027 FRONTIER: AI/AGENT SECURITY, POST-QUANTUM CRYPTO &amp; GLOBAL PRIVACY</div><div class="toc-ch-item"><strong>CHAPTER 12: SECURING GENERATIVE AI, RAG PIPELINES &amp; AUTONOMOUS AI AGENTS (OWASP LLM TOP 10 &amp; MCP SANDBOXING)</strong> <span style="color:#64748b;font-size:0.84rem;">(7,772 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">12.1. The 2026–2027 Enterprise AI Attack Surface and the Collapse of Control/Data Separation • 12.2. Architectural Analysis of the OWASP Top 10 for LLM and Agentic AI Applications • 12.3. Direct vs. Indirect Prompt Injection and Zero-Trust Output Handling • 12.4. Secure RAG and Vector Database Engineering (+5 sections)</div></div><div class="toc-ch-item"><strong>CHAPTER 13: APPLIED CRYPTOGRAPHY &amp; POST-QUANTUM MIGRATION — NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA) &amp; HYBRID TLS 1.3</strong> <span style="color:#64748b;font-size:0.84rem;">(7,902 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">13.1. Modern Classical Primitives Engineered Right • 13.2. Envelope Encryption, Hardware Roots of Trust, and Short-Lived Automated PKI • 13.3. The Quantum Threat: Shor&#x27;s vs. Grover&#x27;s Algorithms and &quot;Harvest Now, Decrypt Later&quot; (HNDL) • 13.4. Deep Architectural Walkthrough of Finalized NIST Post-Quantum Cryptography Standards (+4 sections)</div></div><div class="toc-ch-item"><strong>CHAPTER 14: PRIVACY ENGINEERING, INCIDENT RESPONSE (NIST SP 800-61R3) &amp; GLOBAL COMPLIANCE (GDPR, NIS2, EU CRA, US SEC &amp; APAC DATA LAWS)</strong> <span style="color:#64748b;font-size:0.84rem;">(7,814 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">14.1. Privacy-by-Design Architecture and Privacy-Enhancing Technologies (PETs) • 14.2. The 2026–2027 Global Regulatory Engineering Crosswalk • 14.3. Modern Incident Response Engineering: NIST SP 800-61 Revision 3 Integrated with NIST CSF 2.0 • 14.4. Digital Forensics, RFC 3227 Order of Volatility, and Cloud Chain of Custody (+3 sections)</div></div><div class="toc-ch-item"><strong>Appendix: Critical Ports, 2026–2027 Glossary &amp; Sandbox Lab Guide</strong> <span style="color:#64748b;font-size:0.84rem;">(4,388 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">A.1. Enterprise TCP/UDP Critical Ports, Attack Surface Risks &amp; 2026–2027 Hardening Reference • A.2. Authoritative 50-Term Cybersecurity, Zero Trust, AI Defense &amp; Post-Quantum Glossary (2026–2027 Edition) • A.3. Legal &amp; Isolated Cybersecurity Sandbox Lab Architecture Blueprint</div></div>
+  </div>
+
+  <div id="online-sample" class="sample-box">
+    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:14px 18px;margin-bottom:24px;font-family:'Segoe UI',sans-serif;font-size:0.92rem;">
+      <strong>Official Publisher Sample Excerpt (~18% Preview)</strong> — Authorized public preview hosted by copyright owner <strong>Nguyen Van Kien (Kien Tech Publishing, ngay29t9@gmail.com)</strong>. Chapters 3–14 and the Technical Reference Appendix are reserved exclusively for the paid commercial edition ($14.99 USD).
+    </div>
+    <h1 id="u00_s1">PREFACE, HOW TO USE THIS BOOK &amp; LEGAL DISCLAIMER</h1>
+<h2 id="u00_s2">1. Why 2026–2027 Transformed Security Engineering Forever</h2>
+<p>Between 2026 and 2027, enterprise cybersecurity crossed an irreversible architectural threshold. For nearly two decades, organizations treated security primarily as an operational wrapper layered around static servers: perimeter firewalls guarded corporate subnets, periodic vulnerability scans generated monthly patch spreadsheets, and single-factor passwords supplemented by SMS or six-digit authenticator codes gated workforce portals. That operating model has collapsed under the simultaneous convergence of four structural shifts across global cloud platforms, financial clearing houses, healthcare networks, and critical infrastructure operators.</p>
+<p>First, <strong>Generative AI and Autonomous AI Agents</strong> fundamentally altered both software architecture and threat velocity. Engineering organizations rapidly embedded Large Language Models (LLMs), Retrieval-Augmented Generation (RAG) knowledge pipelines, and Model Context Protocol (MCP) tool-calling agents directly into customer support, code generation, and internal operations. While agentic automation compresses Security Operations Center (SOC) alert triage from hours to seconds, connecting probabilistic models to deterministic enterprise APIs created an unprecedented class of delegated-agency risks—where untrusted external documents or emails can hijack an internal agent's permissions through indirect prompt injection. At the same time, adversaries weaponized real-time multimodal voice and video synthesis to impersonate executives on live conference calls and scaled automated logic discovery against exposed APIs.</p>
+<p>Second, <strong>Cloud-Native Software Supply Chains and Non-Human Workload Identities</strong> dissolved traditional network perimeters. In modern distributed platforms—represented throughout this book by <code>aegiscloud.io</code> (a global multi-tenant B2B cloud SaaS provider) and <code>finvault-global.example</code> (a regulated cross-border financial clearing platform)—non-human service identities outnumber human employees by a ratio exceeding fifty to one. Microservices scale dynamically across multi-region virtual private clouds (<code>10.40.0.0/16</code>), pull hundreds of transitive open-source dependencies during automated builds, and exchange millions of OAuth 2.1, OpenID Connect (OIDC), and mutual TLS (mTLS) assertions per hour. In this environment, a single compromised CI/CD build runner, dangling DNS <code>CNAME</code> delegation, or stolen developer browser session cookie routinely bypasses outer perimeter firewalls without firing a single legacy intrusion signature.</p>
+<p>Third, <strong>Post-Quantum Cryptography (PQC) Standardization</strong> transitioned from theoretical cryptography research into binding multi-year infrastructure migration. Following the National Institute of Standards and Technology (NIST) publication of <strong>FIPS 203 (ML-KEM)</strong>, <strong>FIPS 204 (ML-DSA)</strong>, and <strong>FIPS 205 (SLH-DSA)</strong>, sovereign governments, central banks, and telecommunications regulators established mandatory cryptographic inventory and hybrid migration milestones. Because sophisticated adversaries actively execute <em>Harvest Now, Decrypt Later</em> collection against encrypted long-lifecycle traffic—such as sovereign debt settlements, genomic records, intellectual property, and root PKI hierarchies—waiting until fault-tolerant quantum computers arrive guarantees retrospective confidentiality failure.</p>
+<p>Fourth, <strong>Binding Global Regulatory and Executive Accountability</strong> elevated security architecture from an internal IT preference to statutory boardroom liability. Full enforcement of the European Union's <strong>NIS2 Directive (EU 2022/2555)</strong> and <strong>Cyber Resilience Act (CRA)</strong>, combined with <strong>GDPR</strong>, <strong>US Securities and Exchange Commission (SEC) Cybersecurity Risk Management and Incident Disclosure Rules</strong>, <strong>DORA</strong> in financial services, and modernized <strong>APAC statutory regimes</strong> (including Singapore PDPA, Japan APPI, South Korea PIPA, and Australia Privacy Act and SOCI reforms), imposes strict personal oversight duties on executives, mandatory Software Bills of Materials (SBOMs), verifiable Security-by-Design engineering, and 24-to-72-hour regulatory incident notification clocks.</p>
+<blockquote><p><strong>2026–2027 Standard Update:</strong> Modern security engineers cannot succeed by memorizing isolated CLI flags divorced from system architecture. Every defensive control in this textbook unites low-level protocol mechanics with <strong>NIST SP 800-207 Zero Trust</strong> enforcement, declarative Infrastructure-as-Code (IaC), high-signal telemetry, and auditable statutory compliance.</p></blockquote>
+<h2 id="u00_s3">2. Target Audience, Prerequisites &amp; Five-Part Architectural Roadmap</h2>
+<p><em>Modern Cybersecurity, Zero Trust &amp; AI Defense Engineering (2026–2027 Edition)</em> is engineered as an authoritative desk reference and hands-on implementation guide for working technologists, graduate computer science programs, and enterprise security teams. Readers will gain maximum value if they possess foundational familiarity with command-line Linux and Windows administration, basic IPv4 networking, HTTP web concepts, and reading Python, Bash, YAML, or JSON configurations. No prior background in cryptography mathematics, kernel development, or machine-learning internals is assumed; each chapter builds its underlying protocol mechanics from first principles before introducing production configurations.</p>
+<h3 id="u00_s4">2.1. Reader Personas and Recommended Navigation Paths</h3>
+<p>Throughout all fourteen chapters, architectural trade-offs are grounded in realistic cross-functional decisions involving four recurring enterprise leads across <code>aegiscloud.io</code> and <code>finvault-global.example</code>: <strong>Liam</strong> (Principal Cloud Security Architect), <strong>Maya</strong> (Staff Detection &amp; Response Engineer), <strong>Noah</strong> (Application Security &amp; DevSecOps Lead), and <strong>Elena</strong> (Data Protection Officer &amp; Principal Privacy Engineer). The table below maps recommended study paths to your primary engineering role:</p>
+<table><thead><tr><th>Practitioner Persona</th><th>Baseline Prerequisites</th><th>High-Priority Chapters</th><th>Immediate Production Outcomes</th></tr></thead><tbody><tr><td><strong>Cloud, Network &amp; Platform Architects</strong></td><td>Linux/Windows CLI, VPC routing, DNS, TLS, Terraform/Kubernetes basics</td><td>Chapters 1, 2, 4, 6, 10, 11, 13</td><td>Deploy NIST SP 800-207 PEPs, dual-stack IPv6 RA Guard, SSH CA certificates, DPoP/mTLS internal meshes, eBPF Kubernetes policies, and hybrid ML-KEM TLS 1.3.</td></tr><tr><td><strong>Software, AppSec &amp; DevSecOps Engineers</strong></td><td>Git CI/CD pipelines, REST/GraphQL APIs, SQL/ORM frameworks, Python/TypeScript</td><td>Chapters 1, 3, 4, 8, 9, 11, 12, 13</td><td>Implement OIDC secretless builds, CycloneDX SBOM + OpenVEX gates, WebAuthn Passkeys, Argon2id, OAuth 2.1, BOLA/SSRF defenses, AST query guards, and MCP sandboxes.</td></tr><tr><td><strong>Detection Engineers, SOC Leads &amp; DFIR Responders</strong></td><td>Log formats (JSON/Syslog), packet captures, process execution concepts</td><td>Chapters 1, 2, 5, 6, 7, 11, 12, 14</td><td>Engineer high-pyramid NDR, YARA, Sigma, ETW/AMSI, and eBPF runtime telemetry; execute 3-2-1-1-0 WORM cleanroom recoveries and NIST SP 800-61r3 incident workflows.</td></tr><tr><td><strong>CISOs, Security Architects &amp; Privacy / GRC Engineers</strong></td><td>Enterprise risk governance, audit lifecycles, cloud shared-responsibility models</td><td>Front Matter, Chapters 1, 3, 5, 7, 12, 13, 14 &amp; Appendix</td><td>Align NIST CSF 2.0 <code>Govern</code>, RBVM patch SLAs, deepfake out-of-band controls, AI governance, PQC crypto-agility roadmaps, and 24h/72h GDPR/NIS2/SEC breach reporting.</td></tr></tbody></table>
+<h3 id="u00_s5">2.2. Five-Part Architectural Progression</h3>
+<p>The manuscript progresses deliberately from foundational trust boundaries and transport protocols up through identity, runtime workloads, distributed applications, cloud-native clusters, autonomous AI agents, and post-quantum cryptography:</p>
+<table><thead><tr><th>Part</th><th>Chapter Scope</th><th>Core Architectural &amp; Engineering Deliverables</th></tr></thead><tbody><tr><td><strong>Part I</strong></td><td>Chapters 1–3</td><td><strong>Security Architecture Foundations &amp; Attack Surface Engineering:</strong> Extended six-pillar security properties, seven-layer Defense-in-Depth, NIST SP 800-207 Zero Trust control/data planes with Continuous Access Evaluation (CAE), NIST CSF 2.0, defensive EASM hygiene, dual-stack TCP/IPv6 infrastructure hardening, and Risk-Based Vulnerability Management uniting CVSS v4.0, FIRST EPSS, CISA KEV, and SBOM/VEX pipelines.</td></tr><tr><td><strong>Part II</strong></td><td>Chapters 4–6</td><td><strong>Identity, Operating System Hardening, Malware Defense &amp; Internal Traffic Security:</strong> WebAuthn/Passkeys (FIDO2) cryptographic origin binding, Argon2id secret storage, Windows 11/Server 2025 VBS/LAPS/WDAC baselines, CIS Linux &amp; <code>systemd</code>/AppArmor confinement, Active Directory/Entra ID Tier-0 protection, infostealer/ransomware EDR/XDR defense, 3-2-1-1-0 WORM Object-Lock recovery, and AiTM token binding (DPoP / DBSC).</td></tr><tr><td><strong>Part III</strong></td><td>Chapters 7–9</td><td><strong>Human-Layer Deepfake Defense, Anti-DDoS &amp; Application / API Security:</strong> Cryptographic out-of-band verification against real-time AI voice/video deepfakes, DMARC/DKIM/SPF enforcement, HTTP/2 Rapid Reset &amp; HTTP/3 QUIC DDoS mitigation, OWASP Top 10 (2025–2026), OAuth 2.1 PKCE, BOLA/SSRF prevention, and eradicating SQL, NoSQL, and ORM injection.</td></tr><tr><td><strong>Part IV</strong></td><td>Chapters 10–11</td><td><strong>Wireless Wi-Fi 7, Mobile, Industrial OT/ICS &amp; Cloud-Native Kubernetes Security:</strong> WPA3-Enterprise 192-bit CNSA &amp; 802.11be Multi-Link Operation (MLO) protection, OWASP MASVS mobile hardening, IEC 62443 OT/ICS conduits, Kubernetes Pod Security, eBPF runtime enforcement, CNAPP posture governance, and SLSA / Sigstore Cosign provenance.</td></tr><tr><td><strong>Part V</strong></td><td>Chapters 12–14 &amp; Appendix</td><td><strong>AI Agent Security, Post-Quantum Cryptography &amp; Global Privacy Compliance:</strong> Securing LLM applications, ACL-enforced RAG vector pipelines, and sandboxed MCP agents; migrating PKI and TLS 1.3 to NIST FIPS 203/204/205; executing NIST SP 800-61r3 DFIR playbooks across GDPR, NIS2, EU CRA, US SEC, and APAC privacy mandates.</td></tr></tbody></table>
+<p>To extract durable engineering mastery from every chapter, follow a consistent four-step methodology: <strong>(1) Master the underlying protocol and trust-boundary mechanics</strong> → <strong>(2) Validate configurations inside an isolated Host-Only sandbox</strong> → <strong>(3) Verify high-signal SIEM/NDR/EDR telemetry output</strong> → <strong>(4) Operationalize the chapter's production defense checklist and test architectural judgment against the eight situational review scenarios</strong>.</p>
+<h2 id="u00_s6">3. Typographical Conventions &amp; Isolated Lab Topology</h2>
+<h3 id="u00_s7">3.1. Code, Policy, and Callout Conventions</h3>
+<p>This volume adheres to strict typographical conventions designed for clarity across e-ink readers, tablets, desktop browsers, and print workflows:</p>
+<ul><li><code>Inline monospaced code</code> identifies network protocols, header flags, IPv4/IPv6 CIDR blocks, filesystem paths, configuration directives, API parameters, and command-line utilities.</li><li>Fenced multi-line listings present self-contained defensive configurations, declarative policy-as-code modules (OPA Rego, Kubernetes YAML, Terraform JSON/HCL, <code>nftables</code>, <code>systemd</code>), and verification scripts in Python, TypeScript, and Bash.</li><li><strong>Production Engineering Notes</strong> highlight real-world failure modes, high-availability caveats, latency budgets, and deployment sequencing lessons learned in large-scale rollouts.</li><li><strong>2026–2027 Standard Updates</strong> call out newly ratified IETF RFCs, NIST FIPS/SP revisions, OWASP updates, and regulatory enforcement milestones replacing deprecated legacy practices.</li></ul>
+<h3 id="u00_s8">3.2. Reference Enterprise VPC vs. Isolated Host-Only Lab (<code>192.168.56.0/24</code>)</h3>
+<p>Every example in this textbook maintains an explicit architectural boundary between two distinct network address spaces:</p>
+<ol><li><strong>Enterprise Reference Production Topology (<code>10.40.0.0/16</code>):</strong> Represents multi-availability-zone cloud VPC networks operated by <code>aegiscloud.io</code> and <code>finvault-global.example</code>, segmented into dedicated Policy Enforcement Point ingress subnets (<code>10.40.1.0/24</code>), workload execution tiers (<code>10.40.20.0/24</code>), isolated database enclaves (<code>10.40.80.0/24</code>), Zero Trust bastion access subnets (<code>10.40.250.0/24</code>), and quarantined cleanroom recovery enclaves (<code>10.40.254.0/24</code>).</li><li><strong>Isolated Host-Only Verification Lab (<code>192.168.56.0/24</code>):</strong> Readers building a personal hands-on lab on a workstation (recommended minimum: 8-core CPU, 32 GB RAM, 150 GB NVMe SSD running KVM/QEMU, VMware Workstation, or VirtualBox) must provision a <strong>Host-Only virtual switch (<code>192.168.56.0/24</code>) with NAT, bridged adapters, shared host folders, and outbound Internet routing disabled</strong> during verification exercises:</li></ol>
+<ul><li><code>192.168.56.1</code>: Host hypervisor management interface (restricted solely to viewing the SIEM web dashboard over HTTPS).</li><li><code>192.168.56.10</code>: Authorized Audit &amp; Verification Workstation (Ubuntu 24.04 LTS equipped with <code>nmap</code>, <code>tshark</code>, <code>syft</code>, <code>grype</code>, <code>opa</code>, <code>yara</code>, and Python 3.12+).</li><li><code>192.168.56.20</code>: Containerized Application Verification Host running deliberately vulnerable local training targets bound strictly to the Host-Only interface.</li><li><code>192.168.56.30</code>: Infrastructure Hardening Target (Ubuntu 24.04 LTS / Windows Server 2025 evaluation instance).</li><li><code>192.168.56.50</code>: Centralized Telemetry &amp; SIEM/NDR Collector (Wazuh, Zeek, and Suricata).</li></ul>
+<p>Before executing any diagnostic check from <code>192.168.56.10</code>, verify air-gapped containment by confirming the absence of external default routes and locking outbound packets to <code>192.168.56.0/24</code>:</p>
+<pre><code>#!/usr/bin/env bash
+# Lab Containment Pre-Flight Check on 192.168.56.10
+set -euo pipefail
+
+if ip route show default | grep -q 'default'; then
+  echo "[ABORT] Default gateway detected! Switch VM NIC strictly to Host-Only (192.168.56.0/24)."
+  exit 1
+fi
+
+if ip -6 route show default | grep -q 'default'; then
+  echo "[ABORT] IPv6 default route detected! Disable external router advertisements on lab NIC."
+  exit 1
+fi
+
+echo "[OK] Air-gapped Host-Only containment verified for 192.168.56.0/24."</code></pre>
+<p>On <code>192.168.56.20</code>, pre-pulled local training containers must bind explicitly to <code>192.168.56.20</code> (never <code>0.0.0.0</code>) with Linux capabilities dropped and privilege escalation disabled:</p>
+<pre><code>services:
+  lab-webapp:
+    image: bkimminich/juice-shop:latest
+    container_name: isolated-lab-webapp
+    restart: "no"
+    ports:
+      - "192.168.56.20:3000:3000"
+    mem_limit: 512m
+    cpus: 1.0
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true</code></pre>
+<h2 id="u00_s9">4. Authorized Security Testing &amp; Legal Compliance Covenant</h2>
+<p>Technical proficiency in cybersecurity is inseparable from professional ethics and statutory compliance. Every architectural analysis, protocol walkthrough, configuration check, and verification method presented in this publication is provided <strong>exclusively for defensive system engineering, academic education, infrastructure hardening, and legally authorized security assessments</strong>.</p>
+<h3 id="u00_s10">4.1. Three Mandatory Preconditions for Security Verification</h3>
+<p>Practitioners must satisfy three binding preconditions prior to conducting any network discovery, vulnerability verification, or configuration audit:</p>
+<table><thead><tr><th>Governance Pillar</th><th>Mandatory Operational Requirement</th><th>Verification Artifact</th></tr></thead><tbody><tr><td><strong>1. Explicit Written Authorization</strong></td><td>Obtain a signed, currently valid contract or executive authorization from the legal owner of every target IP, domain, cloud account, and physical asset—explicitly respecting multi-tenant cloud and SaaS provider boundaries.</td><td>Counter-signed Statement of Work &amp; <strong>PTES Rules of Engagement (RoE)</strong> specifying exact CIDRs, maintenance windows, and excluded systems.</td></tr><tr><td><strong>2. Deconfliction &amp; Emergency Halt</strong></td><td>Register assessment source IPs with the defending SOC (without muting SIEM/EDR telemetry), define strict rate limits, and establish a 24/7 out-of-band circuit-breaker contact to halt testing instantly upon any service degradation.</td><td>Validated out-of-band communication channel and pre-engagement backup/snapshot verification aligned with <strong>ISO/IEC 27001:2022 Annex A (A.8.8 &amp; A.8.34)</strong>.</td></tr><tr><td><strong>3. Strict Lab &amp; Data Containment</strong></td><td>Conduct all malware triage and protocol experimentation exclusively inside non-routable Host-Only labs (<code>192.168.56.0/24</code>), and prohibit downloading, retaining, or exposing live regulated PII discovered during authorized engagements.</td><td>Pre-flight route-isolation logs and cryptographic data-destruction certificates upon engagement completion.</td></tr></tbody></table>
+<h3 id="u00_s11">4.2. International Statutory Compliance &amp; Disclaimer of Liability</h3>
+<p>Unauthorized port probing, credential interception, authentication bypass, exploit execution, traffic disruption, or unauthorized access to computer systems and data constitutes a severe criminal and civil offense across virtually every jurisdiction worldwide. Applicable statutes include, without limitation:</p>
+<ul><li><strong>United States:</strong> The <strong>Computer Fraud and Abuse Act (CFAA, 18 U.S.C. § 1030)</strong>, the Electronic Communications Privacy Act (ECPA), and state computer crime and breach-notification statutes.</li><li><strong>United Kingdom:</strong> The <strong>Computer Misuse Act 1990</strong> (Sections 1, 2, 3, and 3ZA covering unauthorized access, impairment, and critical national infrastructure risks) and the UK Data Protection Act.</li><li><strong>European Union:</strong> <strong>Directive 2013/40/EU</strong> on attacks against information systems, the <strong>NIS2 Directive (EU 2022/2555)</strong>, the <strong>Cyber Resilience Act (CRA)</strong>, and the <strong>General Data Protection Regulation (GDPR)</strong>.</li><li><strong>Asia-Pacific &amp; Global Jurisdictions:</strong> The <strong>Singapore Computer Misuse Act</strong>, <strong>Australia Criminal Code Act 1995 (Part 10.7)</strong>, <strong>Japan Unauthorized Computer Access Prohibition Law</strong>, <strong>Canada Criminal Code (Section 342.1)</strong>, and corresponding national cybercrime and data protection laws worldwide.</li></ul>
+<p><strong>Disclaimer of Liability:</strong> Kien Tech Publishing and the authors publish this textbook strictly as an independent educational and defensive engineering reference, unaffiliated with any third-party vendor or certification body. Neither the publisher nor the authors assume any responsibility or legal liability for direct, indirect, incidental, punitive, or consequential damages resulting from unauthorized testing, scope violations, misapplied configurations, or unlawful conduct by any reader. True security engineering rests on lawful authorization, operational discipline, and steadfast protection of the public digital commons.</p>
+<hr style='margin:36px 0;border:none;border-top:1px solid #cbd5e1;'/>
+<div class="part-banner">PART I — SECURITY ARCHITECTURE FOUNDATIONS &amp; ATTACK SURFACE ENGINEERING</div>
+<h1 id="u01_s1">CHAPTER 1: MODERN SECURITY ARCHITECTURE, ZERO TRUST (NIST SP 800-207) &amp; ATTACK SURFACE MANAGEMENT</h1>
+<p>Treating security controls as post-deployment bolt-ons fails predictably in distributed cloud-native systems. When an enterprise's operational footprint spans multi-region virtual private clouds (<code>10.40.0.0/16</code>), ephemeral Kubernetes workloads, hundreds of SaaS integrations, federated third-party APIs, and remote engineering laptops, implicit network trust transforms minor configuration drift into systemic compromise. Modern defensive engineering replaces ad-hoc perimeter appliances with verifiable trust boundaries enforced continuously across identity, device posture, network transport, application logic, and cryptographic data stores.</p>
+<p>This opening chapter establishes the architectural spine for the entire volume. We examine the extended six-pillar data protection model, seven-layer Defense-in-Depth engineering, <strong>NIST Special Publication 800-207 Zero Trust Architecture (ZTA)</strong> implemented through Policy-as-Code (<code>Envoy</code> + <code>Open Policy Agent</code>) and <strong>Continuous Access Evaluation (CAE)</strong>, <strong>NIST Cybersecurity Framework (CSF) 2.0</strong> executive governance, high-level adversary behavioral modeling, and defensive <strong>External Attack Surface Management (EASM)</strong> paired with secretless <strong>OIDC</strong> workload federation.</p>
+<h2 id="u01_s2">1.1. The Extended Six-Pillar Security Model &amp; Seven-Layer Defense-in-Depth</h2>
+<h3 id="u01_s3">1.1.1. Beyond the CIA Triad: Six Core Properties of Resilient Distributed Systems</h3>
+<p>For decades, introductory security frameworks organized controls solely around the <strong>CIA Triad</strong>—<em>Confidentiality</em>, <em>Integrity</em>, and <em>Availability</em>. While those three properties remain necessary conditions for safe computing, they are no longer sufficient to govern microservice provenance, cross-border financial clearing disputes, or statutory privacy mandates across global platforms such as <code>finvault-global.example</code> and <code>aegiscloud.io</code>. Production architectures in 2026–2027 explicitly engineer and verify six interdependent properties:</p>
+<ol><li><strong>Confidentiality:</strong> Ensuring sensitive state, payloads, and cryptographic secrets remain accessible solely to explicitly authorized human and workload principals. Modern confidentiality combines authenticated encryption at rest (<code>AES-256-GCM</code> or <code>XChaCha20-Poly1305</code> backed by Hardware Security Modules), strict transport encryption (<code>TLS 1.3</code> with hybrid post-quantum key establishment), memory isolation, and fine-grained attribute-based access control.</li><li><strong>Integrity:</strong> Guaranteeing that data records, system binaries, container images, and infrastructure configurations cannot be altered, reordered, or truncated silently by unauthorized actors across transit or storage. Integrity relies on collision-resistant cryptographic digests (<code>SHA-256</code>, <code>SHA-384</code>, <code>SHA3-256</code>), keyed message authentication codes (<code>HMAC</code>), Merkle transparency trees, and declarative drift remediation.</li><li><strong>Availability:</strong> Ensuring authorized users and dependent services maintain predictable, SLA-compliant access to compute and storage even under hardware failure or volumetric attack. Availability engineering encompasses multi-zone active-active failover, anycast DDoS scrubbing, adaptive token-bucket rate limiting, circuit breakers, graceful degradation, and tested disaster recovery.</li><li><strong>Authenticity:</strong> Cryptographically proving the genuine identity and origin of a communicating entity—whether a human engineer presenting a hardware-backed FIDO2 passkey, an internal microservice presenting a short-lived <strong>SPIFFE X.509 Verifiable Identity Document (SVID)</strong> over mutual TLS, or a container image verified via Sigstore Cosign provenance. Without authenticity, confidentiality simply encrypts traffic to an unverified impostor.</li><li><strong>Non-Repudiation:</strong> Generating unforgeable, legally admissible cryptographic proof that a specific authenticated principal approved or executed an action at an attested instant in time. In <code>finvault-global.example</code>'s high-value settlement engine, non-repudiation binds every wire-transfer approval to an asymmetric digital signature generated inside tamper-resistant hardware, chained to an <strong>RFC 3161</strong> trusted timestamp and persisted inside an append-only Write-Once-Read-Many (WORM) audit ledger. Neither an insider nor an external partner can plausibly deny executing a signed transaction—or fabricate one retroactively.</li><li><strong>Privacy:</strong> Governing how <em>authorized</em> systems collect, minimize, process, retain, and delete personal or regulated data in alignment with data-subject consent and statutory purpose limitation. Whereas <em>Confidentiality</em> prevents unauthorized external parties from stealing records, <em>Privacy</em> constrains the legitimate data controller itself. As Elena (Data Protection Officer and Principal Privacy Engineer at <code>finvault-global.example</code>) enforces during design reviews, an internal machine-learning pipeline protected by flawless TLS 1.3 and KMS encryption still commits a severe compliance breach under <strong>GDPR</strong>, <strong>APAC privacy statutes</strong>, and US state privacy laws if it ingests customer payment histories for undeclared behavioral profiling without lawful authority.</li></ol>
+<h3 id="u01_s4">1.1.2. Engineering Seven-Layer Defense-in-Depth</h3>
+<p>Every single security control—no matter how rigorously audited—possesses residual failure modes: parsers harbor logic bugs, administrators misconfigure cloud IAM roles, hardware keys get misplaced, and zero-day vulnerabilities emerge in third-party dependencies. <strong>Defense-in-Depth</strong> eliminates single points of catastrophic failure by arranging orthogonal preventive and detective controls across seven concentric architectural tiers. If an attacker bypasses an outer edge control, the next interior boundary constrains lateral blast radius while emitting high-priority telemetry.</p>
+<table><thead><tr><th>Architectural Layer</th><th>Primary Defensive Objective</th><th>Production Controls Across <code>aegiscloud.io</code> (<code>10.40.0.0/16</code>)</th><th>Coupled Telemetry &amp; Verification Signal</th></tr></thead><tbody><tr><td><strong>1. Governance &amp; Human Layer</strong></td><td>Minimize human error, insider risk, and social-engineering blast radius</td><td>Data classification taxonomy, out-of-band deepfake approval callbacks, four-eyes peer review on all IaC merges, zero standing admin privileges.</td><td>Git signed-commit audit trails, PAM approval logs, quarterly tabletop drill metrics.</td></tr><tr><td><strong>2. Physical &amp; Silicon Root</strong></td><td>Anchor platform integrity in tamper-resistant hardware</td><td>Biometric colocation cages, UEFI Secure Boot, TPM 2.0 measured boot attestation, full-disk <code>LUKS2</code>/BitLocker encryption, FIPS 140-3 Level 3 HSMs.</td><td>Remote TPM boot-quote attestation failures, HSM tamper events, chassis intrusion logs.</td></tr><tr><td><strong>3. Network Edge &amp; Ingress</strong></td><td>Absorb volumetric floods and terminate untrusted external protocols safely</td><td>Anycast BGP DDoS scrubbing, CDN/WAF protocol normalization, TLS 1.3 termination gateways, DNSSEC &amp; <code>CAA</code> enforcement, default-deny ingress ACLs.</td><td>Edge TLS handshake anomalies, WAF schema blocks, BGP RPKI route-origin alerts.</td></tr><tr><td><strong>4. Internal Network Fabric</strong></td><td>Eradicate implicit east-west reachability and lateral movement</td><td>Zero Trust Policy Enforcement Points (PEPs), VPC subnet isolation, service-mesh mutual TLS (<code>mTLS</code>), Kubernetes <code>NetworkPolicy</code> default-deny rules.</td><td>Zeek/Suricata NDR east-west fan-out alerts, Envoy <code>ext_authz</code> deny logs, flow drops.</td></tr><tr><td><strong>5. Host &amp; Workload Runtime</strong></td><td>Confine OS kernels, daemons, and ephemeral containers</td><td>CIS Benchmark baselines, distroless read-only containers, Windows VBS/WDAC, Linux SELinux/AppArmor &amp; <code>systemd</code> sandboxes, kernel eBPF/EDR sensors.</td><td>Unexpected <code>execve</code> lineage alerts, MAC policy denials, driver-blocklist violations.</td></tr><tr><td><strong>6. Application &amp; API Logic</strong></td><td>Prevent authentication bypass, broken authorization, and injection</td><td>WebAuthn/Passkeys (FIDO2), DPoP/DBSC token binding, OAuth 2.1, object-level authorization checks, parameterized queries, SBOM/VEX CI/CD gates.</td><td>Structured application security events, step-up auth failures, API rate-limit triggers.</td></tr><tr><td><strong>7. Cryptographic Data Core</strong></td><td>Protect crown-jewel assets even if upper compute tiers are breached</td><td>Envelope per-tenant field encryption via KMS, format-preserving tokenization, dynamic data masking, <code>3-2-1-1-0</code> WORM Object-Lock air-gapped vaults.</td><td>Anomalous KMS <code>Decrypt</code> spike alerts, unauthorized vault access denials, integrity hashes.</td></tr></tbody></table>
+<blockquote><p><strong>Production Engineering Note:</strong> Defense-in-Depth without <strong>unified observability</strong> creates an illusion of safety. If an edge Web Application Firewall blocks ten thousand malformed API probes per minute while Layer 4 <code>nftables</code> drops internal east-west port checks, yet neither layer streams structured JSON events into centralized SIEM correlation, the SOC remains completely blind until the adversary discovers the one unguarded pathway. Every preventive gate must double as a high-fidelity sensor.</p></blockquote>
+<h2 id="u01_s5">1.2. Zero Trust Architecture (NIST SP 800-207) &amp; Continuous Access Evaluation</h2>
+<h3 id="u01_s6">1.2.1. Post-Mortem of Perimeter Trust and the Seven Tenets of NIST SP 800-207</h3>
+<p>Traditional enterprise networks operated on the <em>Castle-and-Moat</em> paradigm: engineering teams concentrated budgets on thick perimeter firewalls separating internal RFC 1918 subnets from the public Internet, while granting broad implicit trust to any packet originating inside corporate offices or arriving across an authenticated split-tunnel Virtual Private Network (VPN).</p>
+<p>Consider a classic architectural post-mortem reviewed by Liam when redesigning <code>aegiscloud.io</code>'s legacy corporate network. In a conventional VPN topology, once an engineer authenticated at 08:30 AM using a password and six-digit TOTP code, the VPN concentrator assigned an internal IP address routable across the entire <code>10.40.0.0/16</code> development and staging address space for twelve hours. If an infostealer or malicious browser extension on that endpoint hijacked the active tunnel—or if a single public-facing webhook worker in a weakly segmented subnet suffered remote code execution—flat east-west routing permitted unimpeded network discovery toward internal Git servers, artifact registries, and database ports. Perimeter firewalls saw nothing because the adversary never crossed the north-south edge again.</p>
+<p><strong>NIST Special Publication 800-207</strong> dismantles implicit location-based trust by defining <strong>Zero Trust Architecture (ZTA)</strong> around a rigorous systems principle: <em>physical or logical network location never confers trust, privilege, or reachability</em>. NIST SP 800-207 establishes seven mandatory architectural tenets:</p>
+<ol><li><strong>Universal Resource Classification:</strong> All data sources and computing services—including bare-metal servers, VMs, containers, serverless functions, SaaS tenants, and AI model endpoints—are treated as distinct protected <strong>resources</strong>.</li><li><strong>Location-Independent Transport Security:</strong> All communication is authenticated and encrypted end-to-end regardless of whether packets traverse untrusted public Wi-Fi or private datacenter fiber within <code>10.40.0.0/16</code>.</li><li><strong>Per-Session Granular Access:</strong> Access to individual enterprise resources is granted strictly on a <strong>per-session</strong> basis; authorization to reach <code>billing-api</code> confers zero network reachability to <code>ledger-db</code> or <code>hr-portal</code>.</li><li><strong>Dynamic Multi-Attribute Policy:</strong> Access decisions are determined dynamically by evaluating the joint state of user/service identity, client device health, cryptographic hardware attestation, workload provenance, and environmental/behavioral risk signals.</li><li><strong>Continuous Asset Posture Measurement:</strong> The enterprise continuously monitors and measures the integrity and security posture of all owned and associated devices and workloads; unmanaged or out-of-compliance endpoints are quarantined or denied.</li><li><strong>Strict Pre-Connection &amp; Continuous Verification:</strong> Authentication and authorization are <strong>strictly enforced before any data-plane connection reaches a protected resource</strong>, and continuously re-evaluated throughout the session lifecycle.</li><li><strong>Telemetry-Driven Policy Feedback:</strong> The organization collects rich telemetry across assets, identity providers, and network flows to refine trust policies and tighten privilege boundaries continuously.</li></ol>
+<figure><img src="../assets/csec_en_fig_ch01_zero_trust.png" alt="Figure 1.1: Zero Trust Architecture (NIST SP 800-207) Control Plane and Micro-Segmented Data Plane"/><figcaption>Figure 1.1: Zero Trust Architecture (NIST SP 800-207) Control Plane and Micro-Segmented Data Plane</figcaption></figure>
+<h3 id="u01_s7">1.2.2. Control Plane vs. Data Plane: PE, PA, PEP &amp; Deployment Topologies</h3>
+<p>As depicted in Figure 1.1, NIST SP 800-207 enforces a strict architectural separation between the <strong>Control Plane</strong> (where authorization decisions are computed) and the <strong>Data Plane</strong> (where application traffic flows), orchestrated across three core logical components:</p>
+<ul><li><strong>Policy Engine (PE):</strong> Residing inside the logical Policy Decision Point (PDP), the Policy Engine executes the organization's <em>Trust Algorithm</em>. Rather than checking a static group membership list, the PE ingests real-time feeds from the Identity Provider (IdP authentication assurance level, FIDO2 hardware key attestation), Endpoint Detection and Response / MDM posture APIs (OS patch state, Secure Boot/VBS status, active tamper protection), vulnerability/SBOM registries, and threat intelligence risk scores to compute a binary <code>ALLOW</code>, <code>STEP_UP</code>, or <code>DENY</code> verdict.</li><li><strong>Policy Administrator (PA):</strong> Operating alongside the PE within the PDP, the Policy Administrator translates the PE's decision into concrete data-plane state—minting ephemeral, audience-restricted cryptographic session tokens or short-lived mTLS client certificates, instructing the enforcement gateway to open a specific micro-tunnel, or transmitting immediate session-teardown commands when risk thresholds shift.</li><li><strong>Policy Enforcement Point (PEP):</strong> Inline gateways, identity-aware reverse proxies (such as Envoy Proxy), endpoint ZTNA agents, or service-mesh sidecars sitting directly in front of protected resources on the Data Plane. Protected backend servers inside <code>10.40.0.0/16</code> expose <strong>zero public IP addresses</strong> and reject direct connections via local kernel firewalls, accepting traffic solely from cryptographically authenticated PEPs.</li></ul>
+<p>In practice, Liam combines three complementary NIST SP 800-207 deployment models across <code>aegiscloud.io</code> and <code>finvault-global.example</code>:</p>
+<ol><li><strong>Device Agent / Gateway Model (Workforce ZTNA):</strong> Managed employee endpoints run a posture-attesting client connecting outbound over mTLS to regional edge PEPs, completely eliminating inbound listening VPN concentrator ports.</li><li><strong>Service-Mesh Sidecar / Resource Portal Model (East-West Microservices):</strong> Every Kubernetes pod inside <code>10.40.20.0/24</code> communicates through an Envoy sidecar PEP validating <strong>SPIFFE</strong> workload X.509 certificates (<code>spiffe://finvault.internal/ns/prod-clearing/sa/checkout-api</code>) and querying a local <strong>Open Policy Agent (OPA)</strong> engine before forwarding a single HTTP/gRPC request.</li><li><strong>Enclave Gateway Model (Legacy &amp; Stateful Systems):</strong> Mainframes or specialized financial clearing appliances unable to run local agents sit inside isolated dark subnets (<code>10.40.80.0/24</code>) fronted exclusively by dedicated enclave PEPs.</li></ol>
+<h3 id="u01_s8">1.2.3. Policy-as-Code Implementation with Envoy <code>ext_authz</code> and Open Policy Agent (OPA)</h3>
+<p>Hardcoding Zero Trust rules inside imperative application <code>if/else</code> statements creates inconsistent drift across polyglot Python, Go, and Java services. Modern platforms externalize the Policy Engine into <strong>Open Policy Agent (OPA)</strong> evaluating declarative <strong>Rego</strong> policies invoked synchronously by <strong>Envoy Proxy's</strong> <code>ext_authz</code> filter.</p>
+<p>Below is a production OPA Rego policy governing <code>finvault-global.example</code>'s high-value settlement API. Notice how the Policy Engine simultaneously verifies cryptographic workload identity (SPIFFE mTLS), phishing-resistant human authentication assurance (<code>acr == "urn:ietf:params:oauth:acr:fido2-hardware"</code>), real-time device posture compliance (<code>edr_healthy</code>), and token freshness:</p>
+<pre><code>package finvault.authz.zero_trust
+
+import rego.v1
+
+default allow := false
+
+# Require valid mTLS caller SPIFFE ID from approved upstream PEP or service tier
+trusted_caller_workloads := {
+    "spiffe://finvault.internal/ns/edge-pep/sa/ingress-gateway",
+    "spiffe://finvault.internal/ns/prod-clearing/sa/checkout-api",
+}
+
+valid_workload_mtls if {
+    input.source.principal in trusted_caller_workloads
+}
+
+# Require phishing-resistant FIDO2 hardware passkey assurance for administrative &amp; settlement routes
+phishing_resistant_identity if {
+    input.jwt.payload.iss == "https://idp.finvault-global.example"
+    input.jwt.payload.aud == "https://settlement.finvault-global.example"
+    input.jwt.payload.acr == "urn:ietf:params:oauth:acr:fido2-hardware"
+    input.jwt.payload.exp &gt; time.now_ns() / 1000000000
+}
+
+# Require real-time endpoint posture health &amp; absence of active CAE revocation
+compliant_device_posture if {
+    device_id := input.jwt.payload.cnf.device_id
+    posture := data.device_telemetry[device_id]
+    posture.edr_healthy == true
+    posture.secure_boot_vbs == true
+    posture.risk_score &lt;= 20
+    not data.revoked_sessions[input.jwt.payload.sid]
+}
+
+# Enforce route-specific least-privilege RBAC + ABAC
+allow if {
+    valid_workload_mtls
+    phishing_resistant_identity
+    compliant_device_posture
+    input.attributes.request.http.method == "POST"
+    startswith(input.attributes.request.http.path, "/v2/settlements/approve")
+    "settlement_approver" in input.jwt.payload.roles
+}</code></pre>
+<p>At the underlying Kubernetes infrastructure layer, Liam backs up L7 Envoy/OPA authorization with Layer 3/4 kernel micro-segmentation so compromised pods cannot bypass sidecars or probe adjacent databases:</p>
+<pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ledger-db-zero-trust-isolation
+  namespace: prod-clearing
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: ledger-db
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: checkout-api
+      ports:
+        - protocol: TCP
+          port: 5432
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53</code></pre>
+<h3 id="u01_s9">1.2.4. Continuous Access Evaluation (CAE) &amp; Shared Signals Framework (SSF)</h3>
+<p>A subtle vulnerability in early Zero Trust deployments occurred <em>after</em> initial authentication: if an OAuth 2.1 access token carried a 60-minute lifetime (<code>exp</code>), and an endpoint's EDR sensor detected suspicious credential-dumping behavior at minute 12, stateless resource servers continued honoring the bearer JWT for another 48 minutes—an eternity during automated intrusion campaigns.</p>
+<p>In 2026–2027 architectures, enterprises close this revocation gap using <strong>Continuous Access Evaluation (CAE)</strong> standardized through the OpenID <strong>Shared Signals Framework (SSF)</strong> and <strong>Continuous Access Evaluation Profile (CAEP)</strong>. Under SSF/CAEP, security transmitters (EDR platforms, NDR sensors, Identity Providers, MDM services) push signed <strong>Security Event Tokens (<code>SET</code>, RFC 8417)</strong> over webhook or stream channels to the Policy Administrator whenever subject or device risk changes (<code>session-revoked</code>, <code>device-compliance-change</code>, <code>credential-change</code>).</p>
+<p>Noah implements the following defensive Python SSF event receiver inside <code>aegiscloud.io</code>'s Policy Administrator tier, cryptographically verifying incoming CAEP Security Event Tokens from the EDR/IdP transmitter and propagating instant session revocation to edge Envoy/OPA caches within sub-second latency:</p>
+<pre><code>"""Zero Trust Continuous Access Evaluation (CAE / OpenID SSF) Event Receiver."""
+from __future__ import annotations
+
+import time
+from typing import Any
+import jwt
+
+CAEP_SESSION_REVOKED = "https://schemas.openid.net/secevent/caep/event-type/session-revoked"
+CAEP_DEVICE_COMPLIANCE = "https://schemas.openid.net/secevent/caep/event-type/device-compliance-change"
+
+TRUSTED_SSF_ISSUER = "https://ssf-transmitter.aegiscloud.io"
+PEP_AUDIENCE = "https://pa-control-plane.aegiscloud.io"
+
+
+def process_ssf_security_event_token(
+    raw_set_jwt: str,
+    transmitter_public_jwk: Any,
+    revocation_cache: dict[str, int],
+) -&gt; dict[str, str]:
+    # RFC 8417 Security Event Token verification (explicit typ=secevent+jwt check)
+    header = jwt.get_unverified_header(raw_set_jwt)
+    if header.get("typ") != "secevent+jwt":
+        raise ValueError("Rejected token: invalid RFC 8417 secevent+jwt header type")
+
+    claims = jwt.decode(
+        raw_set_jwt,
+        key=transmitter_public_jwk,
+        algorithms=["ES256", "EdDSA"],
+        issuer=TRUSTED_SSF_ISSUER,
+        audience=PEP_AUDIENCE,
+    )
+
+    events: dict[str, Any] = claims.get("events", {})
+    now_ts = int(time.time())
+
+    if CAEP_SESSION_REVOKED in events:
+        ev = events[CAEP_SESSION_REVOKED]
+        session_id = ev["subject"]["id"]
+        revocation_cache[session_id] = now_ts
+        return {"action": "TERMINATE_ACTIVE_PEP_STREAM", "session_id": session_id}
+
+    if CAEP_DEVICE_COMPLIANCE in events:
+        ev = events[CAEP_DEVICE_COMPLIANCE]
+        if ev.get("current_status") != "compliant":
+            device_id = ev["subject"]["id"]
+            revocation_cache[f"dev:{device_id}"] = now_ts
+            return {"action": "QUARANTINE_DEVICE_SESSIONS", "device_id": device_id}
+
+    return {"action": "NO_OP"}</code></pre>
+<h3 id="u01_s10">1.2.5. Fail-Closed PEP Engineering &amp; Envoy <code>ext_authz</code> Data-Plane Configuration</h3>
+<p>A critical systems-engineering decision in any NIST SP 800-207 rollout is how the <strong>Policy Enforcement Point (PEP)</strong> behaves if the Policy Engine experiences transient latency or process restarts. An authentication or authorization gateway configured to <em>fail open</em> (<code>failure_mode_allow: true</code>) silently degrades into an unauthenticated proxy under denial-of-service pressure against the control plane. Conversely, a naive centralized Policy Engine located across wide-area network links introduces single-point-of-failure outages if it fails closed.</p>
+<p>Liam resolves this availability-versus-security tension at <code>finvault-global.example</code> by co-locating an immutable OPA Policy Engine sidecar alongside every Envoy PEP instance over a local Unix Domain Socket (<code>unix:///run/opa/opa.sock</code>), synchronizing signed policy bundles and CAE revocation deltas asynchronously while enforcing <strong>strict fail-closed evaluation (<code>failure_mode_allow: false</code>)</strong> with sub-5-millisecond local evaluation budgets:</p>
+<pre><code>static_resources:
+  listeners:
+    - name: pep_https_mtls_ingress
+      address:
+        socket_address:
+          address: 10.40.1.15
+          port_value: 8443
+      filter_chains:
+        - transport_socket:
+            name: envoy.transport_sockets.tls
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.DownstreamTlsContext
+              require_client_certificate: true
+              common_tls_context:
+                tls_params:
+                  tls_minimum_protocol_version: TLSv1_3
+                  tls_maximum_protocol_version: TLSv1_3
+                validation_context:
+                  trusted_ca:
+                    filename: /etc/spiffe/bundle.pem
+          filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: zero_trust_pep
+                http_filters:
+                  - name: envoy.filters.http.ext_authz
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthz
+                      transport_api_version: V3
+                      failure_mode_allow: false
+                      with_request_body:
+                        max_request_bytes: 8192
+                        allow_partial_message: false
+                      grpc_service:
+                        envoy_grpc:
+                          cluster_name: local_opa_pdp_uds
+                        timeout: 0.05s
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router</code></pre>
+<p>By terminating TLS 1.3 with mandatory client-certificate validation (<code>require_client_certificate: true</code>) and enforcing a 50-millisecond local gRPC timeout to the co-located OPA engine with <code>failure_mode_allow: false</code>, the PEP guarantees both five-nines availability and uncompromised Zero Trust enforcement.</p>
+<h2 id="u01_s11">1.3. Governance &amp; Adversary Modeling: NIST CSF 2.0, MITRE ATT&amp;CK &amp; the Pyramid of Pain</h2>
+<h3 id="u01_s12">1.3.1. Operationalizing NIST Cybersecurity Framework (CSF) 2.0 &amp; <code>Govern</code></h3>
+<p>Technical architectures survive budget cycles only when anchored to executive risk management. <strong>NIST Cybersecurity Framework (CSF) 2.0</strong> fundamentally modernized enterprise governance by introducing <strong>Govern (<code>GV</code>)</strong> as a central hub orchestrating all five operational lifecycle functions (<code>Identify</code>, <code>Protect</code>, <code>Detect</code>, <code>Respond</code>, <code>Recover</code>).</p>
+<p>Under EU NIS2 Article 20 (which holds management bodies directly accountable for approving and overseeing cyber risk-management measures) and US SEC Item 1.05 / Item 106 governance disclosures, CISOs and Principal Architects map technical engineering metrics directly onto the six CSF 2.0 functions:</p>
+<table><thead><tr><th>NIST CSF 2.0 Function</th><th>Core Strategic Mandate</th><th>Concrete Engineering Metric &amp; Board KPI (<code>finvault-global.example</code>)</th></tr></thead><tbody><tr><td><strong><code>Govern (GV)</code></strong></td><td>Establish risk appetite, executive oversight, policy authority, and <strong>C-SCRM</strong> supply-chain rules.</td><td>Percentage of critical Tier-1 vendors providing signed CycloneDX SBOMs and 24h incident notification SLAs (<code>Target: 100%</code>).</td></tr><tr><td><strong><code>Identify (ID)</code></strong></td><td>Maintain live visibility of assets, cloud APIs, data flows, and threat exposures.</td><td>Mean Time to Discover (MTTD-Asset) newly provisioned external DNS/cloud endpoints via EASM reconciliation (<code>Target: &lt; 15 min</code>).</td></tr><tr><td><strong><code>Protect (PR)</code></strong></td><td>Enforce identity, platform hardening, Zero Trust micro-segmentation, and encryption.</td><td>Percentage of workforce &amp; Tier-0 admin logins using phishing-resistant FIDO2 Passkeys (<code>Target: 100%</code>) and KEV patch SLA compliance.</td></tr><tr><td><strong><code>Detect (DE)</code></strong></td><td>Identify anomalous runtime, network, and identity behaviors rapidly with high signal.</td><td>Purple-team verified detection coverage across high-pyramid post-compromise behaviors (<code>Target: &lt; 3 min alert latency</code>).</td></tr><tr><td><strong><code>Respond (RS)</code></strong></td><td>Contain active incidents, revoke compromised tokens, and coordinate legal disclosures.</td><td>Automated CAE session revocation latency (<code>Target: &lt; 10 sec</code>) and readiness for 24h NIS2 early-warning reporting.</td></tr><tr><td><strong><code>Recover (RC)</code></strong></td><td>Restore trustworthy services from immutable backups within committed RTO/RPO targets.</td><td>Quarterly cleanroom recovery drill completion rate from <code>3-2-1-1-0</code> WORM Object-Lock vaults (<code>Target: 0 unverified errors</code>).</td></tr></tbody></table>
+<h3 id="u01_s13">1.3.2. High-Level Adversary Modeling and Bianco's Pyramid of Pain</h3>
+<p>While NIST CSF 2.0 aligns governance and engineering investment, <strong>MITRE ATT&amp;CK</strong> provides a common behavioral language connecting red-team verification, detection engineering, and architectural control design. Rather than fragmenting SOC engineering across hundreds of isolated atomic signatures that collapse whenever an adversary changes a command-line flag, Maya structures defensive coverage around three macro-tactical choke points:</p>
+<table><thead><tr><th>High-Level Tactical Stage</th><th>Core Adversary Operational Goal</th><th>Structural Choke Point &amp; Architectural Mitigation</th></tr></thead><tbody><tr><td><strong>Initial Access</strong></td><td>Cross external trust boundaries via credential phishing, exposed edge services, or third-party build compromises.</td><td>WebAuthn/FIDO2 origin-bound Passkeys, continuous EASM dangling-DNS remediation, signed SBOM/SLSA provenance verification.</td></tr><tr><td><strong>Credential &amp; Lateral Progression</strong></td><td>Extract active session tokens or directory secrets and pivot east-west toward crown-jewel enclaves.</td><td>Windows VBS/Credential Guard, short-lived OIDC workload identities, CAE session revocation, default-deny mTLS micro-segmentation.</td></tr><tr><td><strong>Impact &amp; Exfiltration</strong></td><td>Stage bulk regulated records for outbound transfer or destroy primary and backup storage volumes.</td><td>Default-deny egress allowlisting, envelope KMS field encryption, isolated <code>3-2-1-1-0</code> WORM <code>COMPLIANCE</code>-mode backup vaults.</td></tr></tbody></table>
+<p>This macro-choke-point methodology operationalizes David Bianco's <strong>Pyramid of Pain</strong>, which ranks forensic indicators by the operational friction inflicted on an adversary when defenders block or detect them:</p>
+<ul><li><strong>Base Tiers (<em>Hash Values</em>, <em>IP Addresses</em>, <em>Domain Names</em>):</strong> Commodity adversaries automate cloud proxy rotation, fast-flux domains, and polymorphic binary recompilation, rendering static hash or IP blocklists obsolete in seconds. Automated threat-intelligence feeds should consume these low-tier indicators machine-to-machine at zero human analyst cost.</li><li><strong>Middle Tiers (<em>Network / Host Artifacts</em> and <em>Tools</em>):</strong> Blocking characteristic TLS client fingerprints, custom C2 framing headers, or specific offensive tool memory patterns forces adversaries to rebuild loaders or rewrite transport wrappers.</li><li><strong>Apex Tier (<em>Tactics, Techniques, and Procedures — TTPs</em>):</strong> Detecting and blocking invariant <em>behaviors</em>—such as a web runtime container attempting an unapproved east-west connection to a database management subnet, or an identity attempting directory replication outside a Domain Controller IP—forces the adversary either to abandon the campaign or re-engineer their tradecraft from scratch.</li></ul>
+<h2 id="u01_s14">1.4. External Attack Surface Management (EASM), Secretless OIDC &amp; PTES Governance</h2>
+<h3 id="u01_s15">1.4.1. Certificate Transparency, DNS <code>CAA</code> Binding &amp; Dangling <code>CNAME</code> Prevention</h3>
+<p>Modern enterprises spin up and tear down hundreds of cloud load balancers, CDN distributions, regional marketing portals, and vendor SaaS integrations monthly. <strong>External Attack Surface Management (EASM)</strong> ensures no internet-reachable asset drifts outside governance across three continuous defensive workflows:</p>
+<ol><li><strong>Certificate Transparency (CT) Monitoring &amp; RFC 8657 <code>CAA</code> Lockdown:</strong> Because all major browsers require publicly trusted TLS certificates to be logged in public <strong>Certificate Transparency</strong> Merkle trees (<code>RFC 6962</code> / <code>RFC 9162</code>), subscribing defensively to CT streams for <code>aegiscloud.io</code> alerts security teams within minutes if an unapproved team provisions a shadow subdomain certificate. Pairing CT monitoring with authoritative DNS <strong>Certification Authority Authorization (<code>CAA</code>)</strong> records restricts issuance strictly to approved CAs and specific account URIs (<code>RFC 8657</code>), blocking unauthorized certificate requests even if an attacker briefly hijacks a validation path:</li></ol>
+<pre><code>; Authoritative DNS CAA Policy for aegiscloud.io (RFC 8659 + RFC 8657 Account Pinning)
+aegiscloud.io.  3600  IN  CAA  0 issue "letsencrypt.org; validationmethods=dns-01; accounturi=https://acme-v02.api.letsencrypt.org/acme/acct/90441200"
+aegiscloud.io.  3600  IN  CAA  0 issuewild ";"
+aegiscloud.io.  3600  IN  CAA  0 iodef "mailto:soc-cert-alerts@aegiscloud.io"</code></pre>
+<p>Notice <code>issuewild ";"</code> above: explicitly forbidding wildcard TLS certificates (<code>*.aegiscloud.io</code>) eliminates the risk that a single leaked wildcard private key compromises every subdomain across the organization.</p>
+<ol><li><strong>Eradicating Dangling <code>CNAME</code> Subdomain Takeovers:</strong> Subdomain takeover occurs when an authoritative DNS zone retains a <code>CNAME</code> alias (such as <code>partners.aegiscloud.io -&gt; aegis-partner-portal.external-paas.example</code>) <em>after</em> the underlying cloud bucket, CDN distribution, or PaaS application is deleted. Because the external multi-tenant provider releases the unclaimed namespace back into its public registration pool, an outside party can register that exact resource name and serve attacker-controlled pages, harvest scoped cookies, or abuse OAuth redirect allowlists matching <code>*.aegiscloud.io</code>.</li><li><strong>Atomic IaC Teardown Ordering &amp; Reconciler Gates:</strong> Infrastructure-as-Code pipelines must enforce a strict state invariant: <strong>delete or repoint the authoritative DNS record first, verify TTL expiration, and only then deprovision the underlying cloud endpoint</strong>.</li></ol>
+<p>Noah runs the following purely defensive Python reconciliation gate in CI/CD, comparing <code>aegiscloud.io</code>'s internal exported authoritative DNS zone inventory against active Terraform-managed cloud endpoints to catch unowned aliases or missing <code>CAA</code> policies before drift reaches production:</p>
+<pre><code>"""Defensive IaC-to-DNS Zone Hygiene Reconciler (Internal State Audit)."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+
+def reconcile_owned_dns_inventory(
+    zone_export_path: Path,
+    active_terraform_targets_path: Path,
+) -&gt; list[str]:
+    zone_data = json.loads(zone_export_path.read_text(encoding="utf-8"))
+    active_targets = set(json.loads(active_terraform_targets_path.read_text(encoding="utf-8"))["endpoints"])
+
+    violations: list[str] = []
+    has_caa_issue = False
+    has_wildcard_deny = False
+
+    for rec in zone_data.get("records", []):
+        rtype = rec["type"].upper()
+        name = rec["name"].lower()
+        value = rec["value"].strip()
+
+        if rtype == "CAA" and name == zone_data["zone_root"]:
+            if 'issue "' in value and value != '0 issue ";"':
+                has_caa_issue = True
+            if 'issuewild ";"' in value:
+                has_wildcard_deny = True
+
+        if rtype == "CNAME":
+            normalized_target = value.rstrip(".").lower()
+            if normalized_target not in active_targets:
+                violations.append(
+                    f"[CRITICAL_DANGLING_OR_UNOWNED_CNAME] {name} points to "
+                    f"'{normalized_target}' absent from active Terraform state!"
+                )
+
+    if not has_caa_issue or not has_wildcard_deny:
+        violations.append("[HIGH_CAA_DRIFT] Root zone missing pinned CAA issue or explicit issuewild deny.")
+
+    return violations
+
+
+if __name__ == "__main__":
+    # Evaluates local exported Route53/Cloudflare JSON state against Terraform outputs
+    sample_zone = Path("state/aegiscloud_dns_export.json")
+    sample_tf = Path("state/terraform_active_endpoints.json")
+    if sample_zone.exists() and sample_tf.exists():
+        for finding in reconcile_owned_dns_inventory(sample_zone, sample_tf):
+            print(finding)</code></pre>
+<p>To complement preventive CI/CD reconciliation with real-time SOC visibility, Maya deploys a concise <strong>Sigma</strong> cloud-audit detection alerting whenever any principal outside the dedicated Terraform DNS automation role modifies <code>CNAME</code> or <code>CAA</code> records in production:</p>
+<pre><code>title: Unauthorized Out-of-Band Production DNS CNAME or CAA Modification
+id: 3f71a9b2-61d4-4c88-9b2a-2026aegis104
+status: stable
+description: Alerts when public DNS CNAME or CAA records change outside the approved IaC OIDC role.
+author: Maya (AegisCloud Detection Engineering)
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection_dns_change:
+        eventSource: 'route53.amazonaws.com'
+        eventName: 'ChangeResourceRecordSets'
+    filter_approved_iac_role:
+        userIdentity.sessionContext.sessionIssuer.userName: 'aegis-dns-terraform-oidc'
+    condition: selection_dns_change and not filter_approved_iac_role
+falsepositives:
+    - Emergency break-glass DNS failovers (must link to active incident ticket)
+level: high</code></pre>
+<h3 id="u01_s16">1.4.2. Eradicating Static Secrets via Pre-Receive Scanning &amp; OIDC Workload Federation</h3>
+<p>Hardcoded cloud IAM access keys, database connection URIs, and SaaS bearer tokens leaked inside developer Git commits, CI/CD environment variables, or Slack transcripts represent one of the highest-velocity initial access pathways in modern cloud breaches. Eliminating static secret sprawl requires pairing <strong>repository push protection</strong> with <strong>cryptographic workload identity federation</strong>:</p>
+<ol><li><strong>Pre-Commit &amp; Server-Side Pre-Receive Secret Blocking:</strong> Client-side pre-commit hooks can be bypassed accidentally with <code>git commit --no-verify</code>, so enterprise Git platforms must enforce <strong>server-side pre-receive secret push protection</strong> rejecting pushes containing high-entropy tokens, private keys, or structured provider prefixes before objects ever land in remote Git history.</li><li><strong>OpenID Connect (OIDC) Workload Identity Federation:</strong> Instead of storing long-lived <code>AWS_SECRET_ACCESS_KEY</code> or GCP service-account JSON files inside CI/CD secret vaults, the CI runner requests a short-lived, asymmetrically signed OIDC JWT (<code>id-token</code>) from the build platform and presents it directly to the cloud provider's Security Token Service (<code>AssumeRoleWithWebIdentity</code>).</li></ol>
+<p>Crucially, the cloud IAM trust policy must bind the <code>sub</code> (Subject) claim strictly to the <strong>exact repository, protected branch or environment, and workflow ref</strong>—preventing an untrusted feature-branch pull request from assuming production deployment privileges:</p>
+<pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "EnforceStrictBranchBoundOIDCFederation",
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+          "token.actions.githubusercontent.com:sub": "repo:aegiscloud/clearing-api:environment:prod-us-east"
+        }
+      }
+    }
+  ]
+}</code></pre>
+<p>Paired with the locked-down IAM trust policy above, the GitHub Actions deployment workflow runs with zero stored cloud secrets:</p>
+<pre><code>name: zero-static-secret-prod-deploy
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-verified-release:
+    runs-on: ubuntu-latest
+    environment: prod-us-east
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exchange Ephemeral OIDC Token for Scoped Cloud Session
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/aegis-clearing-prod-oidc
+          aws-region: us-east-1
+          role-session-name: gha-prod-clearing-oidc</code></pre>
+<h3 id="u01_s17">1.4.3. Authorized Assessment Governance &amp; PTES Rules of Engagement (RoE)</h3>
+<p>Architectural controls must be verified continuously through adversarial simulation—yet undisciplined testing risks production outages, third-party cloud terms-of-service violations, and criminal liability. Every internal red-team exercise, external penetration test, or purple-team validation at <code>finvault-global.example</code> operates under a formal <strong>Penetration Testing Execution Standard (PTES) Rules of Engagement (RoE)</strong> counter-signed by legal counsel and infrastructure owners:</p>
+<ul><li><strong>Precision Asset &amp; Multi-Tenant Scoping:</strong> Enumerates exact authorized IPv4/IPv6 CIDRs, FQDNs, API base paths, and cloud account IDs, while explicitly prohibiting testing against shared third-party SaaS multi-tenant control planes lacking vendor authorization.</li><li><strong>Active-Telemetry Purple-Team Deconfliction:</strong> Assessment source IPs are registered with Maya's SOC leadership for escalation routing, <em>never</em> allowlisted or muted inside EDR, WAF, or SIEM pipelines. Measuring whether the SOC detects and contains the authorized assessment within its target 3-minute SLA is half the value of the exercise.</li><li><strong>Rate Caps, Fragile-System Exclusions &amp; Emergency Halt:</strong> Defines maximum requests-per-second budgets, excludes safety-critical or legacy fragile nodes, and establishes an authenticated out-of-band communication channel empowered to freeze assessment traffic within sixty seconds if production latency degrades.</li><li><strong>Regulated Data Handling &amp; Cryptographic Erasure:</strong> Prohibits exfiltrating real customer PII/financial records—substituting synthetic canary markers to prove access—and requires verifiable cryptographic destruction of all assessment logs and captures upon final report sign-off.</li></ul>
+<table><thead><tr><th>PTES Assessment Phase</th><th>Mandatory Engineering Safeguard</th><th>Auditable Sign-Off Evidence</th></tr></thead><tbody><tr><td><strong>1. Pre-Engagement Scoping</strong></td><td>Verify legal asset title, cloud multi-tenant exclusions, and out-of-band circuit-breaker contacts.</td><td>Counter-signed PTES RoE &amp; legal authorization letter.</td></tr><tr><td><strong>2. Active Execution &amp; Deconfliction</strong></td><td>Cap request rates (<code>RPS</code>), keep SIEM/EDR detections active, and route escalations via SOC leadership.</td><td>Timestamped purple-team telemetry &amp; SOC detection-latency scorecard.</td></tr><tr><td><strong>3. Post-Engagement Closeout</strong></td><td>Verify zero residual test accounts/keys remain and wipe assessment storage volumes cryptographically.</td><td>Signed artifact-destruction attestation &amp; remediated IaC pull requests.</td></tr></tbody></table>
+<blockquote><p><strong>2026–2027 Standard Update:</strong> Under ISO/IEC 27001:2022 Annex A (<code>A.8.34</code>, Protection of Information Systems During Audit Testing) and EU DORA digital operational resilience testing mandates, organizations must retain auditable proof that security assessments never bypassed change-control safeguards or exposed live customer datasets.</p></blockquote>
+<h2 id="u01_s18">Chapter 1 Executive Summary &amp; Production Defense Checklist</h2>
+<ul><li><strong>Design across all six security pillars:</strong> Enforce Confidentiality, Integrity, Availability, Authenticity, Non-Repudiation (<code>RFC 3161</code> + WORM audit logs), and statutory Privacy-by-Design purpose limitation simultaneously.</li><li><strong>Couple every Defense-in-Depth tier to observability:</strong> Stream structured security events from network, workload, application, and KMS data tiers into centralized SIEM analytics so blocked probes drive dynamic risk scoring.</li><li><strong>Eliminate location-based implicit trust (NIST SP 800-207):</strong> Replace split-tunnel corporate VPNs and flat VPC routing with authenticated Policy Enforcement Points (PEPs) backed by externalized Policy-as-Code (<code>Envoy</code> + <code>OPA Rego</code>).</li><li><strong>Enforce Continuous Access Evaluation (CAE):</strong> Wire EDR, MDM, and IdP posture transmitters to Policy Administrators via OpenID Shared Signals Framework (<code>SSF/CAEP</code>) events so mid-session compromises terminate active streams in seconds.</li><li><strong>Anchor board reporting in NIST CSF 2.0 <code>Govern</code>:</strong> Tie technical engineering KPIs (Passkey coverage, EASM discovery latency, cleanroom recovery RTO/RPO) directly to executive risk appetite and C-SCRM vendor contracts.</li><li><strong>Engineer detections at the top of the Pyramid of Pain:</strong> Automate low-tier hash/IP feeds machine-to-machine while focusing human detection engineering on invariant post-compromise and east-west behavioral choke points.</li><li><strong>Automate DNS <code>CAA</code> and dangling-<code>CNAME</code> hygiene:</strong> Forbid wildcard certificates where unnecessary (<code>issuewild ";"</code>), pin approved CA account URIs (<code>RFC 8657</code>), and enforce atomic IaC teardown ordering that removes DNS records <em>before</em> releasing cloud endpoints.</li><li><strong>Eradicate static CI/CD credentials:</strong> Combine server-side Git pre-receive secret push protection with strict branch- and environment-bound <code>sub</code> claims in OIDC workload identity federation.</li></ul>
+<h2 id="u01_s19">Chapter 1 Situational Review Questions</h2>
+<p><strong>Question 1:</strong> <code>finvault-global.example</code> encrypts all customer telemetry in transit with TLS 1.3 and at rest with HSM-backed AES-256-GCM. However, an internal analytics team configures a microservice to ingest customer clearing metadata into an undeclared behavioral-advertising model without user consent or privacy-notice disclosures. Which attribute of the extended six-pillar security model has been directly violated?</p>
+<ul><li>A. Confidentiality, because TLS 1.3 failed to encrypt payload metadata inside the microservice memory space.</li><li>B. Privacy, because authorized internal systems processed personal data outside declared purpose-limitation and lawful consent boundaries.</li><li>C. Non-repudiation, because the marketing model lacked an RFC 3161 trusted timestamp ledger.</li><li>D. Availability, because secondary model training competes with primary transaction database IOPS.</li></ul>
+<blockquote><p><strong>Correct Answer:</strong> <code>&lt;conceptual_placeholder&gt;</code> — Confidentiality restricts unauthorized external disclosure, whereas Privacy governs whether an authorized controller collects and processes personal data within declared purpose, minimization, and lawful consent boundaries. Even fully encrypted internal pipelines violate statutory privacy engineering principles when repurposing regulated attributes without authorization.</p></blockquote>
+<p><strong>Question 2:</strong> Liam has deployed a NIST SP 800-207 Zero Trust Architecture across <code>aegiscloud.io</code> using Envoy Proxy PEPs and OPA Rego policies. Twelve minutes into an engineer's 60-minute authenticated session, the laptop's EDR sensor detects suspicious memory-injection activity. Which architectural mechanism ensures active data-plane access is terminated within seconds rather than waiting 48 minutes for JWT expiration?</p>
+<ul><li>A. Increasing the perimeter firewall's NAT state-table timeout across the <code>10.40.0.0/16</code> VPC.</li><li>B. Continuous Access Evaluation (CAE) over the OpenID Shared Signals Framework (SSF/CAEP), transmitting a signed <code>secevent+jwt</code> token to the Policy Administrator to revoke session state at the PEP immediately.</li><li>C. Issuing 24-hour static client IP allowlists synchronized nightly via cron jobs.</li><li>D. Moving backend databases onto public subnets protected solely by complex database passwords.</li></ul>
+<blockquote><p><strong>Correct Answer:</strong> <code>&lt;conceptual_placeholder&gt;</code> — Under NIST SP 800-207 paired with Continuous Access Evaluation, session trust is continuously re-evaluated across the Control Plane rather than frozen at initial login. Real-time SSF/CAEP Security Event Tokens notify the Policy Decision Point of device-compliance changes so inline Policy Enforcement Points sever active streams immediately.</p></blockquote>
+<p><strong>Question 3:</strong> Following a seasonal product launch, an infrastructure team deletes an unused third-party PaaS instance previously serving <code>launch.aegiscloud.io</code>, but leaves the authoritative DNS <code>CNAME</code> record pointing to the deprovisioned provider hostname. What specific architectural exposure does this create, and which IaC discipline prevents it?</p>
+<ul><li>A. BGP route hijacking; prevented by disabling DNSSEC validation on recursive resolvers.</li><li>B. Subdomain takeover via a dangling <code>CNAME</code>; prevented by atomic IaC teardown ordering that deletes authoritative DNS delegations prior to releasing external cloud endpoints, backed by continuous zone-to-state reconciliation.</li><li>C. TLS downgrade exhaustion; prevented by rotating internal PostgreSQL passwords monthly.</li><li>D. ARP cache poisoning across the public Internet; prevented by enabling jumbo Ethernet frames.</li></ul>
+<blockquote><p><strong>Correct Answer:</strong> <code>&lt;conceptual_placeholder&gt;</code> — When an authoritative DNS <code>CNAME</code> continues pointing to a released multi-tenant cloud hostname, an external party can claim that resource name and serve fraudulent content under a trusted enterprise subdomain. Enforcing DNS-first deletion ordering in IaC pipelines and auditing zone exports against active cloud state eliminates dangling delegations.</p></blockquote>
+<p><strong>Question 4:</strong> Maya reviews quarterly SOC metrics and finds Tier-1 analysts spend 70% of their hours manually adding outbound IPv4 addresses from threat reports into firewall blocklists, yet automated adversaries resume probing <code>aegiscloud.io</code> minutes later from fresh cloud residential proxies. According to Bianco's Pyramid of Pain, how should detection engineering shift?</p>
+<ul><li>A. Automate ephemeral IP/hash ingestion machine-to-machine while focusing detection engineering on higher-tier behavioral invariants and architectural TTP choke points that force adversaries to redesign core operational tradecraft.</li><li>B. Replace IPv4 blocklists purely with static MD5 file-hash lists to achieve permanent adversary disruption.</li><li>C. Disable SIEM ingestion of identity and workload telemetry to reduce daily alert volume.</li><li>D. Rely exclusively on annual vendor compliance questionnaires instead of runtime telemetry.</li></ul>
+<blockquote><p><strong>Correct Answer:</strong> <code>&lt;conceptual_placeholder&gt;</code> — Ephemeral indicators at the base of the Pyramid of Pain—such as single-build hashes and disposable proxy IP addresses—impose near-zero rotation cost on adversaries. Concentrating engineering effort on invariant execution, identity, and lateral-movement behaviors inflicts durable operational friction at the apex of the pyramid.</p></blockquote>
+<p><strong>Question 5:</strong> Under <strong>NIST Cybersecurity Framework (CSF) 2.0</strong>, why was the <code>Govern (GV)</code> function positioned as the central core surrounding <code>Identify</code>, <code>Protect</code>, <code>Detect</code>, <code>Respond</code>, and <code>Recover</code>?</p>
+<ul><li>A. To replace all technical cryptographic controls with third-party cyber-insurance policies.</li><li>B. To establish enterprise risk appetite, board-level executive accountability, policy oversight, and Cybersecurity Supply Chain Risk Management (C-SCRM) as the unifying foundation driving all five technical functions.</li><li>C. To restrict cybersecurity responsibilities exclusively to junior network administrators.</li><li>D. To deprecate incident response and recovery testing in cloud-native enterprises.</li></ul>
+<blockquote><p><strong>Correct Answer:</strong> <code>&lt;conceptual_placeholder&gt;</code> — NIST CSF 2.0 elevates <code>Govern</code> as a cross-cutting foundational hub aligning organizational strategy, statutory executive oversight (such as EU NIS2 and US SEC mandates), and supply-chain risk tolerances with technical operations. Every priority, budget allocation, and SLA threshold across <code>Identify</code> through <code>Recover</code> flows from <code>Govern</code> policies.</p></blockquote>
+<p><strong>Question 6:</strong> Noah configures GitHub Actions OIDC workload federation so CI/CD runners assume an AWS deployment role without static IAM keys. During code review, he notices the AWS IAM trust policy checks <code>"token.actions.githubusercontent.com:aud": "sts.amazonaws.com"</code> but uses a broad wildcard <code>"repo:aegiscloud/*"</code> on the <code>sub</code> condition. Why is this trust policy dangerous, and how must it be tightened?</p>
+<ul><li>A. Wildcards disable TLS encryption on AWS STS endpoints; tighten by hardcoding a static root access key instead.</li><li>B. Any untrusted pull request or non-production repository inside the <code>aegiscloud</code> GitHub organization could mint a valid OIDC token and assume the production deployment role; tighten <code>sub</code> to match the exact repository and protected production environment or branch.</li><li>C. OIDC tokens only work over unencrypted HTTP port 80 unless <code>sub</code> is deleted entirely.</li><li>D. AWS STS rejects all JWTs containing repository names longer than eight characters.</li></ul>
+<blockquote><p><strong>Correct Answer:</strong> <code>&lt;conceptual_placeholder&gt;</code> — OIDC federation eliminates static key storage, but authorization security depends entirely on strict claim scoping inside the cloud IAM trust policy. Pinning the <code>sub</code> condition to the exact repository and protected deployment environment prevents lateral privilege escalation from lower-trust repositories or unreviewed feature branches.</p></blockquote>
+<p><strong>Question 7:</strong> Within <code>10.40.0.0/16</code>, <code>web-edge</code> pods, <code>checkout-api</code> pods, and <code>reporting-worker</code> pods run inside a shared Kubernetes cluster. Applying NIST SP 800-207 micro-segmentation, how should east-west security be structured around the <code>ledger-db</code> tier?</p>
+<ul><li>A. Enforce default-deny Kubernetes <code>NetworkPolicy</code> ingress and egress rules on <code>ledger-db</code> combined with SPIFFE mTLS workload verification, permitting TCP <code>5432</code> connections exclusively from attested <code>checkout-api</code> pods.</li><li>B. Allow any pod inside the <code>10.40.0.0/16</code> VPC CIDR unrestricted TCP and UDP access to all internal ports.</li><li>C. Expose <code>ledger-db</code> on a public IPv4 address and rely on non-standard high TCP ports for obscurity.</li><li>D. Trust unauthenticated source IPv4 headers across NAT gateways as the sole authorization check.</li></ul>
+<blockquote><p><strong>Correct Answer:</strong> <code>&lt;conceptual_placeholder&gt;</code> — Zero Trust workload micro-segmentation combines Layer 3/4 default-deny kernel network policies with Layer 7 cryptographic workload identity (SPIFFE mTLS). If an adjacent <code>web-edge</code> or <code>reporting-worker</code> pod is compromised, east-west lateral movement toward <code>ledger-db</code> is blocked at both the kernel packet filter and the TLS handshake.</p></blockquote>
+<p><strong>Question 8:</strong> Ahead of an authorized purple-team assessment against <code>finvault-global.example</code>, a service owner asks to skip formal PTES scoping paperwork to save time and requests that the SOC allowlist the testers' source IP range inside SIEM and WAF pipelines so on-call engineers are not paged. How must the Principal Security Architect respond?</p>
+<ul><li>A. Approve both requests so the assessment finishes ahead of schedule with zero alert noise.</li><li>B. Require a counter-signed PTES Rules of Engagement defining exact asset boundaries, multi-tenant exclusions, and emergency halt contacts, while keeping SOC detections active (using leadership deconfliction rather than SIEM muting) to measure real detection and response SLAs.</li><li>C. Authorize testers verbally to probe upstream cloud-provider hypervisors without vendor consent.</li><li>D. Instruct assessors to archive live customer wire-transfer PII on personal USB drives as proof of impact.</li></ul>
+<blockquote><p><strong>Correct Answer:</strong> <code>&lt;conceptual_placeholder&gt;</code> — Legally and operationally sound verification requires a signed PTES Rules of Engagement establishing asset ownership boundaries, third-party cloud exclusions, data-minimization rules, and emergency circuit-breakers. Keeping SIEM and EDR pipelines active during deconflicted purple-team testing validates true end-to-end detection and response efficacy alongside preventive controls.</p></blockquote>
+<hr style='margin:36px 0;border:none;border-top:1px solid #cbd5e1;'/>
+<h1 id="u02_sample_s1">CHAPTER 2: TCP/IP &amp; IPV6 INTERNALS, AUTHORIZED NETWORK DISCOVERY &amp; INFRASTRUCTURE SERVICE HARDENING</h1>
+<p>Every Zero Trust Policy Enforcement Point, cloud security group, and Kubernetes service mesh ultimately enforces trust boundaries across concrete network packets, kernel socket states, and infrastructure daemons. When platform engineers treat underlying networking stacks as opaque commodities, unmonitored dual-stack IPv6 link-local channels, unencrypted east-west SMB shares, cleartext SNMP management strings, permissive DNS zone transfers, and static SSH key sprawl silently subvert upper-layer identity controls.</p>
+<p>This chapter dissects protocol encapsulation and stateful inspection across IPv4 and IPv6, engineers first-hop and kernel defenses against IPv6 Neighbor Discovery abuse, analyzes packet-by-packet TCP/UDP discovery dynamics alongside <strong>Zeek</strong> and <strong>Suricata</strong> Network Detection and Response (NDR) telemetry, and delivers production-ready hardening configurations for <strong>SMBv3.1.1</strong>, <strong>SNMPv3 <code>authPriv</code></strong>, <strong>DNSSEC / RPZ / DoT / DoH</strong>, <strong>OpenSSH Ed25519 Certificate Authorities</strong>, and dual-stack <strong><code>nftables</code></strong> workload firewalls.</p>
+<h2 id="u02_sample_s2">2.1. Protocol Encapsulation, MTU Dynamics &amp; Dual-Stack IPv4/IPv6 Attack Surfaces</h2>
+<h3 id="u02_sample_s3">2.1.1. OSI vs. TCP/IP Encapsulation, Header Parsing &amp; PMTUD Realities</h3>
+<p>While architectural specifications frequently reference the seven-layer <strong>ISO/OSI Reference Model</strong> to separate conceptual concerns, production operating system kernels implement the four-tier <strong>TCP/IP Protocol Suite</strong> (commonly analyzed across five operational boundaries distinguishing physical signaling from Layer 2 Ethernet/VLAN framing). As an application buffer descends through the kernel networking stack, each layer prepends deterministic header structures—and at Layer 2 appends a Frame Check Sequence (<code>FCS</code>) trailer—forming a distinct <strong>Protocol Data Unit (PDU)</strong>:</p>
+<table><thead><tr><th>TCP/IP Operational Tier</th><th>Corresponding OSI Layers</th><th>PDU Name &amp; Representative Protocols</th><th>Stateful Inspection &amp; Zero Trust Enforcement Boundary</th></tr></thead><tbody><tr><td><strong>Application Tier</strong></td><td>Layers 5, 6 &amp; 7 (Session, Presentation, Application)</td><td><strong>Message / Payload</strong> (<code>HTTPS</code>, <code>gRPC</code>, <code>DNS</code>, <code>SSH</code>, <code>SMBv3.1.1</code>, <code>SNMPv3</code>)</td><td><code>TLS 1.3</code> / <code>mTLS</code> cryptographic termination, L7 Envoy/NGFW schema validation, DNSSEC &amp; RPZ filtering.</td></tr><tr><td><strong>Transport Tier</strong></td><td>Layer 4 (Transport)</td><td><strong>Segment</strong> (<code>TCP</code>) / <strong>Datagram</strong> (<code>UDP</code>, <code>QUIC</code>)</td><td>Kernel connection tracking (<code>nf_conntrack</code>), <code>SYN</code> cookies, strict socket binding &amp; port minimization.</td></tr><tr><td><strong>Internet / Network Tier</strong></td><td>Layer 3 (Network)</td><td><strong>Packet</strong> (<code>IPv4</code>, <code>IPv6</code>, <code>ICMP</code>, <code>ICMPv6</code>, <code>IPsec ESP</code>)</td><td>VPC subnet micro-segmentation (<code>10.40.0.0/16</code>), strict Unicast Reverse Path Forwarding (<code>uRPF</code>), RPKI BGP origin validation.</td></tr><tr><td><strong>Link &amp; Physical Tiers</strong></td><td>Layers 1 &amp; 2 (Physical, Data Link)</td><td><strong>Frame / Bits</strong> (<code>Ethernet 802.3</code>, <code>802.1Q</code>, <code>ARP</code>, <code>NDP</code>, <code>802.1X</code>, <code>MACsec</code>)</td><td><code>802.1X</code> EAP-TLS port access control, Dynamic ARP Inspection (<code>DAI</code>), <code>RFC 6105</code> IPv6 RA Guard, <code>802.1AE MACsec</code>.</td></tr></tbody></table>
+<p>Two subtle Layer 3 architectural nuances routinely trip up firewall engineers during cloud migrations across <code>aegiscloud.io</code>:</p>
+<ol><li><strong>IPv4 Variable Headers vs. IPv6 Extension Header Chains:</strong> IPv4 uses a variable 20-to-60-byte header with in-network router fragmentation permitted (unless the <code>DF</code> Don't Fragment bit is set). By contrast, <strong>IPv6 (<code>RFC 8200</code>)</strong> enforces a streamlined fixed <strong>40-byte base header</strong> and eliminates in-flight router fragmentation entirely, chaining optional behaviors (Hop-by-Hop, Routing, Fragment, ESP) via linked <strong>IPv6 Extension Headers</strong> preceding the TCP/UDP transport header. Legacy stateless ACLs that inspect fixed byte offsets rather than walking the full IPv6 <code>Next Header</code> chain can fail to locate the Layer 4 destination port—which is why modern dual-stack firewalls (<code>nftables</code> <code>inet</code> tables and stateful NGFWs) drop malformed or deprecated Type 0 Routing headers and reassemble fragments prior to transport evaluation.</li><li><strong>Path MTU Discovery (PMTUD) vs. Blanket ICMP Blocking:</strong> Because IPv6 routers never fragment oversized packets in transit (and modern IPv4 TLS 1.3 / QUIC streams set <code>DF=1</code>), endpoints rely on <strong>ICMPv4 Type 3 Code 4 (<code>Fragmentation Needed</code>)</strong> and <strong>ICMPv6 Type 2 (<code>Packet Too Big</code>)</strong> control messages to negotiate Path MTU across encapsulated VPC overlays, WireGuard/IPsec tunnels, and PPPoE links. Blanket firewall policies that naively drop <em>all</em> ICMP and ICMPv6 create "PMTUD black holes" where TCP <code>SYN/ACK</code> handshakes succeed (tiny packets), yet TLS 1.3 certificate flights (<code>&gt; 1500</code> bytes) hang indefinitely. Hardened firewalls selectively rate-limit and permit essential PMTUD message types while blocking unauthenticated redirects and rogue router advertisements.</li></ol>
+<h3 id="u02_sample_s4">2.1.2. Dual-Stack IPv6 Shadow Planes, SLAAC &amp; NDP First-Hop Risks</h3>
+<p>Every mainstream server and endpoint platform—Ubuntu 24.04 LTS, RHEL 9/10, Windows 11, Windows Server 2025, and macOS—ships with <strong>dual-stack IPv6 enabled and preferred by default (<code>RFC 6724</code>)</strong>. Whenever a network interface initializes, the kernel automatically assigns a link-local address inside <code>fe80::/10</code> derived from either a MAC-based EUI-64 identifier or privacy-preserving <strong>RFC 7217</strong> opaque interface hashes.</p>
+<p>A pervasive enterprise security gap occurs when network teams deploy meticulous IPv4 micro-segmentation, IPv4 DHCP snooping, and IPv4 SIEM dashboards across <code>10.40.0.0/16</code>, yet assume <em>"we don't use IPv6"</em> simply because no upstream ISP IPv6 BGP prefix was provisioned. On any shared Layer 2 broadcast domain or unisolated hypervisor bridge, link-local IPv6 remains live across every host.</p>
+<p>Unlike IPv4, which resolves MAC addresses via broadcast ARP and assigns parameters via DHCPv4, IPv6 orchestrates link-layer resolution and host configuration through <strong>Neighbor Discovery Protocol (NDP, <code>RFC 4861</code>)</strong> carried over multicast <strong>ICMPv6</strong>:</p>
+<ul><li><strong>Router Solicitation (<code>RS</code>, ICMPv6 Type 133) &amp; Router Advertisement (<code>RA</code>, ICMPv6 Type 134):</strong> Booting hosts multicast an <code>RS</code> to <code>ff02::2</code> (<em>all-routers</em>). Routers reply with an <code>RA</code> to <code>ff02::1</code> (<em>all-nodes</em>) advertising 64-bit global/ULA prefixes for <strong>Stateless Address Autoconfiguration (SLAAC)</strong>, default router preference, <code>M</code>/<code>O</code> DHCPv6 flags, and Recursive DNS Server (<code>RDNSS</code>, <code>RFC 8106</code>) addresses.</li><li><strong>Neighbor Solicitation (<code>NS</code>, ICMPv6 Type 135) &amp; Neighbor Advertisement (<code>NA</code>, ICMPv6 Type 136):</strong> Replaces broadcast ARP with targeted solicited-node multicast (<code>ff02::1:ff00:0/104</code>) to map IPv6 addresses to Layer 2 MAC addresses and perform Duplicate Address Detection (<code>DAD</code>).</li></ul>
+<p>Because standard NDP messages carry zero built-in cryptographic authentication, any compromised workstation sitting on an unhardened Layer 2 VLAN can transmit unsolicited ICMPv6 Type 134 Router Advertisements asserting <code>High</code> router preference alongside a rogue IPv6 prefix and rogue <code>RDNSS</code> resolver. Under <code>RFC 6724</code> default address selection, neighboring Windows and Linux dual-stack endpoints immediately auto-configure an IPv6 address and route traffic over the newly advertised IPv6 gateway—bypassing IPv4-only firewalls and NDR taps entirely.</p>
+<h3 id="u02_sample_s5">2.1.3. Enterprise First-Hop IPv6 Switch Hardening &amp; Kernel <code>sysctl</code> Baseline</h3>
+<p>Liam eliminates dual-stack first-hop exposure across <code>finvault-global.example</code> through three synchronized layers:</p>
+<ol><li><strong>Access-Switch Hardware Enforcement (<code>RFC 6105</code> IPv6 RA Guard, DHCPv6 Guard &amp; ND Inspection):</strong> Managed enterprise switches classify ports explicitly into <em>Host/Untrusted</em> ports versus <em>Router/Trusted Uplink</em> trunks. Any ICMPv6 Type 134 Router Advertisement, Type 137 Redirect, or UDP <code>547</code> DHCPv6 <code>ADVERTISE</code>/<code>REPLY</code> frame ingressing an untrusted host port is dropped in switch ASIC silicon and triggers an SNMPv3/Syslog security violation:</li></ol>
+<pre><code>! Representative Enterprise Campus / Datacenter Switch First-Hop IPv6 Policy
+ipv6 nd raguard policy HOST_ACCESS_STRICT
+ device-role host
+!
+ipv6 nd raguard policy UPLINK_ROUTER_TRUSTED
+ device-role router
+ trusted-port
+!
+ipv6 dhcp guard policy HOST_DHCPV6_CLIENT_ONLY
+ device-role client
+!
+interface GigabitEthernet1/0/12
+ description Workstation-Access-Port
+ switchport mode access
+ ipv6 nd raguard attach-policy HOST_ACCESS_STRICT
+ ipv6 dhcp guard attach-policy HOST_DHCPV6_CLIENT_ONLY
+ ipv6 snooping</code></pre>
+<ol><li><strong>Dual-Stack Parity in Firewalls and Telemetry:</strong> Every workload firewall uses dual-stack <code>nftables</code> <code>inet</code> tables (evaluating IPv4 and IPv6 identically), and every Zeek/Suricata sensor ingests <code>ip6</code> and <code>icmp6</code> traffic streams into SIEM analytics.</li><li><strong>Hardened Linux Kernel Network Stack (<code>/etc/sysctl.d/99-zero-trust-net.conf</code>):</strong> Server kernels disable untrusted IPv6 Router Advertisements, ICMP redirects, and source-routed packets while enforcing strict Unicast Reverse Path Forwarding (<code>rp_filter = 1</code>) and cryptographic TCP <code>SYN</code> cookies:</li></ol>
+<pre><code># /etc/sysctl.d/99-zero-trust-net.conf — Production Dual-Stack Kernel Baseline
+# Mitigate SYN backlog exhaustion and enforce RFC 1337 TIME-WAIT assassination protection
+net.ipv4.tcp_syncookies = 1
+net.ipv4.tcp_rfc1337 = 1
+net.ipv4.tcp_max_syn_backlog = 4096
+
+# Enforce strict Reverse Path Filtering (anti-spoofing) and reject source routing
+net.ipv4.conf.all.rp_filter = 1
+net.ipv4.conf.default.rp_filter = 1
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv6.conf.all.accept_source_route = 0
+
+# Reject all unauthenticated ICMPv4 and ICMPv6 routing redirects
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv6.conf.all.accept_redirects = 0
+net.ipv6.conf.default.accept_redirects = 0
+
+# Disable untrusted SLAAC Router Advertisement auto-configuration on static/cloud servers
+net.ipv6.conf.all.accept_ra = 0
+net.ipv6.conf.default.accept_ra = 0
+net.ipv6.conf.all.autoconf = 0
+net.ipv6.conf.default.autoconf = 0</code></pre>
+<h2 id="u02_sample_s6">2.2. TCP State-Machine Mechanics, Authorized Discovery &amp; NDR Detection Engineering</h2>
+<h3 id="u02_sample_s7">2.2.1. TCP Header Control Flags, Sequence Numbers &amp; SYN Cookies</h3>
+<p>Transmission Control Protocol (<code>RFC 9293</code>) provides reliable, ordered byte-stream delivery over stateless IP networks by coordinating endpoint state machines via eight 1-bit control flags inside byte 13 of the TCP header: <code>CWR</code> (Congestion Window Reduced), <code>ECE</code> (ECN-Echo), <code>URG</code> (Urgent pointer valid), <code>ACK</code> (Acknowledgment field significant), <code>PSH</code> (Push buffered data to application), <code>RST</code> (Abrupt connection reset), <code>SYN</code> (Synchronize initial sequence numbers), and <code>FIN</code> (No more data from sender).</p>
+<p>A standard TCP connection establishes state via the <strong>Three-Way Handshake</strong>:</p>
+<ol><li><strong>Client <code>SYN</code>:</strong> The initiating kernel chooses a cryptographically randomized 32-bit Initial Sequence Number (<code>ISN</code>, preventing blind off-path spoofing), sets <code>SYN=1, ACK=0</code> (<code>seq = c</code>), and transitions its socket to <code>SYN-SENT</code>.</li><li><strong>Server <code>SYN/ACK</code>:</strong> If a process has bound the target port in <code>LISTEN</code> state and local firewall rules accept the packet, the server generates its own randomized ISN (<code>seq = s</code>), acknowledges the client's sequence (<code>ack = c + 1</code>), transmits <code>SYN=1, ACK=1</code>, and enters <code>SYN-RECEIVED</code>. When inbound <code>SYN</code> rates exceed backlog thresholds, <code>net.ipv4.tcp_syncookies = 1</code> encodes essential MSS and timestamp metadata directly into <code>s</code> using a keyed cryptographic hash—avoiding kernel memory exhaustion before the client proves IP reachability.</li><li><strong>Client <code>ACK</code>:</strong> The client verifies <code>ack == c + 1</code>, responds with <code>SYN=0, ACK=1</code> (<code>seq = c + 1, ack = s + 1</code>), and both kernels transition to <code>ESTABLISHED</code>, waking the server's blocking <code>accept()</code>/<code>epoll_wait()</code> system call in user space.</li></ol>
+<p>Conversely, if a TCP <code>SYN</code> reaches an unfiltered <strong>closed</strong> port, the target kernel immediately emits <code>RST=1, ACK=1</code> (<code>ack = c + 1</code>) to tear down the attempt cleanly. If an inline stateful firewall or <code>nftables</code> chain enforces <code>policy drop</code>, the packet vanishes silently with zero wire reply—forcing the sender to wait through exponential retransmission timeouts.</p>
+<figure><img src="../assets/csec_en_fig_ch02_tcp_scan.png" alt="Figure 2.1: TCP Three-Way Handshake vs. Half-Open SYN Scanning and Enterprise NDR Telemetry"/><figcaption>Figure 2.1: TCP Three-Way Handshake vs. Half-Open SYN Scanning and Enterprise NDR Telemetry</figcaption></figure>
+<h3 id="u02_sample_s8">2.2.2. Packet-Level Analysis of Authorized Discovery Modalities</h3>
+<p>Within the isolated <code>192.168.56.0/24</code> verification lab—or across production <code>10.40.0.0/16</code> enclaves governed by a counter-signed PTES Rules of Engagement—platform and security teams run <strong>Nmap</strong> audits to verify that actual listening sockets match declarative firewall manifests. Understanding how each discovery mode manipulates transport headers explains why certain probes evade application logs yet light up wire-level NDR sensors:</p>
+<table><thead><tr><th>Authorized Audit Modality</th><th>Wire Packet Exchange (Open vs. Closed vs. Dropped)</th><th>Kernel vs. User-Space Visibility &amp; Operational Trade-Off</th></tr></thead><tbody><tr><td><strong>TCP Connect (<code>-sT</code>)</strong></td><td>Invokes unprivileged OS <code>connect()</code>: <code>SYN</code> → <code>SYN/ACK</code> → <code>ACK</code> (<code>ESTABLISHED</code>), followed immediately by <code>RST</code> or <code>FIN</code> teardown. Closed ports return <code>RST/ACK</code>.</td><td>Requires no raw-socket root privileges; completes user-space <code>accept()</code>, writing explicit connection records in both daemon application logs and NDR flow tables.</td></tr><tr><td><strong>Half-Open SYN (<code>-sS</code>)</strong></td><td>Crafts raw-socket <code>SYN</code>. Open ports reply <code>SYN/ACK</code>, and the auditor immediately emits <code>RST</code> without completing Step 3 (Figure 2.1). Filtered ports return nothing.</td><td>Faster and avoids waking user-space application loggers on many daemons, but creates unmistakable <code>S1</code>/<code>REJ</code>/<code>S0</code> incomplete-handshake ratios in Zeek and Suricata NDR taps.</td></tr><tr><td><strong>UDP Service Audit (<code>-sU</code>)</strong></td><td>Transmits protocol-tailored UDP payloads (e.g., DNS status, NTP, SNMPv3 discovery). Closed ports emit <strong>ICMP Type 3 Code 3 (<code>Port Unreachable</code>)</strong>; open/dropped ports remain silent unless protocol payload replies.</td><td>Governed by kernel ICMP unreachable rate limiters (e.g., Linux limits ICMP Type 3 responses to ~1/sec per peer), requiring disciplined rate pacing to avoid false <code>open|filtered</code> ambiguity.</td></tr><tr><td><strong>Service Banner &amp; Safe Config Audit (<code>-sV</code> / safe <code>NSE</code>)</strong></td><td>Completes transport handshake and exchanges read-only protocol negotiation headers (e.g., inspecting TLS 1.3 cipher suites, SSH <code>KexAlgorithms</code>, or SMB signing flags).</td><td>Essential for verifying cryptographic hardening compliance (<code>SMBv3.1.1</code>, <code>SSH CA</code>), while generating distinct multi-port TLS JA4 client fingerprints across NDR sensors.</td></tr></tbody></table>
+<p>During authorized configuration verification inside <code>192.168.56.0/24</code>, engineers pair explicit rate ceilings (<code>--max-rate</code>) with read-only protocol compliance checks so legacy devices never suffer queue saturation:</p>
+<pre><code># Authorized Lab Compliance Audit (192.168.56.10 -&gt; 192.168.56.30)
+# Verifies exposed TCP services, TLS cipher suites, SSH algorithms, and SMB signing posture
+nmap -sV --version-light --max-rate 100 \
+  -p 22,53,80,443,445,8443 \
+  --script ssh2-enum-algos,ssl-enum-ciphers,smb2-security-mode \
+  192.168.56.30</code></pre>
+<h3 id="u02_sample_s9">2.2.3. Wire-Level NDR Detection Engineering with Suricata &amp; Zeek</h3>
+<p>Because no process inside a compromised container or guest VM needs to cooperate for passive network taps or VPC traffic mirrors to observe packets, <strong>Network Detection and Response (NDR)</strong> acts as an incorruptible ground-truth referee inside Zero Trust fabrics. Rather than maintaining fragile signatures tied to specific scanner user-agent strings, Maya organizes NDR reconnaissance detection across three high-level parent behavioral categories:</p>
+<ol><li><strong>Horizontal East-West Host Fan-Out:</strong> A single internal workload IP attempting connections toward sensitive administrative or database ports (<code>22/TCP</code>, <code>445/TCP</code>, <code>3389/TCP</code>, <code>5432/TCP</code>, <code>6379/TCP</code>) across multiple peer hosts within a rolling window—something a legitimate microservice constrained to declarative service-discovery endpoints never performs.</li><li><strong>Incomplete-Handshake &amp; Rejection Ratios (Vertical Sweep Anomaly):</strong> High concentrations of Zeek <code>S0</code> (unanswered <code>SYN</code>), <code>REJ</code> (<code>SYN</code> met by <code>RST/ACK</code>), or <code>RSTO</code> / half-open <code>SYN</code> → <code>SYN/ACK</code> → <code>RST</code> flows originating from one source toward diverse ports on a target server.</li><li><strong>ICMP Unreachable &amp; Protocol-Mismatch Bursts:</strong> Sudden surges in outbound ICMPv4 Type 3 Code 3 / ICMPv6 Type 1 Code 4 (<code>Port Unreachable</code>) messages indicating UDP service enumeration inside internal enclaves.</li></ol>
+<p>At the packet-inspection tier, the following <strong>Suricata</strong> rule alerts immediately on anomalous east-west <code>SYN</code> fan-out across <code>10.40.0.0/16</code> management and data ports:</p>
+    <div class="purchase-callout" style="font-family:'Segoe UI',sans-serif;">
+      <strong>End of Free Sample Preview.</strong> The complete 14-chapter commercial monograph (105,400 words) is published by <strong>Nguyen Van Kien (Kien Tech Publishing)</strong> on Google Play Books (<strong>GGKEY:0UNWR0PJ8BA</strong>) and available for direct institutional licensing via <a href="mailto:ngay29t9@gmail.com">ngay29t9@gmail.com</a>.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>© 2026 Nguyen Van Kien (Nguyễn Văn Kiên) — Kien Tech Publishing.</strong> All worldwide digital &amp; print rights reserved.<br/>
+      Official Publisher &amp; Rights Contact: <a style="color:#fde68a;" href="mailto:ngay29t9@gmail.com">ngay29t9@gmail.com</a>
+    </div>
+    <div>
+      Google Play Books Partner Center Publisher ID: <strong>10961800533626261157</strong><br/>
+      <a style="color:#93c5fd;" href="../verification.html">Copyright &amp; Imprint Verification Certificate</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>An Ninh Mạng và Bảo Mật Hệ Thống Hiện Đại — Nguyễn Văn Kiên | Kien Tech Publishing</title>
+  <style>
+:root {
+  --navy: #0f1f38;
+  --navy-light: #1a3358;
+  --slate: #334155;
+  --muted: #64748b;
+  --ivory: #f8f7f3;
+  --card: #ffffff;
+  --border: #dce2ec;
+  --accent: #1d4ed8;
+  --gold: #9a6b16;
+  --gold-bg: #fef9ec;
+  --green-bg: #ecfdf5;
+  --green-border: #10b981;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: #1e293b;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  background: var(--navy);
+  color: #f8fafc;
+  border-bottom: 3px solid #c99b3b;
+}
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.brand-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+.brand-sub {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.nav-links a:hover { color: #fde68a; text-decoration: none; }
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+.hero {
+  background: linear-gradient(135deg, #0f1f38 0%, #1d3557 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 38px 36px;
+  margin-bottom: 32px;
+  box-shadow: 0 10px 28px rgba(15, 31, 56, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(201, 155, 59, 0.22);
+  border: 1px solid #d4af37;
+  color: #fde68a;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.05rem;
+  margin: 0 0 12px 0;
+  line-height: 1.28;
+}
+.hero p {
+  margin: 0;
+  color: #dbeafe;
+  max-width: 820px;
+  font-size: 1.02rem;
+}
+.verify-banner {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 5px solid #16a34a;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-bottom: 34px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.verify-banner h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.12rem;
+  color: #14532d;
+}
+.verify-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px 24px;
+  font-size: 0.92rem;
+}
+.verify-item strong { color: #0f172a; }
+.section-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  color: var(--navy);
+  margin: 0 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+.book-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 28px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+@media (max-width: 760px) {
+  .book-card { grid-template-columns: 1fr; }
+  .book-cover-wrap { max-width: 220px; }
+}
+.book-cover-wrap img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+}
+.lang-pill {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  margin-bottom: 8px;
+}
+.book-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.42rem;
+  margin: 4px 0 6px 0;
+  color: var(--navy);
+}
+.book-subtitle {
+  font-size: 1rem;
+  color: var(--slate);
+  font-weight: 500;
+  margin: 0 0 14px 0;
+}
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 12px 0 18px 0;
+}
+.meta-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.meta-table td:first-child {
+  width: 190px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none !important;
+}
+.btn-primary {
+  background: var(--navy);
+  color: #ffffff;
+}
+.btn-primary:hover { background: var(--navy-light); }
+.btn-outline {
+  background: #ffffff;
+  color: var(--navy);
+  border: 1px solid #94a3b8;
+}
+.btn-outline:hover { background: #f1f5f9; }
+.sample-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 40px;
+  margin-top: 26px;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.75;
+}
+@media (max-width: 760px) {
+  .sample-box { padding: 20px 18px; }
+}
+.sample-box h1, .sample-box h2, .sample-box h3, .sample-box h4 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--navy);
+}
+.sample-box h1 {
+  font-size: 1.55rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+  margin-top: 32px;
+}
+.sample-box h2 { font-size: 1.24rem; margin-top: 26px; color: #1e3a8a; }
+.sample-box pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px 16px;
+  border-radius: 7px;
+  overflow-x: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.sample-box code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88em;
+  background: #f1f5f9;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.sample-box pre code { background: transparent; padding: 0; color: inherit; }
+.sample-box table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+}
+.sample-box th, .sample-box td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.sample-box th { background: #f1f5f9; color: var(--navy); }
+.sample-box blockquote {
+  margin: 16px 0;
+  padding: 12px 18px;
+  background: #f0f9ff;
+  border-left: 4px solid #0284c7;
+}
+.sample-box img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin: 12px auto;
+  display: block;
+}
+.sample-figure { margin: 22px 0; text-align: center; }
+.figcaption, figcaption {
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+  margin-top: 6px;
+}
+.toc-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 26px 30px;
+  margin-top: 24px;
+}
+.toc-part-label {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 18px 0 6px 0;
+}
+.toc-ch-item {
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 0.94rem;
+}
+.purchase-callout {
+  background: var(--gold-bg);
+  border: 1px solid #eab308;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-top: 28px;
+}
+footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  padding: 30px 24px;
+  font-size: 0.88rem;
+}
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+code.hash {
+  font-family: Consolas, monospace;
+  font-size: 0.8rem;
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  word-break: break-all;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <div class="brand-title">KIEN TECH PUBLISHING</div>
+      <div class="brand-sub">Official Academic &amp; Engineering Monograph Imprint of Nguyen Van Kien (Nguyễn Văn Kiên)</div>
+    </div>
+    <nav class="nav-links">
+      <a href="../index.html">Catalog</a>
+      <a href="../books/modern-cybersecurity-and-zero-trust-engineering.html">Cybersecurity (EN)</a>
+      <a href="../books/an-ninh-mang-va-bao-mat-he-thong-hien-dai.html">An Ninh Mạng (VI)</a>
+      <a href="../books/thiet-ke-he-thong-phan-tan-chiu-tai-lon.html">System Design (VI)</a>
+      <a href="../verification.html">Rights &amp; Ownership Verification</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div style="margin-bottom:16px;font-size:0.9rem;">
+    <a href="../index.html">← Back to Kien Tech Publishing Catalog</a>
+  </div>
+
+  <div class="book-card">
+    <div class="book-cover-wrap">
+      <img src="../assets/cover_cybersecurity_vi.jpg" alt="An Ninh Mạng và Bảo Mật Hệ Thống Hiện Đại Front Cover"/>
+    </div>
+    <div>
+      <span class="lang-pill">Vietnamese Original Edition (Tiếng Việt)</span>
+      <h3>An Ninh Mạng và Bảo Mật Hệ Thống Hiện Đại</h3>
+      <div class="book-subtitle">Kiến Trúc Zero Trust, Phòng Thủ Hạ Tầng Đám Mây và An Toàn Dữ Liệu</div>
+      <p>Comprehensive 14-chapter Vietnamese engineering monograph covering NIST SP 800-207 Zero Trust Architecture, dual-stack TCP/IPv6 hardening, CVSS v4.0 &amp; SBOM vulnerability governance, Passkeys/FIDO2, EDR/XDR malware defense, OWASP Web/API security, Cloud-Native Kubernetes, Agentic AI defense, NIST FIPS 203/204/205 Post-Quantum Cryptography, and Vietnam's Law on Personal Data Protection.</p>
+      <table class="meta-table">
+        <tr><td>Author &amp; Copyright Holder</td><td><strong>Nguyễn Văn Kiên</strong> (Legal Owner: Nguyen Van Kien / Nguyễn Văn Kiên)</td></tr>
+        <tr><td>Publisher Imprint</td><td><strong>Kien Tech Publishing</strong> (Sole-Proprietor Imprint of Nguyen Van Kien)</td></tr>
+        <tr><td>Catalog Identifier</td><td><strong>GGKEY:QK9BQWZ35KC</strong></td></tr>
+        <tr><td>Publication Date</td><td>December 10, 2026</td></tr>
+        <tr><td>Extent &amp; Format</td><td>112,732 words (approx. 470 print-equivalent pages) — Reflowable EPUB 3.0</td></tr>
+        <tr><td>Digital List Price</td><td><strong>$14.99 USD (428,000 VND)</strong></td></tr>
+        <tr><td>Edition Relationship</td><td>Vietnamese original edition; officially cross-linked to English Sister Edition <a href="modern-cybersecurity-and-zero-trust-engineering.html">GGKEY:0UNWR0PJ8BA</a></td></tr>
+        <tr><td>Master EPUB SHA-256</td><td><code class="hash">11ed389936031850ca322502347c5c6cd10e4f46a5018f6f2757e83fe3ab8359</code> (An_Ninh_Mang_Bao_Mat_He_Thong_2026_2027.epub)</td></tr>
+      </table>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#online-sample">Read Official Free Sample Chapters</a>
+        <a class="btn btn-outline" href="mailto:ngay29t9@gmail.com?subject=Purchase%20Inquiry%20-%20GGKEY:QK9BQWZ35KC">Direct Institutional / Reader Purchase ($14.99 USD (428,000 VND))</a>
+        <a class="btn btn-outline" href="../verification.html">View Copyright &amp; Ownership Certificate</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toc-card">
+    <h2 class="section-heading" style="margin-bottom:12px;">Complete 14-Chapter Table of Contents (112,732 Words)</h2>
+    <div class="toc-ch-item"><strong>Lời nói đầu &amp; Tuyên bố Pháp lý</strong> <span style="color:#64748b;font-size:0.84rem;">(2,421 words)</span> <span style="color:#16a34a;font-weight:700;font-size:0.8rem;">[FREE ONLINE SAMPLE BELOW]</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">1. Bức tranh An ninh mạng 2026–2027: Kỷ nguyên Hội tụ của AI, Đám mây và Pháp lý Dữ liệu • 2. Đối tượng Độc giả và Lộ trình Học tập qua 5 Phần (14 Chương) • 3. Tuyên bố Pháp lý và Đạo đức Nghề nghiệp An toàn Thông tin • 4. Hướng dẫn Tự dựng Phòng Lab Thực hành Cô lập An toàn (Chuẩn 2026)</div></div><div class="toc-part-label">PHẦN I — NỀN TẢNG KIẾN TRÚC BẢO MẬT &amp; QUẢN LÝ BỀ MẶT TẤN CÔNG</div><div class="toc-ch-item"><strong>CHƯƠNG 1: KIẾN TRÚC AN TOÀN THÔNG TIN, ZERO TRUST &amp; QUẢN LÝ BỀ MẶT TẤN CÔNG (2026)</strong> <span style="color:#64748b;font-size:0.84rem;">(6,811 words)</span> <span style="color:#16a34a;font-weight:700;font-size:0.8rem;">[FREE ONLINE SAMPLE BELOW]</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">1.1. Mô hình Tam giác CIA Mở rộng và Chiến lược Phòng thủ Chiều sâu • 1.2. Từ Bảo mật Chu vi đến Kiến trúc Zero Trust (NIST SP 800-207) • 1.3. Khung Quản trị NIST CSF 2.0 và Ma trận Chiến thuật MITRE ATT&amp;CK • 1.4. Quy trình Đánh giá Bảo mật Có Ủy quyền (PTES) &amp; Quản lý Bề mặt Tấn công Bên ngoài (EASM 2026) (+2 sections)</div></div><div class="toc-ch-item"><strong>CHƯƠNG 2: KHÁM PHÁ HẠ TẦNG MẠNG, PHÂN TÍCH GIAO THỨC &amp; KIỂM ĐỊNH DỊCH VỤ</strong> <span style="color:#64748b;font-size:0.84rem;">(7,370 words)</span> <span style="color:#16a34a;font-weight:700;font-size:0.8rem;">[FREE ONLINE SAMPLE BELOW]</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">2.1. Bản chất Đóng gói Dữ liệu OSI / TCP-IP, Cờ Điều khiển TCP và So sánh IPv4/IPv6 • 2.2. Kỹ thuật Khám phá Máy trạm Hoạt động và Phân tích Sâu Cơ chế Quét Cổng Nmap • 2.3. Kiểm định Lộ lọt Thông tin Dịch vụ (Service Enumeration) và Kỹ thuật Khóa chặt • 2.4. Phát hiện Hành vi Quét Mạng trên SIEM/IDS và Gia cố Tầng Mạng (+2 sections)</div></div><div class="toc-ch-item"><strong>CHƯƠNG 3: QUẢN TRỊ LỖ HỔNG BẢO MẬT HIỆN ĐẠI — CVSS v4.0, EPSS, KEV &amp; CHUỖI CUNG ỨNG SBOM</strong> <span style="color:#64748b;font-size:0.84rem;">(6,766 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">3.1. Giải phẫu Thuật ngữ Rủi ro và Hệ sinh thái Định danh Lỗ hổng Quốc tế • 3.2. Thang điểm CVSS v4.0 (2024–2026): Bước Tiến Lớn so với CVSS v3.1 • 3.3. Chiến lược Ưu tiên Vá lỗi Thông minh 2026: CVSS v4.0 + EPSS + CISA KEV • 3.4. Quản trị Chuỗi Cung ứng Phần mềm SBOM (CycloneDX, SPDX) &amp; Đường ống DevSecOps (+2 sections)</div></div><div class="toc-part-label">PHẦN II — BẢO MẬT ĐỊNH DANH, HỆ THỐNG &amp; PHÒNG CHỐNG MÃ ĐỘC</div><div class="toc-ch-item"><strong>CHƯƠNG 4: BẢO MẬT ĐỊNH DANH, PASSKEYS (FIDO2) &amp; GIA CỐ HỆ ĐIỀU HÀNH WINDOWS / LINUX</strong> <span style="color:#64748b;font-size:0.84rem;">(7,532 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">4.1. Sự Thất thủ của Mật khẩu Truyền thống &amp; Kiến trúc Không Mật khẩu Passkeys / FIDO2 • 4.2. Cơ chế Lưu trữ Xác thực trên Windows &amp; Linux và Công nghệ Bảo vệ Bộ nhớ • 4.3. Kiểm soát Leo thang Đặc quyền (Privilege Escalation) &amp; Quản trị Đặc quyền PAM / JIT • 4.4. Giám sát Toàn vẹn Nhật ký Hệ thống và Phòng chống Xóa Dấu vết (+2 sections)</div></div><div class="toc-ch-item"><strong>CHƯƠNG 5: PHÂN TÍCH MÃ ĐỘC THẾ HỆ MỚI, RANSOMWARE &amp; KIẾN TRÚC PHÒNG THỦ EDR/XDR</strong> <span style="color:#64748b;font-size:0.84rem;">(7,272 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">5.1. Bức tranh Mã độc 2026–2027: Infostealer, RaaS Đa tầng, Fileless &amp; LoLBins • 5.2. Quy trình Phân tích Mã độc An toàn trong Phòng Lab Cô lập • 5.3. Săn tìm Mối đe dọa Chủ động với Luật YARA và Chuẩn hóa Phát hiện với Sigma • 5.4. Kiến trúc Phòng thủ EDR / XDR Hiện đại &amp; Sao lưu Bất biến (Immutable Backup 3-2-1-1-0) (+2 sections)</div></div><div class="toc-ch-item"><strong>CHƯƠNG 6: AN NINH LƯU LƯỢNG MẠNG, PHÒNG CHỐNG CHIẾM PHIÊN (TOKEN THEFT) &amp; TƯỜNG LỬA THẾ HỆ MỚI</strong> <span style="color:#64748b;font-size:0.84rem;">(7,441 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">6.1. Rủi ro Nghe lén và Giả mạo ở Tầng Liên kết Dữ liệu (Layer 2) • 6.2. Cơ chế Chiếm phiên Hiện đại (2026–2027): Khi Xác thực Đa yếu tố Truyền thống Không Còn Đủ • 6.3. Giải pháp Phòng thủ Phiên Thế hệ Mới: Gắn kết Thiết bị và Đánh giá Liên tục • 6.4. Kiến trúc Bảo vệ và Giám sát Biên mạng Hiện đại: NGFW, IDS/IPS, NDR và Công nghệ Đánh lừa (+2 sections)</div></div><div class="toc-part-label">PHẦN III — PHÒNG THỦ DEEPFAKE, CHỐNG DDOS &amp; BẢO MẬT WEB / API</div><div class="toc-ch-item"><strong>CHƯƠNG 7: PHÒNG CHỐNG TẤN CÔNG PHI KỸ THUẬT THỜI ĐẠI DEEPFAKE &amp; BẢO VỆ TÍNH SẴN SÀNG (ANTI-DDOS)</strong> <span style="color:#64748b;font-size:0.84rem;">(7,892 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">7.1. Tấn công Phi kỹ thuật Thời đại AI Tạo sinh &amp; Deepfake (2026–2027) • 7.2. Quy trình Phòng thủ Con người &amp; Xác thực Kênh truyền Email Doanh nghiệp • 7.3. Giải phẫu Tấn công Từ chối Dịch vụ Hiện đại (DoS / DDoS) • 7.4. Kiến trúc Giảm thiểu DDoS Đa lớp &amp; Kế hoạch Đảm bảo Liên tục Kinh doanh (+2 sections)</div></div><div class="toc-ch-item"><strong>CHƯƠNG 8: BẢO MẬT MÁY CHỦ, ỨNG DỤNG WEB &amp; API THEO CHUẨN OWASP TOP 10 (2025–2026)</strong> <span style="color:#64748b;font-size:0.84rem;">(7,215 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">8.1. Phân tách Bề mặt Rủi ro Máy chủ Web và Kiến trúc Ứng dụng Đa lớp • 8.2. Phân tích Thực chiến Chuẩn OWASP Top 10 Phiên bản Cập nhật (2025–2026) • 8.3. Bảo mật Kiến trúc API Hiện đại (REST, GraphQL, gRPC), OAuth 2.1 và HTTP Security Headers • Tóm tắt trọng tâm &amp; Checklist phòng thủ thực chiến (+1 sections)</div></div><div class="toc-ch-item"><strong>CHƯƠNG 9: PHÒNG CHỐNG LỖ HỔNG TRUY VẤN CƠ SỞ DỮ LIỆU (SQL, NOSQL &amp; ORM INJECTION)</strong> <span style="color:#64748b;font-size:0.84rem;">(6,796 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">9.1. Bản chất Kiến trúc: Sự Trộn lẫn giữa Mặt phẳng Điều khiển và Mặt phẳng Dữ liệu • 9.2. Phân loại Kiến trúc các Nhóm SQL Injection Kinh điển và Bậc hai • 9.3. Thực tiễn Phát triển Phần mềm 2026: NoSQL Injection &amp; Cạm bẫy trong ORM Hiện đại • 9.4. Kiến trúc Phòng thủ Chiều sâu: Mẫu Mã nguồn Chuẩn &amp; Gia cố Hệ quản trị CSDL (+2 sections)</div></div><div class="toc-part-label">PHẦN IV — MẠNG KHÔNG DÂY WI-FI 7, DI ĐỘNG, IoT/OT &amp; ĐÁM MÂY</div><div class="toc-ch-item"><strong>CHƯƠNG 10: AN NINH MẠNG KHÔNG DÂY (WPA3 / WI-FI 7), DI ĐỘNG &amp; HỆ THỐNG IoT / CÔNG NGHIỆP (OT/ICS)</strong> <span style="color:#64748b;font-size:0.84rem;">(7,716 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">10.1. Tiến hóa An ninh Mạng Không dây tới 2026–2027: WPA3, OWE và Wi-Fi 7 • 10.2. Bảo mật Nền tảng và Ứng dụng Di động (Android 15/16 &amp; iOS 18/19) theo Chuẩn OWASP MASVS • 10.3. Bảo mật Hệ thống IoT và Công nghiệp (OT / ICS / SCADA) theo Mô hình Purdue &amp; ISA/IEC 62443 • Tóm tắt trọng tâm &amp; Checklist phòng thủ thực chiến (+1 sections)</div></div><div class="toc-ch-item"><strong>CHƯƠNG 11: BẢO MẬT ĐIỆN TOÁN ĐÁM MÂY, CONTAINER, KUBERNETES &amp; CHUỖI CUNG ỨNG CI/CD</strong> <span style="color:#64748b;font-size:0.84rem;">(7,124 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">11.1. Mô hình Chia sẻ Trách nhiệm và Các Sai lầm Cấu hình Đám mây Chí mạng • 11.2. Gia cố Định danh Đám mây Hiện đại: Workload Identity Federation (OIDC) và IMDSv2 • 11.3. Bảo mật Container và Cụm Điều phối Kubernetes (Chuẩn Thực chiến 2026) • 11.4. Kiến trúc CNAPP và Bảo vệ Toàn vẹn Chuỗi cung ứng Phần mềm (SLSA &amp; Sigstore) (+2 sections)</div></div><div class="toc-part-label">PHẦN V — KỶ NGUYÊN 2026–2027: BẢO MẬT AI, HẬU LƯỢNG TỬ &amp; LUẬT DỮ LIỆU</div><div class="toc-ch-item"><strong>CHƯƠNG 12: BẢO MẬT TRÍ TUỆ NHÂN TẠO TẠO SINH, LLM &amp; HỆ THỐNG AI AGENT (OWASP LLM TOP 10)</strong> <span style="color:#64748b;font-size:0.84rem;">(7,974 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">12.1. Bề mặt Tấn công Mới của Hệ thống LLM, RAG và AI Agent kết nối MCP (2026–2027) • 12.2. Phân tích Chuyên sâu 10 Rủi ro Trọng yếu theo Chuẩn OWASP Top 10 for LLM &amp; Agentic AI • 12.3. Kiến trúc Phòng thủ Chiều sâu (Defense-in-Depth) cho Ứng dụng LLM &amp; AI Agent • Tóm tắt trọng tâm &amp; Checklist phòng thủ thực chiến (+1 sections)</div></div><div class="toc-ch-item"><strong>CHƯƠNG 13: MẬT MÃ HỌC HIỆN ĐẠI &amp; CHUYỂN ĐỔI MẬT MÃ HẬU LƯỢNG TỬ (NIST FIPS 203, 204, 205)</strong> <span style="color:#64748b;font-size:0.84rem;">(8,961 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">13.1. Bốn Trụ cột Mật mã Học Hiện đại trong Hệ thống Sản xuất • 13.2. Hạ tầng Khóa Công khai (PKI), Kiến trúc TLS 1.3 / mTLS và Bảo vệ Dữ liệu Nghỉ • 13.3. Mối đe dọa Máy tính Lượng tử và Ba Tiêu chuẩn Hậu Lượng Tử NIST (FIPS 203, 204, 205) • 13.4. Lộ trình Linh hoạt Mật mã (Crypto-Agility) và Mô hình Lai Hậu Lượng Tử (X25519MLKEM768) (+2 sections)</div></div><div class="toc-ch-item"><strong>CHƯƠNG 14: QUẢN TRỊ QUYỀN RIÊNG TƯ, ỨNG CỨU SỰ CỐ &amp; TUÂN THỦ LUẬT BẢO VỆ DỮ LIỆU CÁ NHÂN (2026–2027)</strong> <span style="color:#64748b;font-size:0.84rem;">(8,849 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">14.1. Bức tranh Pháp lý Bảo vệ Dữ liệu Toàn cầu và Cột mốc Luật Bảo vệ Dữ liệu Cá nhân Việt Nam (Luật số 91/2025/QH15) • 14.2. Các Yêu cầu Pháp lý – Kỹ thuật Cốt lõi Doanh nghiệp và Kỹ sư Phần mềm Bắt buộc Nắm vững • 14.3. Kỹ thuật Thiết kế Hướng Quyền riêng tư (Privacy-by-Design) cho Đội ngũ Kỹ thuật • 14.4. Quy trình Ứng cứu Sự cố An ninh mạng (NIST SP 800-61r3) Tích hợp Đồng hồ Đếm ngược Pháp lý 72 Giờ (+2 sections)</div></div><div class="toc-ch-item"><strong>Phụ lục Tra cứu Nhanh</strong> <span style="color:#64748b;font-size:0.84rem;">(4,592 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Phụ lục A. Bảng Tra cứu Cổng mạng, Giao thức &amp; Khuyến nghị Gia cố Bảo mật (Chuẩn 2026–2027) • Phụ lục B. Từ điển 45 Thuật ngữ Anh–Việt Trọng tâm An ninh mạng, AI, Hậu lượng tử &amp; Dữ liệu cá nhân • Phụ lục C. Danh mục Tài nguyên, Khung Tiêu chuẩn Quốc tế &amp; Môi trường Luyện tập Thực hành Hợp pháp</div></div>
+  </div>
+
+  <div id="online-sample" class="sample-box">
+    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:14px 18px;margin-bottom:24px;font-family:'Segoe UI',sans-serif;font-size:0.92rem;">
+      <strong>Official Publisher Sample Excerpt (~18% Preview)</strong> — Authorized public preview hosted by copyright owner <strong>Nguyen Van Kien (Kien Tech Publishing, ngay29t9@gmail.com)</strong>. Chapters 3–14 and the Technical Reference Appendix are reserved exclusively for the paid commercial edition ($14.99 USD (428,000 VND)).
+    </div>
+    <h1 id="u00_s1">LỜI NÓI ĐẦU &amp; TUYÊN BỐ ĐẠO ĐỨC PHÁP LÝ</h1>
+<h2 id="u00_s2">1. Bức tranh An ninh mạng 2026–2027: Kỷ nguyên Hội tụ của AI, Đám mây và Pháp lý Dữ liệu</h2>
+<p>Bước sang giai đoạn 2026–2027, an toàn thông tin không còn là một bài toán kỹ thuật cục bộ nằm gọn trong phòng máy chủ hay phía sau những bức tường lửa vật lý. Sự hội tụ đồng thời của bốn làn sóng công nghệ và pháp lý lớn đã tái định hình hoàn toàn cách thức các tổ chức thiết kế, vận hành và bảo vệ tài sản số của mình.</p>
+<p>Thứ nhất là sự bùng nổ của <em>Trí tuệ nhân tạo tạo sinh (Generative AI)</em> và các <em>Tác tử AI tự hành (Agentic AI)</em>. Ở chiều hướng tích cực, AI giúp các <em>Trung tâm Điều hành An ninh mạng (Security Operations Center - SOC)</em> tự động hóa việc phân loại cảnh báo, tương quan nhật ký và rút ngắn thời gian phản ứng sự cố từ hàng giờ xuống còn vài phút. Tuy nhiên, ở chiều ngược lại, các nhóm tội phạm mạng cũng tận dụng mô hình ngôn ngữ lớn để tự động hóa chiến dịch lừa đảo cá nhân hóa quy mô lớn, giả mạo giọng nói và hình ảnh thời gian thực (<em>Real-time Deepfake</em>), đồng thời rà quét lỗ hổng ngày không (<em>Zero-day Vulnerabilities</em>) với tốc độ chưa từng có.</p>
+<p>Thứ hai là sự phức tạp của <em>Chuỗi cung ứng phần mềm (Software Supply Chain)</em> và hạ tầng <em>Điện toán đám mây đa nền tảng (Multi-Cloud / Cloud-Native)</em>. Một ứng dụng thương mại điện tử hay ngân hàng số hiện đại thường kế thừa hàng trăm thư viện mã nguồn mở trực tiếp và bắc cầu, triển khai trên các cụm <em>Container</em> tự động co giãn và giao tiếp qua hàng chục giao diện lập trình ứng dụng (<em>APIs</em>). Chỉ một gói thư viện bị chèn mã độc từ khâu đóng gói hoặc một kho lưu trữ đám mây cấu hình sai quyền truy cập cũng có thể mở đường cho sự cố rò rỉ dữ liệu diện rộng, bất chấp hệ thống tường lửa biên đắt tiền.</p>
+<p>Thứ ba là bước chuyển dịch lịch sử sang <em>Mật mã Hậu lượng tử (Post-Quantum Cryptography - PQC)</em>. Với việc Viện Tiêu chuẩn và Công nghệ Quốc gia Hoa Kỳ (NIST) chính thức ban hành các chuẩn mật mã kháng lượng tử (như FIPS 203 ML-KEM, FIPS 204 ML-DSA và FIPS 205 SLH-DSA), các tổ chức tài chính, viễn thông và cơ quan chính phủ trong giai đoạn 2026–2027 buộc phải kiểm kê tài sản mật mã và triển khai cơ chế <em>Linh hoạt mật mã (Crypto-agility)</em>. Mục tiêu cấp bách là vô hiệu hóa chiến thuật <em>"Thu thập ngay, giải mã sau" (Harvest Now, Decrypt Later)</em> nhằm vào các luồng dữ liệu nhạy cảm có vòng đời bảo mật kéo dài hàng chục năm.</p>
+<p>Thứ tư, và đặc biệt quan trọng tại Việt Nam, là bước ngoặt tuân thủ khi <strong>Luật Bảo vệ Dữ liệu Cá nhân</strong> chính thức có hiệu lực thi hành từ ngày <strong>01/01/2026</strong>. Lần đầu tiên, quyền riêng tư và an toàn dữ liệu cá nhân được nâng lên tầm đạo luật chuyên ngành với các chế tài nghiêm khắc. Mọi doanh nghiệp thu thập, xử lý dữ liệu của công dân đều phải thực thi nguyên tắc <em>Bảo mật và Quyền riêng tư ngay từ khâu thiết kế (Security &amp; Privacy by Design)</em>, lập hồ sơ đánh giá tác động xử lý dữ liệu cá nhân, kiểm soát chặt chẽ hoạt động chuyển dữ liệu xuyên biên giới và duy trì năng lực phát hiện, thông báo vi phạm dữ liệu trong khung thời gian luật định.</p>
+<blockquote><p><strong>Cập nhật 2026–2027:</strong> Người kỹ sư an ninh mạng hiện đại không chỉ cần hiểu sâu cách thức một gói tin vận hành hay một lỗ hổng bị khai thác, mà còn phải biết liên kết rủi ro kỹ thuật với kiến trúc <em>Không tin cậy mặc định (Zero Trust)</em>, tự động hóa trong đường ống <em>DevSecOps</em> và nghĩa vụ tuân thủ pháp lý về dữ liệu cá nhân.</p></blockquote>
+<h2 id="u00_s3">2. Đối tượng Độc giả và Lộ trình Học tập qua 5 Phần (14 Chương)</h2>
+<p>Giáo trình <strong>An ninh mạng &amp; Bảo mật Hệ thống Hiện đại (2026–2027)</strong> được biên soạn theo phương pháp tiếp cận thực chiến, kết hợp chặt chẽ giữa nền tảng khoa học máy tính với quy trình vận hành bảo mật doanh nghiệp. Cuốn sách hướng tới bốn nhóm độc giả chính:</p>
+<ul><li><strong>Sinh viên chuyên ngành Công nghệ thông tin và An toàn thông tin:</strong> Cần một giáo trình tiếng Việt chuẩn mực, giải thích thấu đáo bản chất giao thức, hệ điều hành, mật mã và kiến trúc bảo mật đương đại.</li><li><strong>Quản trị viên hệ thống, Kỹ sư mạng và Lập trình viên (SysAdmin, NetAdmin, Developers, DevSecOps):</strong> Muốn trang bị kỹ năng nhận diện cấu hình sai, khóa chặt dịch vụ, tích hợp quét bảo mật tự động vào quy trình phát triển phần mềm.</li><li><strong>Chuyên viên phân tích SOC và Kiểm thử viên bảo mật (SOC Analysts &amp; Authorized Penetration Testers):</strong> Cần hệ thống hóa phương pháp đánh giá bảo mật có ủy quyền song hành cùng kỹ năng đọc nhật ký (<em>Log</em>), viết luật phát hiện mối đe dọa và ứng cứu sự cố.</li><li><strong>Trưởng nhóm kỹ thuật, Kiến trúc sư giải pháp và Cán bộ tuân thủ:</strong> Cần bức tranh tổng thể về Zero Trust, quản trị bề mặt tấn công, bảo mật AI/LLM và tuân thủ Luật Bảo vệ Dữ liệu Cá nhân.</li></ul>
+<p>Nội dung cuốn sách được tổ chức mạch lạc thành <strong>5 Phần với 14 Chương</strong> chuyên sâu:</p>
+<table><thead><tr><th>Phần</th><th>Phạm vi chương</th><th>Trọng tâm kiến thức và năng lực thực hành</th></tr></thead><tbody><tr><td><strong>Phần I</strong></td><td>Chương 1 – Chương 3</td><td><strong>Kiến trúc Zero Trust, Hạ tầng Mạng &amp; Quản trị Lỗ hổng:</strong> Mô hình CIA mở rộng, NIST SP 800-207, NIST CSF 2.0, MITRE ATT&amp;CK, quản lý bề mặt tấn công (EASM), phân tích sâu giao thức TCP/IP, kiểm định dịch vụ mạng và chiến lược ưu tiên vá lỗi với CVSS v4.0, EPSS, CISA KEV và SBOM.</td></tr><tr><td><strong>Phần II</strong></td><td>Chương 4 – Chương 5</td><td><strong>Định danh, Hệ điều hành &amp; Phòng thủ Mã độc Thế hệ mới:</strong> Xác thực không mật khẩu Passkeys/FIDO2, bảo vệ cơ chế xác thực và chống leo thang đặc quyền trên Windows/Active Directory và Linux, phân tích mã độc (Infostealer, RaaS, Fileless/LoLBins), viết luật YARA/Sigma và vận hành EDR/XDR kết hợp sao lưu bất biến.</td></tr><tr><td><strong>Phần III</strong></td><td>Chương 6 – Chương 9</td><td><strong>An ninh Lưu lượng, Chống Deepfake/DDoS, Ứng dụng Web/API (OWASP 2025–2026) &amp; Cơ sở dữ liệu:</strong> Bảo vệ lưu lượng nội bộ, chống chiếm phiên (Token Theft), tường lửa thế hệ mới, phòng chống lừa đảo Deepfake và DDoS, gia cố ứng dụng Web/API theo OWASP Top 10 và triệt tiêu lỗ hổng truy vấn SQL, NoSQL &amp; ORM Injection.</td></tr><tr><td><strong>Phần IV</strong></td><td>Chương 10 – Chương 11</td><td><strong>Mạng Không dây (WPA3/Wi-Fi 7), Di động, IoT/OT &amp; Điện toán Đám mây / Kubernetes:</strong> Bảo vệ hạ tầng không dây doanh nghiệp, ứng dụng di động, mạng điều khiển công nghiệp OT/ICS cùng kiến trúc Cloud-Native, Container, Kubernetes và chuỗi cung ứng CI/CD.</td></tr><tr><td><strong>Phần V</strong></td><td>Chương 12 – Chương 14</td><td><strong>Bảo mật AI/LLM, Mật mã Hậu lượng tử &amp; Tuân thủ Luật Bảo vệ Dữ liệu Cá nhân:</strong> Phòng vệ hệ thống AI tạo sinh và AI Agent (OWASP LLM Top 10), mật mã học hiện đại và chuyển đổi hậu lượng tử (NIST FIPS 203, 204, 205), ứng cứu sự cố DFIR và tuân thủ Luật Bảo vệ Dữ liệu Cá nhân (2026–2027).</td></tr></tbody></table>
+<p>Để đạt hiệu quả tối đa, độc giả nên tuân thủ chu trình học tập bốn bước trong từng chương: <strong>(1) Nắm vững nguyên lý giao thức và kiến trúc</strong> → <strong>(2) Thực hành kiểm định trên Phòng Lab cô lập</strong> → <strong>(3) Quan sát dấu vết sinh ra trên nhật ký hệ thống và SIEM</strong> → <strong>(4) Áp dụng checklist gia cố và tự kiểm tra qua hệ thống câu hỏi tình huống cuối chương</strong>.</p>
+<h2 id="u00_s4">3. Tuyên bố Pháp lý và Đạo đức Nghề nghiệp An toàn Thông tin</h2>
+<p>Năng lực kỹ thuật trong lĩnh vực an toàn thông tin luôn đi kèm với trách nhiệm đạo đức và nghĩa vụ pháp lý không thể tách rời. Toàn bộ kiến thức, phương pháp phân tích, đoạn mã nguồn và câu lệnh kỹ thuật trình bày trong cuốn sách này được biên soạn <strong>duy nhất cho mục đích giáo dục, nghiên cứu phòng thủ, quản trị hệ thống an toàn và thực hiện kiểm thử bảo mật có ủy quyền hợp pháp</strong>.</p>
+<p>Trước khi thực hiện bất kỳ thao tác quét mạng, kiểm định cấu hình hay đánh giá lỗ hổng nào trong thực tế, người thực hành bắt buộc phải tuân thủ nghiêm ngặt hai nguyên tắc tối thượng sau:</p>
+<ol><li><strong>Nguyên tắc Ủy quyền Hợp pháp bằng Văn bản (Written Authorization):</strong> Chỉ được phép thực hiện đánh giá bảo mật trên các hệ thống, ứng dụng và dải mạng mà bạn là chủ sở hữu hợp pháp, hoặc đã được chủ sở hữu hợp pháp cấp văn bản ủy quyền chính thức còn hiệu lực, trong đó quy định rõ phạm vi mục tiêu, khung thời gian và <em>Quy tắc tham chiến (Rules of Engagement)</em>.</li><li><strong>Nguyên tắc Cô lập Thử nghiệm (Isolated Lab Environment):</strong> Mọi hoạt động học tập, thử nghiệm công cụ hoặc phân tích mẫu mã độc phải được tiến hành hoàn toàn bên trong môi trường ảo hóa cô lập, không kết nối bắc cầu ra mạng Internet công cộng hay mạng nội bộ sản xuất của tổ chức khi chưa được phép.</li></ol>
+<p>Tại Việt Nam, mọi hành vi lợi dụng kiến thức công nghệ để dò quét trái phép, vượt qua cơ chế xác thực, xâm nhập hệ thống, cản trở hoạt động mạng máy tính, phát tán chương trình độc hại hoặc thu thập, chiếm đoạt dữ liệu đều là hành vi vi phạm pháp luật nghiêm trọng, chịu sự điều chỉnh trực tiếp của <strong>Luật An ninh mạng</strong>, <strong>Luật An toàn thông tin mạng</strong>, <strong>Luật Bảo vệ Dữ liệu Cá nhân (hiệu lực từ 01/01/2026)</strong> và các điều khoản tương ứng của <strong>Bộ luật Hình sự nước Cộng hòa Xã hội Chủ nghĩa Việt Nam</strong> (điển hình như các tội danh xâm nhập trái phép vào mạng máy tính, mạng viễn thông hoặc phương tiện điện tử của người khác; đưa hoặc sử dụng trái phép thông tin mạng máy tính; cản trở hoặc gây rối loạn hoạt động của mạng máy tính).</p>
+<p>Tác giả và đơn vị xuất bản tuyên bố miễn trừ mọi trách nhiệm liên đới đối với bất kỳ thiệt hại trực tiếp hay gián tiếp nào phát sinh từ hành vi cố ý làm trái quy định pháp luật, vi phạm quy tắc đạo đức nghề nghiệp hoặc áp dụng sai hướng dẫn kỹ thuật của người đọc. Người kỹ sư an ninh mạng chân chính luôn lấy việc bảo vệ sự an toàn của cộng đồng số và thượng tôn pháp luật làm kim chỉ nam nghề nghiệp.</p>
+<h2 id="u00_s5">4. Hướng dẫn Tự dựng Phòng Lab Thực hành Cô lập An toàn (Chuẩn 2026)</h2>
+<p>Để thực hành trọn vẹn các tình huống xuyên suốt cuốn sách mà không gây rủi ro cho hệ thống thật, độc giả nên thiết lập một phòng Lab ảo hóa cô lập ngay trên máy tính cá nhân (khuyến nghị cấu hình tối thiểu: CPU 8 luồng, RAM 16 GB – 32 GB, ổ cứng SSD trống 120 GB).</p>
+<h3 id="u00_s6">4.1. Kiến trúc mạng Host-Only <code>192.168.56.0/24</code></h3>
+<p>Sử dụng phần mềm ảo hóa <em>VirtualBox</em>, <em>VMware Workstation</em> hoặc <em>KVM/QEMU</em>, bạn hãy khởi tạo một nhánh mạng ảo ở chế độ <strong>Host-Only</strong> với dải địa chỉ <code>192.168.56.0/24</code> (tắt hoàn toàn tính năng định tuyến NAT ra Internet trong suốt quá trình thực hành kiểm thử hoặc phân tích mã độc). Quy hoạch địa chỉ IP thống nhất trong giáo trình như sau:</p>
+<ul><li><code>192.168.56.1</code>: Máy vật lý (Host) dùng để quản trị giao diện Web của hệ thống giám sát khi cần.</li><li><code>192.168.56.10</code>: Máy trạm Kiểm định &amp; Phân tích (chạy Ubuntu/Debian Security Lab tích hợp sẵn <code>nmap</code>, <code>wireshark</code>, <code>tshark</code>, <code>semgrep</code>, <code>trivy</code>, <code>yara</code>).</li><li><code>192.168.56.20</code>: Máy chủ Ứng dụng Thử nghiệm (chạy Docker Engine lưu trữ các ứng dụng mục tiêu hợp pháp để luyện tập kiểm thử và vá lỗi).</li><li><code>192.168.56.30</code>: Máy chủ Hệ điều hành Doanh nghiệp (Windows Server / Ubuntu Server mô phỏng miền nội bộ <code>corp-vn.local</code> để thực hành gia cố định danh và quyền hạn).</li><li><code>192.168.56.50</code>: Máy chủ Giám sát An ninh Tập trung (chạy <strong>Wazuh SIEM/XDR</strong> nhận nhật ký thời gian thực từ các máy <code>192.168.56.20</code> và <code>192.168.56.30</code>).</li></ul>
+<h3 id="u00_s7">4.2. Khởi tạo nhanh Môi trường Ứng dụng Thử nghiệm bằng Docker Compose</h3>
+<p>Trên máy ảo <code>192.168.56.20</code>, sau khi đã tải sẵn các ảnh (<em>images</em>) cần thiết và chuyển card mạng về chế độ Host-Only, bạn có thể dựng đồng thời hai môi trường luyện tập kinh điển của cộng đồng bảo mật quốc tế là <strong>OWASP Juice Shop</strong> (kiến trúc Web/API hiện đại) và <strong>DVWA</strong> (mô phỏng lỗi lập trình Web cổ điển) thông qua tệp <code>docker-compose.yml</code> sau:</p>
+<pre><code>services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: lab-juice-shop
+    restart: unless-stopped
+    ports:
+      - "192.168.56.20:3000:3000"
+    environment:
+      - NODE_ENV=unsafe
+    mem_limit: 512m
+    security_opt:
+      - no-new-privileges:true
+
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    container_name: lab-dvwa
+    restart: unless-stopped
+    ports:
+      - "192.168.56.20:8080:80"
+    mem_limit: 512m
+    security_opt:
+      - no-new-privileges:true</code></pre>
+<blockquote><p><strong>Lưu ý thực chiến:</strong> Hãy chú ý cách khai báo <code>"192.168.56.20:3000:3000"</code> thay vì <code>"3000:3000"</code>. Việc chỉ định tường minh địa chỉ IP của giao diện mạng Host-Only giúp ngăn chặn Docker tự động mở cổng lắng nghe trên tất cả các card mạng (<code>0.0.0.0</code>), đảm bảo ứng dụng chứa lỗ hổng học tập tuyệt đối không bao giờ phơi bày ra mạng Wi-Fi quán cà phê hay mạng LAN văn phòng của bạn. Ngoài ra, hãy luôn tạo một bản chụp trạng thái (<em>VM Snapshot</em>) mang tên <code>Clean-Baseline</code> ngay sau khi cài đặt xong để có thể khôi phục phòng Lab về trạng thái sạch chỉ trong vài giây sau mỗi bài thực hành.</p></blockquote>
+<hr style='margin:36px 0;border:none;border-top:1px solid #cbd5e1;'/>
+<div class="part-banner">PHẦN I — NỀN TẢNG KIẾN TRÚC BẢO MẬT &amp; QUẢN LÝ BỀ MẶT TẤN CÔNG</div>
+<h1 id="u01_s1">CHƯƠNG 1: KIẾN TRÚC AN TOÀN THÔNG TIN, ZERO TRUST &amp; QUẢN LÝ BỀ MẶT TẤN CÔNG (2026)</h1>
+<p>Trong bất kỳ dự án xây dựng hệ thống công nghệ thông tin nào, sai lầm đắt giá nhất là xem an ninh mạng như một lớp "sơn phủ" bổ sung sau khi phần mềm đã vận hành. Khi bề mặt số của doanh nghiệp trải rộng từ trung tâm dữ liệu nội bộ lên đa đám mây (<em>Multi-Cloud</em>), thiết bị làm việc từ xa và hàng trăm dịch vụ đối tác thứ ba, việc thiếu một kiến trúc bảo mật nhất quán sẽ khiến đội ngũ vận hành rơi vào thế bị động vá víu không hồi kết. Chương mở đầu này đặt nền móng tư duy cho toàn bộ giáo trình thông qua việc giải phẫu mô hình bảo mật mở rộng, kiến trúc <em>Không tin cậy mặc định (Zero Trust Architecture)</em> theo chuẩn NIST SP 800-207, khung quản trị NIST CSF 2.0, ma trận chiến thuật MITRE ATT&amp;CK và quy trình <em>Quản lý Bề mặt Tấn công Bên ngoài (External Attack Surface Management - EASM)</em> trong bối cảnh năm 2026.</p>
+<h2 id="u01_s2">1.1. Mô hình Tam giác CIA Mở rộng và Chiến lược Phòng thủ Chiều sâu</h2>
+<h3 id="u01_s3">1.1.1. Từ bộ ba CIA kinh điển đến 6 thuộc tính cốt lõi của dữ liệu hiện đại</h3>
+<p>Suốt nhiều thập kỷ, nền tảng của ngành an toàn thông tin được xây dựng xoay quanh <em>Tam giác bảo mật CIA (CIA Triad)</em> gồm ba trụ cột:</p>
+<ol><li><strong>Tính Bảo mật (Confidentiality):</strong> Đảm bảo dữ liệu và tài nguyên hệ thống chỉ được tiếp cận bởi những chủ thể đã được định danh và cấp quyền hợp lệ. Các cơ chế kỹ thuật bảo vệ tính bảo mật bao gồm mã hóa dữ liệu khi lưu trữ (<em>Encryption at Rest</em> bằng AES-256-GCM), mã hóa đường truyền (<em>Encryption in Transit</em> bằng TLS 1.3) và kiểm soát truy cập chặt chẽ (<em>Access Control</em>).</li><li><strong>Tính Toàn vẹn (Integrity):</strong> Bảo đảm thông tin không bị sửa đổi, chèn ghép hay xóa bỏ trái phép trong suốt vòng đời lưu trữ và truyền tải. Tính toàn vẹn được kiểm chứng thông qua các hàm băm mật mã kháng va chạm (SHA-256, SHA-3), mã xác thực thông điệp (<em>HMAC</em>) và chữ ký số.</li><li><strong>Tính Sẵn sàng (Availability):</strong> Đảm bảo người dùng hợp pháp luôn truy cập được dịch vụ và dữ liệu đúng thời điểm cần thiết với hiệu năng cam kết (<em>SLA</em>). Giải pháp duy trì tính sẵn sàng bao gồm kiến trúc cụm dự phòng cao (<em>High Availability</em>), cân bằng tải, chống tấn công từ chối dịch vụ phân tán (<em>Anti-DDoS</em>) và sao lưu khôi phục thảm họa.</li></ol>
+<p>Tuy nhiên, đối với các hệ thống giao dịch tài chính, thương mại điện tử và dịch vụ công trực tuyến giai đoạn 2026–2027, chỉ ba thuộc tính CIA là chưa đủ để giải quyết tranh chấp pháp lý cũng như nghĩa vụ bảo vệ công dân. Do đó, kiến trúc bảo mật hiện đại mở rộng thêm ba thuộc tính bắt buộc:</p>
+<ul><li><strong>Tính Xác thực nguồn gốc (Authenticity):</strong> Khả năng chứng minh danh tính thực sự của người gửi thông điệp, thiết bị kết nối hoặc nguồn gốc gói phần mềm (ví dụ: xác minh chữ ký mã nguồn của bản cập nhật phần mềm trước khi cài đặt lên máy chủ của miền <code>corp-vn.local</code>).</li><li><strong>Tính Chống chối bỏ (Non-repudiation):</strong> Đảm bảo một chủ thể sau khi đã thực hiện hành động (như ký duyệt lệnh chuyển tiền điện tử hoặc xóa bảng cơ sở dữ liệu) không thể phủ nhận hành vi đó về mặt kỹ thuật lẫn pháp lý. Cơ chế này dựa trên chữ ký số hạ tầng khóa công khai (<em>PKI</em>) kết hợp dấu thời gian tin cậy (<em>Trusted Timestamping</em>) và nhật ký kiểm toán bất biến (<em>Immutable Audit Logs</em>).</li><li><strong>Quyền Riêng tư Dữ liệu (Privacy):</strong> Trong khi <em>Tính Bảo mật</em> tập trung ngăn chặn kẻ truy cập trái phép từ bên ngoài, <em>Quyền Riêng tư</em> kiểm soát việc chính tổ chức thu thập dữ liệu có xử lý dữ liệu đúng mục đích mà chủ thể dữ liệu đã đồng ý hay không. Tại Việt Nam, kể từ khi <strong>Luật Bảo vệ Dữ liệu Cá nhân</strong> có hiệu lực ngày 01/01/2026, một hệ thống dù không bị tin tặc xâm nhập nhưng tự ý chia sẻ dữ liệu hành vi khách hàng cho đối tác quảng cáo khi chưa có sự đồng ý hợp lệ vẫn bị xem là vi phạm nghiêm trọng an toàn dữ liệu.</li></ul>
+<h3 id="u01_s4">1.1.2. Chiến lược Phòng thủ Chiều sâu (Defense-in-Depth)</h3>
+<p>Không có bất kỳ thiết bị hay phần mềm bảo mật đơn lẻ nào miễn nhiễm hoàn toàn với lỗ hổng. <em>Phòng thủ chiều sâu (Defense-in-Depth)</em> là triết lý kiến trúc bố trí nhiều lớp kiểm soát bảo mật độc lập, chồng lấp lên nhau sao cho nếu một lớp bị vô hiệu hóa, lớp kế tiếp vẫn kịp thời phát hiện, làm chậm và ngăn chặn kẻ tấn công tiếp cận tài sản lõi.</p>
+<table><thead><tr><th>Tầng bảo vệ</th><th>Mục tiêu kiểm soát</th><th>Biện pháp kỹ thuật điển hình tại doanh nghiệp <code>corp-vn.local</code></th></tr></thead><tbody><tr><td><strong>1. Chính sách &amp; Con người</strong></td><td>Giảm thiểu sai sót vận hành và lừa đảo</td><td>Quy chế phân loại dữ liệu, đào tạo nhận diện lừa đảo Deepfake, quy trình phê duyệt thay đổi.</td></tr><tr><td><strong>2. An ninh Vật lý</strong></td><td>Bảo vệ thiết bị phần cứng trực tiếp</td><td>Thẻ từ sinh trắc học phòng máy chủ, camera giám sát, khóa cổng USB vật lý, mã hóa ổ cứng BitLocker/LUKS.</td></tr><tr><td><strong>3. Chu vi Mạng (Perimeter)</strong></td><td>Lọc lưu lượng bất hợp pháp từ Internet</td><td>Tường lửa thế hệ mới (<em>NGFW</em>), tường lửa ứng dụng Web (<em>WAF</em>), cổng lọc thư điện tử, giảm thiểu DDoS.</td></tr><tr><td><strong>4. Mạng Nội bộ (Internal Network)</strong></td><td>Ngăn chặn di chuyển ngang (<em>Lateral Movement</em>)</td><td>Phân tách VLAN, vi phân đoạn mạng (<em>Micro-segmentation</em>), kiểm tra TLS nội bộ (<em>mTLS</em>), giám sát NDR.</td></tr><tr><td><strong>5. Thiết bị Đầu cuối &amp; Máy chủ</strong></td><td>Bảo vệ hệ điều hành trước mã độc</td><td>Gia cố cấu hình theo chuẩn CIS Benchmarks, cảm biến EDR/XDR, vá lỗi tự động, hạn chế quyền quản trị cục bộ.</td></tr><tr><td><strong>6. Tầng Ứng dụng (Application)</strong></td><td>Loại bỏ lỗ hổng logic và chèn mã</td><td>Lập trình an toàn, kiểm thử SAST/DAST trong CI/CD, xác thực đa nhân tố FIDO2, kiểm soát quyền truy cập mức API.</td></tr><tr><td><strong>7. Tầng Dữ liệu (Data Core)</strong></td><td>Chốt chặn cuối cùng bảo vệ tài sản số</td><td>Mã hóa trường dữ liệu nhạy cảm, che giấu dữ liệu (<em>Data Masking</em>), quản lý khóa HSM/KMS, sao lưu bất biến.</td></tr></tbody></table>
+<blockquote><p><strong>Lưu ý thực chiến:</strong> Phòng thủ chiều sâu chỉ thực sự phát huy tác dụng khi mỗi lớp đều gắn liền với <strong>khả năng quan sát (Observability)</strong>. Nếu tường lửa ứng dụng Web chặn hàng nghìn yêu cầu bất thường mỗi phút nhưng không đẩy cảnh báo về hệ thống SIEM cho kỹ sư SOC phân tích, tổ chức đang bịt mắt trước giai đoạn thăm dò của kẻ tấn công.</p></blockquote>
+<h2 id="u01_s5">1.2. Từ Bảo mật Chu vi đến Kiến trúc Zero Trust (NIST SP 800-207)</h2>
+<h3 id="u01_s6">1.2.1. Sự sụp đổ của mô hình "Lâu đài và Hào nước"</h3>
+<p>Mô hình mạng doanh nghiệp truyền thống được ví như <em>"Lâu đài và Hào nước" (Castle-and-Moat)</em>: doanh nghiệp dồn toàn bộ ngân sách dựng một lớp tường lửa biên thật dày ngăn cách mạng nội bộ với Internet, nhưng lại mặc định tin tưởng mọi máy tính đã nằm bên trong mạng LAN hoặc đã kết nối qua VPN truyền thống.</p>
+<p>Thực tiễn điều tra sự cố cho thấy giả định "bên trong mạng nội bộ là an toàn" chính là tử huyệt lớn nhất. Khi một nhân viên vô tình chạy tệp đính kèm chứa mã độc đánh cắp thông tin (<em>Infostealer</em>) hoặc một máy chủ Web ở vùng DMZ bị khai thác lỗ hổng, kẻ tấn công lập tức đứng ở phía trong "hào nước". Từ vị trí đó, trên một mạng phẳng (<em>Flat Network</em>), chúng dễ dàng dò quét toàn bộ dải mạng nội bộ <code>10.20.30.0/24</code>, đánh cắp thông tin xác thực và triển khai mã độc tống tiền đồng loạt lên hàng trăm máy chủ chỉ trong vài giờ.</p>
+<h3 id="u01_s7">1.2.2. Bảy nguyên lý cốt lõi và Kiến trúc Logic của NIST SP 800-207</h3>
+<p>Để khắc phục triệt để điểm yếu trên, tiêu chuẩn <strong>NIST Special Publication 800-207</strong> định nghĩa <em>Kiến trúc Không tin cậy mặc định (Zero Trust Architecture - ZTA)</em> dựa trên phương châm: <strong>"Không bao giờ mặc định tin cậy, luôn luôn xác minh" (Never Trust, Always Verify)</strong>. Vị trí địa lý hay địa chỉ IP nội bộ của thiết bị không còn mang lại bất kỳ đặc quyền ngầm định nào.</p>
+<figure><img src="../assets/csec_vi_fig_ch01_zero_trust.png" alt="Kiến trúc Zero Trust và Phòng thủ chiều sâu"/><figcaption>Kiến trúc Zero Trust và Phòng thủ chiều sâu</figcaption></figure>
+<p>Bảy nguyên lý nền tảng của NIST SP 800-207 bao gồm:</p>
+<ol><li>Mọi nguồn dữ liệu và mọi dịch vụ tính toán (máy chủ, container, hàm serverless, thiết bị IoT, ứng dụng SaaS) đều được coi là <strong>tài nguyên (resources)</strong> cần bảo vệ.</li><li>Toàn bộ giao tiếp mạng đều phải được bảo mật (mã hóa và xác thực hai chiều), bất kể lưu lượng đó đi qua Internet hay chạy hoàn toàn trong mạng LAN nội bộ.</li><li>Quyền truy cập tới từng tài nguyên doanh nghiệp chỉ được cấp <strong>theo từng phiên kết nối riêng biệt (per-session)</strong>; quyền truy cập tài nguyên A không đồng nghĩa với quyền chạm tới tài nguyên B kế bên.</li><li>Quyết định cấp quyền được xác định bởi <strong>chính sách động (dynamic policy)</strong> dựa trên tổ hợp nhiều thuộc tính: danh tính người dùng, chứng chỉ thiết bị, tình trạng bản vá hệ điều hành, vị trí địa lý, thời gian làm việc và điểm rủi ro hành vi.</li><li>Tổ chức giám sát và đo lường liên tục tính toàn vẹn cũng như tư thế an ninh (<em>Security Posture</em>) của mọi tài sản thuộc sở hữu hoặc kết nối vào hệ thống.</li><li>Mọi quá trình xác thực và ủy quyền tài nguyên đều diễn ra <strong>động và nghiêm ngặt trước khi kết nối dữ liệu được phép thiết lập</strong>, đồng thời liên tục đánh giá lại trong suốt phiên làm việc.</li><li>Tổ chức thu thập tối đa thông tin trạng thái hiện tại của tài sản, hạ tầng mạng và luồng giao tiếp để liên tục tinh chỉnh chính sách bảo mật.</li></ol>
+<p>Về mặt kiến trúc triển khai, Zero Trust tách biệt rạch ròi giữa <strong>Mặt phẳng Điều khiển (Control Plane)</strong> và <strong>Mặt phẳng Dữ liệu (Data Plane)</strong> thông qua ba thành phần logic:</p>
+<ul><li><strong>Bộ máy Chính sách (Policy Engine - PE):</strong> "Bộ não" ra quyết định cấp phát, từ chối hoặc thu hồi quyền truy cập tài nguyên cho một chủ thể. PE sử dụng thuật toán đánh giá lòng tin (<em>Trust Algorithm</em>) bằng cách đối chiếu yêu cầu truy cập với cơ sở dữ liệu định danh (IdP), trạng thái tuân thủ thiết bị (MDM/EDR), nguồn tình báo mối đe dọa (<em>Threat Intelligence</em>) và nhật ký hành vi từ SIEM.</li><li><strong>Trình Quản trị Chính sách (Policy Administrator - PA):</strong> Thành phần phối hợp chặt chẽ với PE (hai thành phần PE và PA hợp lại gọi là <em>Điểm Quyết định Chính sách - Policy Decision Point / PDP</em>). Khi PE phê duyệt yêu cầu, PA sẽ sinh ra mã thông báo phiên hoặc khóa xác thực tạm thời và ra lệnh cho tầng thực thi mở kênh kết nối chuyên biệt. Nếu phiên làm việc có dấu hiệu bất thường, PA lập tức gửi lệnh ngắt kết nối.</li><li><strong>Điểm Thực thi Chính sách (Policy Enforcement Point - PEP):</strong> "Người gác cổng" nằm trực tiếp trên Mặt phẳng Dữ liệu (có thể là cổng ZTNA Gateway, Reverse Proxy xác thực hoặc tác tử trên thiết bị đầu cuối). Mọi kết nối từ người dùng hay dịch vụ đều phải dừng tại PEP; máy chủ tài nguyên phía sau hoàn toàn ẩn mình (<em>Dark Cloud / No Public IP</em>) và chỉ chấp nhận lưu lượng đi qua PEP đã được PA cấp phép.</li></ul>
+<h3 id="u01_s8">1.2.3. Vi phân đoạn mạng (Micro-segmentation) trong thực tế</h3>
+<p>Nếu Zero Trust ở phía người dùng thường thể hiện qua giải pháp <em>Truy cập mạng Zero Trust (ZTNA)</em> thay thế VPN cổ điển, thì ở phía trung tâm dữ liệu và đám mây, kỹ thuật trụ cột là <strong>Vi phân đoạn mạng (Micro-segmentation)</strong>. Thay vì chỉ chia mạng theo vài vùng VLAN lớn (như VLAN Văn phòng, VLAN Máy chủ), quản trị viên Lan tại <code>corp-vn.local</code> áp dụng chính sách tường lửa mức tải công việc (<em>Workload-level Policy</em>) và xác thực TLS hai chiều (<em>mTLS</em>) giữa các dịch vụ:</p>
+<ul><li>Dịch vụ giao diện <code>web-frontend</code> chỉ được phép gọi cổng <code>8443/TCP</code> của dịch vụ <code>order-api</code> bằng chứng chỉ định danh dịch vụ hợp lệ.</li><li>Chỉ duy nhất dịch vụ <code>order-api</code> mới được mở kết nối tới cụm cơ sở dữ liệu PostgreSQL ở cổng <code>5432/TCP</code>.</li><li>Mọi kết nối trực tiếp từ <code>web-frontend</code> sang PostgreSQL hoặc kết nối SSH/SMB ngang hàng giữa các máy chủ ứng dụng đều bị chặn mặc định (<em>Default Deny</em>) và ghi cảnh báo mức cao về SIEM.</li></ul>
+<h2 id="u01_s9">1.3. Khung Quản trị NIST CSF 2.0 và Ma trận Chiến thuật MITRE ATT&amp;CK</h2>
+<h3 id="u01_s10">1.3.1. NIST Cybersecurity Framework (CSF) 2.0: Đặt Quản trị làm trung tâm</h3>
+<p>Phiên bản <strong>NIST CSF 2.0</strong> đánh dấu bước tiến quan trọng so với phiên bản 1.1 trước đây khi mở rộng đối tượng áp dụng cho mọi quy mô tổ chức và bổ sung chức năng thứ sáu — <strong>Quản trị (Govern - GV)</strong> — nằm ở vị trí hạt nhân điều phối năm chức năng kỹ thuật còn lại. Điều này khẳng định an ninh mạng là rủi ro chiến lược cấp Hội đồng quản trị chứ không chỉ là nhiệm vụ riêng của phòng CNTT.</p>
+<table><thead><tr><th>Mã</th><th>Chức năng NIST CSF 2.0</th><th>Ý nghĩa cốt lõi</th><th>Hoạt động thực chiến tại doanh nghiệp</th></tr></thead><tbody><tr><td><strong>GV</strong></td><td><strong>Govern (Quản trị)</strong></td><td>Thiết lập chiến lược, khẩu vị rủi ro, chính sách, vai trò và giám sát chuỗi cung ứng.</td><td>Ban hành chính sách bảo vệ dữ liệu cá nhân 2026, phân định trách nhiệm CISO, đánh giá rủi ro nhà cung cấp SaaS.</td></tr><tr><td><strong>ID</strong></td><td><strong>Identify (Nhận diện)</strong></td><td>Thấu hiểu tài sản số, dữ liệu, bề mặt tấn công và điểm yếu hiện hữu.</td><td>Duy trì danh mục tài sản tự động (CMDB), vận hành EASM, lập danh mục thành phần phần mềm (SBOM).</td></tr><tr><td><strong>PR</strong></td><td><strong>Protect (Bảo vệ)</strong></td><td>Triển khai biện pháp kiểm soát ngăn ngừa hoặc giảm xác suất sự cố.</td><td>Triển khai xác thực Passkeys/FIDO2, vi phân đoạn Zero Trust, mã hóa dữ liệu, gia cố cấu hình hệ điều hành.</td></tr><tr><td><strong>DE</strong></td><td><strong>Detect (Phát hiện)</strong></td><td>Nhận diện kịp thời hành vi xâm nhập và bất thường an ninh.</td><td>Thu thập nhật ký tập trung về Wazuh SIEM, giám sát EDR/NDR, săn tìm mối đe dọa chủ động (<em>Threat Hunting</em>).</td></tr><tr><td><strong>RS</strong></td><td><strong>Respond (Ứng phó)</strong></td><td>Hành động khoanh vùng, phân tích và triệt tiêu tác động khi sự cố xảy ra.</td><td>Thực thi kịch bản phản ứng tự động (<em>SOAR Playbook</em>), cô lập máy trạm nhiễm mã độc, điều tra nguyên nhân gốc.</td></tr><tr><td><strong>RC</strong></td><td><strong>Recover (Phục hồi)</strong></td><td>Khôi phục dịch vụ, dữ liệu an toàn và rút kinh nghiệm cải tiến sau sự cố.</td><td>Phục hồi từ bản sao lưu bất biến (<em>Immutable Backup</em>), xác minh sạch mã độc, truyền thông minh bạch theo luật định.</td></tr></tbody></table>
+<h3 id="u01_s11">1.3.2. MITRE ATT&amp;CK và Tư duy Phòng thủ theo Hành vi (TTPs)</h3>
+<p>Trong khi NIST CSF 2.0 trả lời câu hỏi <em>"Tổ chức cần xây dựng những năng lực bảo mật nào?"</em>, thì khung <strong>MITRE ATT&amp;CK</strong> cung cấp từ điển bách khoa được đúc kết từ hàng nghìn cuộc tấn công thực tế trên toàn cầu, phân loại chi tiết hành vi của kẻ tấn công theo ba cấp độ <strong>TTPs</strong>:</p>
+<ul><li><strong>Chiến thuật (Tactics):</strong> Mục tiêu kỹ thuật mà đối tượng tấn công muốn đạt được ở từng chặng (ví dụ: <code>TA0001 - Initial Access</code> truy cập ban đầu, <code>TA0004 - Privilege Escalation</code> leo thang đặc quyền, <code>TA0006 - Credential Access</code> đánh cắp thông tin xác thực, <code>TA0010 - Exfiltration</code> tuồn dữ liệu ra ngoài).</li><li><strong>Kỹ thuật và Tiểu kỹ thuật (Techniques &amp; Sub-techniques):</strong> Phương thức cụ thể để đạt được chiến thuật đó, được định danh bằng mã chuẩn quốc tế (ví dụ: <code>T1003.001 - OS Credential Dumping: LSASS Memory</code> chỉ hành vi trích xuất thông tin xác thực từ bộ nhớ tiến trình LSASS trên Windows).</li><li><strong>Quy trình thực hiện (Procedures):</strong> Công cụ, dòng lệnh hoặc biến thể mã nguồn cụ thể mà từng nhóm tấn công sử dụng trong thực chiến.</li></ul>
+<p>Theo mô hình <em>Kim tự tháp Đau đớn (Pyramid of Pain)</em> của David Bianco, nếu kỹ sư SOC Minh chỉ cấu hình tường lửa chặn một địa chỉ IP độc hại hay một mã băm tệp tin (<em>Hash</em>), kẻ tấn công chỉ mất vài giây để thuê máy chủ đám mây mới hoặc biên dịch lại tệp thực thi. Ngược lại, khi đội ngũ SOC thiết kế luật phát hiện dựa trên <strong>TTPs của MITRE ATT&amp;CK</strong> (chẳng hạn phát hiện mọi tiến trình lạ mở quyền đọc bộ nhớ <code>lsass.exe</code> hoặc tiến trình máy chủ Web <code>nginx</code> sinh ra tiến trình con <code>/bin/bash</code>), kẻ tấn công buộc phải đập bỏ và viết lại toàn bộ phương thức tác chiến — tạo ra rào cản phòng thủ bền vững nhất.</p>
+<h2 id="u01_s12">1.4. Quy trình Đánh giá Bảo mật Có Ủy quyền (PTES) &amp; Quản lý Bề mặt Tấn công Bên ngoài (EASM 2026)</h2>
+<h3 id="u01_s13">1.4.1. Chuẩn thực thi kiểm thử bảo mật PTES (7 giai đoạn)</h3>
+<p>Để kiểm chứng hiệu quả thực tế của kiến trúc phòng thủ chiều sâu và Zero Trust, các tổ chức định kỳ thực hiện <em>Đánh giá bảo mật có ủy quyền (Authorized Penetration Testing)</em>. Chuẩn <strong>PTES (Penetration Testing Execution Standard)</strong> quy định quy trình chuyên nghiệp gồm 7 giai đoạn chặt chẽ:</p>
+<ol><li><strong>Tương tác và Thỏa thuận trước kiểm thử (Pre-engagement Interactions):</strong> Bước quan trọng nhất về mặt pháp lý và vận hành. Hai bên ký kết thỏa thuận bảo mật (<em>NDA</em>), văn bản ủy quyền kiểm thử và tài liệu <strong>Quy tắc Tham chiến (Rules of Engagement - RoE)</strong> xác định rõ: danh sách IP/tên miền trong phạm vi (<em>In-scope</em>), tài sản cấm chạm tới (<em>Out-of-scope</em>), khung giờ được phép kiểm thử, đầu mối liên hệ khẩn cấp khi xảy ra sự cố gián đoạn và phương thức bảo vệ dữ liệu thu thập được.</li><li><strong>Thu thập thông tin (Intelligence Gathering):</strong> Khảo sát bề mặt tài sản công khai và cấu trúc công nghệ của mục tiêu.</li><li><strong>Mô hình hóa mối đe dọa (Threat Modeling):</strong> Xác định tài sản trọng yếu nhất (như cơ sở dữ liệu thông tin định danh khách hàng eKYC) và các kịch bản tấn công khả dĩ nhất.</li><li><strong>Phân tích lỗ hổng (Vulnerability Analysis):</strong> Đối chiếu phiên bản dịch vụ, cấu hình và logic ứng dụng để tìm ra điểm yếu có thể khai thác.</li><li><strong>Khai thác có kiểm soát (Exploitation):</strong> Thực hiện bằng chứng khái niệm (<em>Proof of Concept - PoC</em>) an toàn để chứng minh lỗ hổng thực sự vượt qua được lớp bảo vệ, tuyệt đối tránh gây hỏng dữ liệu hay tê liệt hệ thống sản xuất.</li><li><strong>Hậu khai thác (Post-Exploitation):</strong> Đánh giá mức độ tác động kinh doanh thực tế (khả năng di chuyển ngang, tiếp cận dữ liệu nhạy cảm) và khả năng phát hiện của đội ngũ SOC, sau đó <strong>dọn dẹp hoàn toàn</strong> mọi tệp thử nghiệm đã tạo ra.</li><li><strong>Báo cáo (Reporting):</strong> Chuyển hóa kết quả kỹ thuật thành báo cáo hai tầng: tóm tắt rủi ro kinh doanh cho Ban lãnh đạo và hướng dẫn khắc phục chi tiết kèm mã vá lỗi cho đội ngũ kỹ thuật.</li></ol>
+<h3 id="u01_s14">1.4.2. Quản lý Bề mặt Tấn công Bên ngoài (EASM) và OSINT Phòng thủ</h3>
+<p>Không thể bảo vệ những tài sản mà chính tổ chức cũng không biết rằng chúng đang tồn tại. Trong môi trường doanh nghiệp năng động năm 2026, phòng Marketing có thể tự thuê một máy chủ đám mây để chạy trang sự kiện khuyến mãi rồi bỏ quên sau chiến dịch, hoặc một nhóm phát triển dựng cụm thử nghiệm <code>dev-api.corp-vn.com</code> nối thẳng ra Internet mà không thông qua cổng bảo mật tập trung. Hiện tượng này gọi là <strong>CNTT ngoài luồng (Shadow IT)</strong>.</p>
+<p><strong>Quản lý Bề mặt Tấn công Bên ngoài (External Attack Surface Management - EASM)</strong> là quy trình liên tục sử dụng các kỹ thuật <em>Tình báo nguồn mở phòng thủ (Defensive OSINT)</em> để tự rà soát hệ sinh thái số của chính doanh nghiệp từ góc nhìn của một kẻ tấn công từ Internet. Bốn trụ cột kỹ thuật của EASM bao gồm:</p>
+<p><strong>1. Khai thác Nhật ký Minh bạch Chứng chỉ số (Certificate Transparency - CT Logs):</strong> Mọi tổ chức cấp phát chứng chỉ số công cộng (<em>Public CA</em> như Let's Encrypt, DigiCert) đều bắt buộc ghi danh chứng chỉ TLS mới cấp vào các sổ cái công khai CT Logs để chống giả mạo chứng chỉ. Đội ngũ bảo mật có thể truy vấn CT Logs hàng ngày để phát hiện ngay lập tức bất kỳ tên miền phụ (<em>Subdomain</em>) mới nào vừa được tạo dưới tên miền chính của công ty, kể cả các môi trường <code>staging</code>, <code>uat</code>, <code>vpn-backup</code> chưa từng được khai báo trong danh mục tài sản.</p>
+<pre><code># Truy vấn phòng thủ danh sách tên miền phụ đã đăng ký chứng chỉ TLS qua cơ sở dữ liệu CT Logs công khai (crt.sh)
+# Chỉ thực hiện để kiểm kê tài sản thuộc tên miền sở hữu hợp pháp của tổ chức
+curl -s "https://crt.sh/?q=%25.corp-vn.com&amp;output=json" \
+  | jq -r '.[].name_value' \
+  | sed 's/\*\.//g' \
+  | sort -u &gt; danh_muc_subdomain_ctlogs.txt</code></pre>
+<p><strong>2. Kiểm toán DNS/WHOIS và Phòng chống Chiếm đoạt Tên miền phụ (Subdomain Takeover):</strong> Một rủi ro kinh điển mà EASM thường xuyên phát hiện là bản ghi DNS <code>CNAME</code> của doanh nghiệp (ví dụ <code>promo2025.corp-vn.com</code>) vẫn trỏ tới một dịch vụ đám mây bên thứ ba (như S3 Bucket, Azure App Service, GitHub Pages) đã bị xóa tài nguyên sau khi dự án kết thúc (<em>Dangling DNS Record</em>). Kẻ xấu có thể đăng ký lại đúng định danh dịch vụ trống đó trên đám mây để chiếm quyền kiểm soát hoàn toàn nội dung hiển thị trên tên miền phụ chính thức của doanh nghiệp, từ đó đánh cắp cookie phiên hoặc phát tán trang đăng nhập giả mạo. Bên cạnh đó, việc kiểm định bản ghi <code>TXT</code> cho các chuẩn xác thực thư điện tử (<code>SPF</code>, <code>DKIM</code>, <code>DMARC</code> ở chế độ <code>p=reject</code>) và bản ghi <code>CAA</code> (chỉ định CA nào được phép cấp chứng chỉ cho tên miền) là chốt chặn bắt buộc để bảo vệ uy tín thương hiệu.</p>
+<p><strong>3. Truy vấn tìm kiếm nâng cao phòng thủ (Defensive Search Dorking):</strong> Các bộ máy tìm kiếm lập chỉ mục liên tục trên Internet đôi khi lưu giữ những tệp cấu hình, bản sao lưu cơ sở dữ liệu <code>.sql</code> hoặc bảng điều khiển nội bộ bị lộ do cấu hình sai quyền truy cập thư mục Web. Kỹ sư bảo mật định kỳ sử dụng các toán tử tìm kiếm giới hạn trong tên miền của tổ chức (<code>site:corp-vn.com filetype:env OR filetype:sql OR intitle:"index of"</code>) để kịp thời gỡ bỏ tài nguyên lộ lọt, chặn truy cập tại máy chủ và yêu cầu xóa bộ nhớ đệm tìm kiếm.</p>
+<p><strong>4. Kiểm soát rò rỉ bí mật (Secret Sprawl) trên GitHub và đường ống CI/CD:</strong> Trong kỷ nguyên hạ tầng dưới dạng mã (<em>Infrastructure as Code</em>), một lập trình viên vô tình đẩy tệp <code>.env</code> chứa khóa truy cập đám mây AWS/GCP, chuỗi kết nối cơ sở dữ liệu hoặc khóa API thanh toán lên kho mã nguồn công khai (thậm chí kho nội bộ bị lộ tài khoản) có thể dẫn tới sự cố bị chiếm quyền hạ tầng chỉ sau chưa đầy 60 giây do các bot quét tự động hoạt động liên tục.</p>
+<p>Để triệt tiêu rủi ro này ngay từ gốc, tổ chức cần triển khai cơ chế quét bí mật tự động (<em>Secret Scanning</em>) ở cả hai chốt chặn: trên máy lập trình viên thông qua <code>pre-commit hook</code> trước khi mã nguồn được ghi nhận vào lịch sử Git, và trên đường ống CI/CD bằng công cụ mã nguồn mở như <strong>Gitleaks</strong> hoặc <strong>TruffleHog</strong>:</p>
+<pre><code># Cấu hình bước kiểm tra chặn rò rỉ khóa bí mật tự động trong đường ống CI (.github/workflows/secret-scan.yml)
+name: Defensive-Secret-Scan
+on:
+  push:
+    branches: [ "main", "develop" ]
+  pull_request:
+
+jobs:
+  gitleaks-audit:
+    runs-only-on-authorized-repo: true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source Code Full History
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks Secret Detection
+        run: |
+          docker run --rm -v "${GITHUB_WORKSPACE}:/repo" \
+            zricethezav/gitleaks:latest detect \
+            --source="/repo" --verbose --redact --exit-code=1</code></pre>
+<blockquote><p><strong>Cập nhật 2026–2027:</strong> Khi phát hiện bất kỳ khóa API hay thông tin xác thực nào từng xuất hiện trong lịch sử commit của Git, việc chỉ xóa tệp đó ở commit mới nhất là <strong>hoàn toàn vô nghĩa</strong> vì khóa vẫn nằm nguyên trong lịch sử đối tượng <code>.git</code>. Quy trình ứng phó bắt buộc là: <strong>(1) Thu hồi và xoay vòng khóa mới (Revoke &amp; Rotate) ngay lập tức</strong>, <strong>(2) Rà soát nhật ký truy cập đám mây xem khóa đã bị lạm dụng chưa</strong>, và <strong>(3) Chuyển sang cơ chế xác thực liên kết danh tính ngắn hạn (như OIDC Workload Identity)</strong> thay vì lưu khóa tĩnh dài hạn.</p></blockquote>
+<h2 id="u01_s15">Tóm tắt trọng tâm &amp; Checklist phòng thủ thực chiến</h2>
+<p>Để chuyển hóa kiến thức Chương 1 vào thực tế quản trị và bảo vệ doanh nghiệp, đội ngũ kỹ thuật cần rà soát và thực thi danh mục hành động sau:</p>
+<ul><li><strong>Kiểm kê toàn diện theo 6 thuộc tính dữ liệu:</strong> Đối với mọi hệ thống xử lý thông tin khách hàng, đánh giá đầy đủ không chỉ CIA mà cả <em>Tính xác thực</em>, <em>Tính chống chối bỏ</em> (nhật ký bất biến) và <em>Quyền riêng tư dữ liệu</em> theo Luật Bảo vệ Dữ liệu Cá nhân 2026.</li><li><strong>Loại bỏ tư duy tin cậy mạng nội bộ (Zero Trust):</strong> Triển khai cổng truy cập ZTNA thay cho VPN toàn mạng; áp dụng vi phân đoạn (<em>Micro-segmentation</em>) và mã hóa <code>mTLS</code> giữa các máy chủ ứng dụng và cơ sở dữ liệu.</li><li><strong>Chuẩn hóa khung quản trị NIST CSF 2.0:</strong> Đưa chức năng <em>Govern (GV)</em> vào quy chế vận hành định kỳ, gắn kết trách nhiệm giữa Ban giám đốc, đội phát triển phần mềm và đội vận hành an ninh SOC.</li><li><strong>Chuyển dịch giám sát SOC theo MITRE ATT&amp;CK:</strong> Rà soát các luật cảnh báo trên SIEM để đảm bảo khả năng phát hiện ở tầng <em>Hành vi và Kỹ thuật (TTPs)</em> thay vì chỉ phụ thuộc vào danh sách đen địa chỉ IP hay mã băm tĩnh.</li><li><strong>Tự động hóa EASM và kiểm soát DNS:</strong> Thiết lập luồng theo dõi <em>Certificate Transparency Logs</em> hàng ngày cho toàn bộ tên miền tổ chức; xóa ngay các bản ghi DNS <code>CNAME/A</code> mồ côi để ngăn chặn <em>Subdomain Takeover</em>; cấu hình đầy đủ <code>SPF</code>, <code>DKIM</code>, <code>DMARC</code> và <code>CAA</code>.</li><li><strong>Chặn đứng rò rỉ khóa bí mật trong mã nguồn:</strong> Bắt buộc cài đặt công cụ quét bí mật (<code>gitleaks</code> / <code>pre-commit</code>) trên mọi kho mã nguồn Git và ưu tiên dùng danh tính tạm thời (OIDC / Vault) thay cho khóa API tĩnh.</li><li><strong>Tuân thủ tuyệt đối quy trình ủy quyền PTES:</strong> Không bao giờ thực hiện rà quét hay kiểm thử xâm nhập khi chưa có văn bản ủy quyền hợp lệ và tài liệu <em>Rules of Engagement (RoE)</em> được phê duyệt rõ ràng.</li></ul>
+<h2 id="u01_s16">Câu hỏi trắc nghiệm ôn tập Chương 1</h2>
+<p><strong>Câu 1:</strong> Một sàn thương mại điện tử mã hóa toàn bộ cơ sở dữ liệu khách hàng bằng AES-256 và áp dụng xác thực đa nhân tố nghiêm ngặt cho quản trị viên, nhờ đó không hề bị tin tặc xâm nhập. Tuy nhiên, bộ phận kinh doanh của sàn đã tự ý trích xuất danh sách số điện thoại và lịch sử mua sắm của người dùng để bán cho một đối tác tài chính bên thứ ba mà không có sự đồng ý hợp lệ của khách hàng. Xét theo mô hình CIA mở rộng năm 2026, thuộc tính cốt lõi nào đã bị vi phạm trực tiếp nhất?</p>
+<ul><li>A. Tính Sẵn sàng (Availability).</li><li>B. Tính Toàn vẹn (Integrity).</li><li>C. Quyền Riêng tư Dữ liệu (Privacy).</li><li>D. Tính Chống chối bỏ (Non-repudiation).</li></ul>
+<blockquote><p><strong>Đáp án đúng: C.</strong> <em>Quyền Riêng tư Dữ liệu (Privacy)</em> điều chỉnh việc tổ chức thu thập, sử dụng và chia sẻ dữ liệu cá nhân có minh bạch, đúng mục đích và dựa trên sự đồng ý hợp pháp của chủ thể dữ liệu hay không (trọng tâm của Luật Bảo vệ Dữ liệu Cá nhân có hiệu lực từ 01/01/2026). Phương án A sai vì hệ thống không bị gián đoạn dịch vụ; phương án B sai vì dữ liệu không bị sửa đổi sai lệch; phương án D sai vì không xảy ra tranh chấp chối bỏ hành vi giao dịch.</p></blockquote>
+<p><strong>Câu 2:</strong> Theo kiến trúc Không tin cậy mặc định (Zero Trust Architecture) trong tiêu chuẩn <strong>NIST SP 800-207</strong>, phát biểu nào sau đây mô tả chính xác vai trò phối hợp giữa <em>Policy Engine (PE)</em>, <em>Policy Administrator (PA)</em> và <em>Policy Enforcement Point (PEP)</em>?</p>
+<ul><li>A. PEP tự mình lưu trữ toàn bộ cơ sở dữ liệu chính sách và ra quyết định độc lập trên Mặt phẳng Điều khiển mà không cần giao tiếp với PE và PA.</li><li>B. PE đánh giá rủi ro và ra quyết định cấp quyền dựa trên chính sách động; PA thực thi lệnh thiết lập hoặc hủy phiên kết nối thông qua PEP nằm trên Mặt phẳng Dữ liệu.</li><li>C. Một khi người dùng đã đi qua PEP và xác thực VPN thành công vào mạng LAN, họ mặc định được phép kết nối tự do tới mọi máy chủ trong cùng dải mạng.</li><li>D. Zero Trust chỉ yêu cầu mã hóa lưu lượng đi qua Internet công cộng, còn lưu lượng nội bộ giữa hai máy chủ trong cùng trung tâm dữ liệu được miễn xác thực để tăng tốc độ.</li></ul>
+<blockquote><p><strong>Đáp án đúng: B.</strong> Trong NIST SP 800-207, PE và PA thuộc Mặt phẳng Điều khiển (<em>Control Plane</em>): PE đóng vai trò bộ não tính toán độ tin cậy để phê duyệt/từ chối, còn PA điều phối lệnh mở hoặc đóng phiên tới PEP nằm trên Mặt phẳng Dữ liệu (<em>Data Plane</em>). Phương án A sai vì trộn lẫn mặt phẳng điều khiển và dữ liệu; phương án C và D vi phạm trực tiếp các nguyên lý cốt lõi của Zero Trust (cấp quyền theo từng phiên <em>per-session</em> và bảo mật mọi giao tiếp bất kể vị trí mạng).</p></blockquote>
+<p><strong>Câu 3:</strong> Điểm thay đổi mang tính bước ngoặt nhất của khung quản trị <strong>NIST Cybersecurity Framework (CSF) 2.0</strong> so với phiên bản 1.1 trước đó là gì?</p>
+<ul><li>A. Loại bỏ hoàn toàn chức năng Phục hồi (Recover) vì đã có công nghệ điện toán đám mây tự động sao lưu.</li><li>B. Chỉ giới hạn phạm vi áp dụng cho các cơ quan quân sự và hạ tầng điện lực quốc gia.</li><li>C. Bổ sung chức năng thứ sáu là <strong>Quản trị (Govern - GV)</strong> làm hạt nhân bao trùm 5 chức năng còn lại, đồng thời nhấn mạnh quản trị rủi ro chuỗi cung ứng cho mọi loại hình tổ chức.</li><li>D. Thay thế toàn bộ các quy trình quản trị rủi ro bằng danh sách câu lệnh cấu hình tường lửa bắt buộc.</li></ul>
+<blockquote><p><strong>Đáp án đúng: C.</strong> NIST CSF 2.0 chính thức đưa chức năng <strong>Govern (GV)</strong> lên vị trí trung tâm điều phối <em>Identify, Protect, Detect, Respond, Recover</em>, khẳng định an ninh mạng là trách nhiệm quản trị chiến lược và mở rộng mạnh mẽ sang quản lý rủi ro chuỗi cung ứng (<em>Supply Chain Risk Management</em>). Các phương án A, B, D đều sai với nội dung chuẩn NIST CSF 2.0.</p></blockquote>
+<p><strong>Câu 4:</strong> Kỹ sư SOC Minh xây dựng một luật cảnh báo trên hệ thống Wazuh SIEM để phát hiện mọi trường hợp tiến trình dịch vụ Web (<code>w3wp.exe</code> hoặc <code>nginx</code>) bất ngờ khởi chạy trình thông dịch dòng lệnh (<code>powershell.exe</code> hoặc <code>/bin/sh</code>) nhằm ngăn chặn Web Shell. Xét theo khung <strong>MITRE ATT&amp;CK</strong> và mô hình <em>Kim tự tháp Đau đớn (Pyramid of Pain)</em>, Minh đang phòng thủ ở tầng nào và vì sao cách này hiệu quả?</p>
+<ul><li>A. Tầng Địa chỉ IP (IP Addresses) — hiệu quả thấp vì kẻ tấn công dễ dàng đổi Proxy.</li><li>B. Tầng Giá trị băm (Hash Values) — chỉ bắt được đúng một tệp mã độc duy nhất chưa bị chỉnh sửa byte nào.</li><li>C. Tầng Tên miền (Domain Names) — ngăn chặn máy chủ điều khiển C2 đăng ký tên miền mới.</li><li>D. Tầng Chiến thuật, Kỹ thuật và Quy trình (TTPs) — hiệu quả cao nhất vì buộc kẻ tấn công phải thay đổi hoàn toàn phương thức thực thi hành vi chứ không thể lách qua bằng cách đổi IP hay biên dịch lại mã băm.</li></ul>
+<blockquote><p><strong>Đáp án đúng: D.</strong> Việc giám sát mối quan hệ cha-con bất thường giữa tiến trình dịch vụ Web và trình thông dịch lệnh chính là phát hiện dựa trên <strong>hành vi kỹ thuật (TTPs)</strong> ở đỉnh <em>Kim tự tháp Đau đớn</em>. Dù kẻ tấn công có đổi địa chỉ IP (A), đổi tên miền (C) hay sửa mã nguồn Web Shell để sinh mã băm SHA-256 mới (B), hành vi sinh tiến trình dòng lệnh trên máy chủ Web vẫn bị bắt giữ ngay lập tức.</p></blockquote>
+<p><strong>Câu 5:</strong> Trong quá trình vận hành hệ thống <strong>EASM</strong> cho công ty <code>corp-vn.com</code>, quản trị viên Lan phát hiện tên miền phụ <code>events-2024.corp-vn.com</code> vẫn còn bản ghi DNS <code>CNAME</code> trỏ tới <code>corp-vn-events.azurewebsites.net</code>, nhưng dịch vụ Azure App Service này đã bị bộ phận dự án xóa bỏ từ 6 tháng trước để tiết kiệm chi phí. Mối đe dọa trực tiếp và nguy hiểm nhất từ cấu hình sót này là gì?</p>
+<ul><li>A. Chiếm đoạt tên miền phụ (Subdomain Takeover) — kẻ tấn công có thể đăng ký mới đúng định danh dịch vụ đám mây đã bị xóa để phát tán nội dung lừa đảo hoặc đánh cắp cookie dưới tên miền chính thức của công ty.</li><li>B. Làm tràn bộ nhớ RAM của máy chủ cơ sở dữ liệu nội bộ do vòng lặp định tuyến TCP.</li><li>C. Tự động giải mã toàn bộ khóa riêng tư TLS của tên miền gốc <code>corp-vn.com</code>.</li><li>D. Gây lỗi phần cứng vật lý trên hệ thống chuyển mạch Switch tầng lõi.</li></ul>
+<blockquote><p><strong>Đáp án đúng: A.</strong> Bản ghi DNS mồ côi (<em>Dangling CNAME</em>) trỏ tới tài nguyên đám mây đã giải phóng là nguyên nhân điển hình của lỗ hổng <strong>Subdomain Takeover</strong>. Khi kẻ xấu đăng ký lại định danh <code>corp-vn-events</code> trên nền tảng đám mây đó, mọi truy cập của khách hàng tới <code>events-2024.corp-vn.com</code> sẽ do kẻ xấu kiểm soát hoàn toàn. Các phương án B, C, D không phản ánh đúng bản chất kỹ thuật của DNS CNAME.</p></blockquote>
+<p><strong>Câu 6:</strong> Một lập trình viên phát hiện mình vừa vô tình đẩy (<code>git push</code>) tệp <code>config.json</code> chứa khóa bí mật kết nối dịch vụ lưu trữ đám mây lên nhánh <code>develop</code> của kho mã nguồn cách đây 10 phút. Lập trình viên đó lập tức xóa khóa khỏi tệp <code>config.json</code> rồi tạo một commit mới đẩy đè lên nhánh <code>develop</code>. Đánh giá nào sau đây của Trưởng nhóm bảo mật là chính xác nhất?</p>
+<ul><li>A. Hệ thống đã hoàn toàn an toàn vì tệp <code>config.json</code> ở phiên bản mới nhất trên nhánh <code>develop</code> không còn chứa khóa bí mật nữa.</li><li>B. Rủi ro vẫn còn nguyên vẹn vì khóa bí mật vẫn tồn tại trong lịch sử commit của Git và có thể đã bị bot quét tự động thu thập; bắt buộc phải thu hồi và xoay vòng khóa mới (Revoke &amp; Rotate) ngay lập tức đồng thời kiểm tra nhật ký truy cập đám mây.</li><li>C. Chỉ cần đổi tên tệp <code>config.json</code> thành <code>settings.bak</code> là các công cụ quét không thể đọc được lịch sử trước đó.</li><li>D. Chỉ cần tạm tắt tường lửa ứng dụng Web (WAF) trong 24 giờ để xóa bộ nhớ đệm của Git.</li></ul>
+<blockquote><p><strong>Đáp án đúng: B.</strong> Hệ thống quản lý phiên bản Git lưu trữ toàn bộ lịch sử thay đổi dưới dạng các đối tượng bất biến; việc xóa chuỗi bí mật ở commit sau hoàn toàn không xóa dữ liệu trong commit trước đó (<code>git log -p</code> vẫn hiển thị đầy đủ). Do đó, nguyên tắc bắt buộc khi lộ khóa là coi khóa đó đã bị xâm phạm hoàn toàn: <strong>thu hồi khóa cũ ngay lập tức, cấp khóa mới (hoặc chuyển sang OIDC không khóa tĩnh)</strong> và kiểm toán nhật ký đám mây.</p></blockquote>
+<p><strong>Câu 7:</strong> Nguồn dữ liệu công khai nào giúp đội ngũ bảo mật doanh nghiệp phát hiện nhanh nhất các tên miền phụ nội bộ hoặc môi trường thử nghiệm (<code>staging</code>, <code>dev</code>, <code>uat</code>) vừa được nhân viên tự ý triển khai và gắn chứng chỉ HTTPS công cộng mà chưa khai báo với phòng An toàn thông tin?</p>
+<ul><li>A. Bảng định tuyến ARP cục bộ bên trong một máy trạm văn phòng đơn lẻ.</li><li>B. Nhật ký Minh bạch Chứng chỉ số (Certificate Transparency - CT Logs).</li><li>C. Tệp cấu hình <code>/etc/hosts</code> mặc định trên máy tính cá nhân của khách hàng.</li><li>D. Giao thức đồng bộ thời gian mạng NTP cổng 123/UDP.</li></ul>
+<blockquote><p><strong>Đáp án đúng: B.</strong> Theo chuẩn bảo mật trình duyệt hiện đại, mọi chứng chỉ TLS/HTTPS do các tổ chức chứng thực công cộng (Public CA) cấp phát đều phải được ghi vào <strong>Certificate Transparency (CT) Logs</strong>. Việc giám sát CT Logs giúp hệ thống EASM của doanh nghiệp phát hiện gần như theo thời gian thực mọi tên miền phụ mới xuất hiện (<em>Shadow IT</em>). Các phương án A, C, D không liên quan đến đăng ký chứng chỉ tên miền trên Internet.</p></blockquote>
+<p><strong>Câu 8:</strong> Trước khi nhóm kiểm thử bảo mật của Hải bắt đầu đợt đánh giá xâm nhập định kỳ cho hệ thống Ngân hàng số, tài liệu nào trong giai đoạn <em>Pre-engagement Interactions</em> (theo chuẩn PTES) đóng vai trò là ranh giới pháp lý và kỹ thuật bắt buộc nhằm bảo vệ cả đơn vị chủ quản lẫn nhóm kiểm thử?</p>
+<ul><li>A. Biên bản bàn giao thiết bị văn phòng phẩm nội bộ.</li><li>B. Văn bản Ủy quyền Hợp pháp đi kèm tài liệu Quy tắc Tham chiến (Rules of Engagement - RoE) quy định rõ phạm vi IP/tên miền được phép, tài sản loại trừ, khung thời gian và quy trình liên lạc khẩn cấp.</li><li>C. Danh sách mật khẩu tài khoản mạng xã hội cá nhân của toàn bộ nhân viên ngân hàng.</li><li>D. Thỏa thuận miệng qua điện thoại với một lập trình viên trực ca đêm mà không cần phê duyệt của chủ sở hữu hệ thống.</li></ul>
+<blockquote><p><strong>Đáp án đúng: B.</strong> Mọi hoạt động kiểm thử xâm nhập chỉ hợp pháp và an toàn khi có <strong>Văn bản Ủy quyền Hợp pháp</strong> từ chủ sở hữu có thẩm quyền của hệ thống cùng tài liệu <strong>Rules of Engagement (RoE)</strong> minh định rõ phạm vi (<em>Scope</em>), giới hạn kỹ thuật và cơ chế dừng khẩn cấp. Thỏa thuận miệng với nhân viên không có thẩm quyền (D) hoàn toàn không có giá trị pháp lý và có thể dẫn tới vi phạm hình sự về xâm nhập trái phép mạng máy tính.</p></blockquote>
+<hr style='margin:36px 0;border:none;border-top:1px solid #cbd5e1;'/>
+<h1 id="u02_sample_s1">CHƯƠNG 2: KHÁM PHÁ HẠ TẦNG MẠNG, PHÂN TÍCH GIAO THỨC &amp; KIỂM ĐỊNH DỊCH VỤ</h1>
+<p>Mọi cuộc tấn công mạng tinh vi lẫn mọi chiến dịch phòng thủ chủ động đều bắt đầu từ việc thấu hiểu cách các gói tin di chuyển trên đường truyền và những dịch vụ nào đang mở cửa lắng nghe kết nối. Trong thực tế vận hành doanh nghiệp, không ít sự cố rò rỉ dữ liệu nghiêm trọng bắt nguồn từ một dịch vụ chia sẻ tệp cũ kỹ còn bật giao thức lỗi thời, một cổng quản trị thiết bị mạng dùng chuỗi xác thực mặc định, hoặc một máy chủ phân giải tên miền cho phép trích xuất toàn bộ danh bạ hạ tầng nội bộ. Chương này đi sâu vào cơ chế đóng gói dữ liệu tầng mạng, phân tích cờ điều khiển TCP, kỹ thuật khám phá tài sản hợp pháp bằng Nmap, quy trình kiểm định lộ lọt thông tin dịch vụ (<em>Service Enumeration</em>) và phương pháp khóa chặt cấu hình đi kèm giám sát trên hệ thống SIEM/IDS.</p>
+<h2 id="u02_sample_s2">2.1. Bản chất Đóng gói Dữ liệu OSI / TCP-IP, Cờ Điều khiển TCP và So sánh IPv4/IPv6</h2>
+<h3 id="u02_sample_s3">2.1.1. Quá trình Đóng gói và Mở gói Dữ liệu (Encapsulation &amp; Decapsulation)</h3>
+<p>Để hai hệ thống khác biệt hoàn toàn về phần cứng và hệ điều hành có thể giao tiếp chính xác, mạng máy tính vận hành theo kiến trúc phân tầng: mô hình tham chiếu <strong>OSI (Open Systems Interconnection)</strong> gồm 7 tầng lý thuyết và bộ giao thức thực thi <strong>TCP/IP</strong> gồm 4 tầng chuẩn công nghiệp. Khi một ứng dụng gửi dữ liệu đi, khối thông tin trải qua quá trình <em>Đóng gói dữ liệu (Data Encapsulation)</em> từ trên xuống dưới, trong đó mỗi tầng gắn thêm phần <em>Tiêu đề điều khiển (Header)</em> riêng (và phần <em>Đuôi kiểm lỗi - Trailer</em> ở tầng Liên kết dữ liệu):</p>
+<table><thead><tr><th>Tầng OSI</th><th>Tầng TCP/IP</th><th>Đơn vị dữ liệu (PDU)</th><th>Thông tin định danh &amp; Điều khiển cốt lõi trong Header</th></tr></thead><tbody><tr><td><strong>7. Application</strong>&lt;br&gt;<strong>6. Presentation</strong>&lt;br&gt;<strong>5. Session</strong></td><td><strong>Application</strong></td><td><strong>Data / Payload</strong></td><td>Dữ liệu giao thức ứng dụng (HTTP/2, HTTP/3, TLS 1.3, DNS, SMBv3, SSH, LDAP).</td></tr><tr><td><strong>4. Transport</strong></td><td><strong>Transport</strong></td><td><strong>Segment</strong> (TCP) / <strong>Datagram</strong> (UDP)</td><td>Cổng nguồn (<em>Source Port</em>), Cổng đích (<em>Destination Port</em>), Số thứ tự (<em>Sequence Number</em>), Cờ điều khiển TCP (<em>TCP Flags</em>), Tổng kiểm (<em>Checksum</em>).</td></tr><tr><td><strong>3. Network</strong></td><td><strong>Internet</strong></td><td><strong>Packet</strong></td><td>Địa chỉ IP nguồn (<em>Source IP</em>), Địa chỉ IP đích (<em>Destination IP</em>), Thời gian sống (<em>TTL</em> / <em>Hop Limit</em>), Mã giao thức tầng trên (<code>6</code> cho TCP, <code>17</code> cho UDP, <code>1</code> cho ICMP).</td></tr><tr><td><strong>2. Data Link</strong></td><td><strong>Network Access</strong></td><td><strong>Frame</strong></td><td>Địa chỉ vật lý <em>MAC nguồn</em> và <em>MAC đích</em>, Nhãn VLAN (<code>802.1Q</code>), Chuỗi kiểm tra khung (<em>FCS/CRC</em>).</td></tr><tr><td><strong>1. Physical</strong></td><td><strong>Network Access</strong></td><td><strong>Bits</strong></td><td>Tín hiệu xung điện trên cáp đồng, xung ánh sáng trên cáp quang hoặc sóng vô tuyến Wi-Fi.</td></tr></tbody></table>
+<p>Khi khung tin đến card mạng của máy nhận, quá trình <em>Mở gói (Decapsulation)</em> diễn ra theo chiều ngược lại từ tầng 1 lên tầng 7. Việc hiểu rõ ranh giới từng tầng giúp kỹ sư bảo mật giải thích được vì sao một tường lửa lọc gói tin ở tầng 3/4 không thể nhìn thấy lệnh truy vấn độc hại ẩn bên trong tải tin ứng dụng tầng 7, hoặc vì sao giao thức phân giải địa chỉ ở tầng 2 không thể đi xuyên qua bộ định tuyến (<em>Router</em>) tầng 3.</p>
+<h3 id="u02_sample_s4">2.1.2. Giải phẫu 6 Cờ Điều khiển TCP và Bắt tay Ba bước (Three-Way Handshake)</h3>
+<p>Giao thức <em>Điều khiển Truyền vận (Transmission Control Protocol - TCP)</em> là giao thức hướng kết nối (<em>Connection-oriented</em>) và đảm bảo độ tin cậy. Mọi trạng thái thiết lập, truyền dữ liệu, duy trì luồng hay hủy bỏ phiên TCP đều được điều phối bởi các bit cờ điều khiển (<em>TCP Control Flags</em>) nằm tại byte thứ 13 của tiêu đề TCP. Sáu cờ điều khiển nền tảng bao gồm:</p>
+<ol><li><strong><code>SYN</code> (Synchronize):</strong> Khởi tạo yêu cầu thiết lập kết nối mới và đồng bộ hóa số thứ tự gói tin ban đầu (<em>Initial Sequence Number - ISN</em>) giữa hai đầu mút.</li><li><strong><code>ACK</code> (Acknowledgment):</strong> Xác nhận đã nhận thành công dữ liệu từ phía đối diện thông qua trường <em>Acknowledgment Number</em> (có giá trị bằng số thứ tự byte tiếp theo mà bên nhận đang mong đợi). Cờ <code>ACK</code> luôn được bật trong hầu hết các gói tin sau gói <code>SYN</code> đầu tiên.</li><li><strong><code>FIN</code> (Finish):</strong> Thông báo kết thúc phiên truyền dữ liệu một cách trật tự và lịch sự (<em>Graceful Teardown</em>) khi ứng dụng đã gửi xong toàn bộ thông tin.</li><li><strong><code>RST</code> (Reset):</strong> Hủy bỏ kết nối ngay lập tức (<em>Abrupt Abort</em>) mà không chờ phản hồi. Hệ điều hành tự động sinh gói <code>RST</code> khi nhận yêu cầu kết nối tới một cổng đang đóng, hoặc khi phát hiện gói tin không khớp với bất kỳ phiên hợp lệ nào trong bảng trạng thái.</li><li><strong><code>PSH</code> (Push):</strong> Yêu cầu ngăn xếp TCP/IP ở cả bên gửi lẫn bên nhận đẩy ngay dữ liệu trong bộ đệm lên tiến trình ứng dụng tầng 7 mà không chờ gom đầy bộ đệm (thường gặp trong phiên gõ lệnh SSH tương tác hoặc gói yêu cầu HTTP).</li><li><strong><code>URG</code> (Urgent):</strong> Báo hiệu có dữ liệu khẩn cấp cần ưu tiên xử lý trước thông qua con trỏ <em>Urgent Pointer</em> (hiếm dùng trong ứng dụng hiện đại, nhưng thường xuất hiện trong các mẫu gói tin dị dạng như <em>Xmas Scan</em> bật đồng thời <code>FIN+PSH+URG</code> mà hệ thống IDS cần bắt giữ).</li></ol>
+<blockquote><p><strong>Lưu ý thực chiến:</strong> Khi phân tích gói tin bằng <strong>Wireshark</strong> trên các hệ điều hành Windows Server 2025 hoặc Linux Kernel 6.x hiện đại, kỹ sư mạng sẽ thường xuyên thấy thêm hai bit cờ mở rộng phục vụ thông báo tắc nghẽn mạng tường minh (<em>Explicit Congestion Notification - ECN</em>, RFC 3168) là <strong><code>ECE</code> (ECN-Echo)</strong> và <strong><code>CWR</code> (Congestion Window Reduced)</strong> xuất hiện cùng gói <code>SYN</code>. Đây là cơ chế tối ưu hiệu năng hợp lệ của hệ điều hành hiện đại chứ không phải dấu hiệu gói tin độc hại.</p></blockquote>
+<figure><img src="../assets/csec_vi_fig_ch02_tcp_scan.png" alt="Quy trình Bắt tay TCP và Kiểm định Dịch vụ Mạng"/><figcaption>Quy trình Bắt tay TCP và Kiểm định Dịch vụ Mạng</figcaption></figure>
+<p>Để minh họa trực quan quy trình <strong>Bắt tay ba bước (Three-Way Handshake)</strong>, hãy xét tình huống thực tế trong mạng nội bộ doanh nghiệp <code>corp-vn.local</code>: <strong>Máy trạm Kỹ thuật (<code>10.20.30.105</code>)</strong> của quản trị viên Lan mở trình duyệt truy cập cổng HTTPS (<code>443/TCP</code>) của <strong>Máy chủ Web Doanh nghiệp (<code>10.20.30.15</code>)</strong>:</p>
+<ul><li><strong>Bước 1 (<code>SYN</code> — Máy trạm Kỹ thuật → Máy chủ Web):</strong> Hệ điều hành máy trạm <code>10.20.30.105</code> chọn một cổng nguồn tạm thời ngẫu nhiên (ví dụ <code>52418/TCP</code>), sinh ngẫu nhiên mật mã một số thứ tự khởi đầu <code>ISN_Client = 284190500</code> (trong Wireshark thường hiển thị số tương đối <code>Seq = 0</code> cho dễ đọc) và gửi phân đoạn TCP mang cờ <strong><code>[SYN]</code></strong> tới <code>10.20.30.15:443</code>.</li><li><strong>Bước 2 (<code>SYN, ACK</code> — Máy chủ Web → Máy trạm Kỹ thuật):</strong> Nếu tiến trình Nginx trên máy chủ <code>10.20.30.15</code> đang mở cổng <code>443</code> ở trạng thái <code>LISTEN</code>, nhân hệ điều hành máy chủ cấp phát tài nguyên phiên chờ, tự sinh số thứ tự khởi đầu riêng <code>ISN_Server = 910450100</code> (tương đối <code>Seq = 0</code>), tăng số xác nhận lên 1 đơn vị (<code>Ack = 284190501</code>, tương đối <code>Ack = 1</code>) để báo rằng đã nhận gói <code>SYN</code> của máy trạm, rồi gửi trả phân đoạn mang tổ hợp cờ <strong><code>[SYN, ACK]</code></strong> về <code>10.20.30.105:52418</code>. (Ngược lại, nếu cổng <code>443</code> đang đóng, máy chủ sẽ gửi trả ngay gói <strong><code>[RST, ACK]</code></strong> và phiên dừng tại đây).</li><li><strong>Bước 3 (<code>ACK</code> — Máy trạm Kỹ thuật → Máy chủ Web):</strong> Máy trạm <code>10.20.30.105</code> kiểm tra giá trị <code>Ack</code> hợp lệ, sau đó gửi phân đoạn mang cờ <strong><code>[ACK]</code></strong> với <code>Seq = 284190501</code> (<code>Seq = 1</code>) và <code>Ack = 910450101</code> (<code>Ack = 1</code>) tới <code>10.20.30.15:443</code>. Ngay khoảnh khắc bước 3 hoàn tất, cả hai phía chuyển sang trạng thái <strong><code>ESTABLISHED</code></strong>, sẵn sàng bắt đầu quá trình thương thảo mật mã TLS 1.3.</li></ul>
+<p>Việc sinh số <code>ISN</code> hoàn toàn ngẫu nhiên bằng hàm mật mã là chốt chặn quan trọng chống lại kỹ thuật <em>Đoán số thứ tự phiên TCP (TCP Sequence Prediction / Blind Spoofing)</em> vốn từng cho phép kẻ tấn công giả mạo địa chỉ IP nguồn để chèn lệnh trái phép vào kết nối.</p>
+<h3 id="u02_sample_s5">2.1.3. Khác biệt Khám phá Láng giềng giữa IPv4 (ARP) và IPv6 (NDP)</h3>
+<p>Khi máy trạm <code>10.20.30.105</code> muốn gửi gói tin IP tới máy chủ <code>10.20.30.15</code> nằm trong cùng một mạng con (<em>Subnet</em>), nó cần biết địa chỉ phần cứng <em>MAC</em> tương ứng để đóng gói khung Ethernet tầng 2:</p>
+<ul><li><strong>Trên mạng IPv4:</strong> Hệ thống sử dụng giao thức <strong>ARP (Address Resolution Protocol)</strong> phát gói tin quảng bá <em>Broadcast</em> (<code>FF:FF:FF:FF:FF:FF</code>) tới toàn bộ các cổng trong cùng VLAN với câu hỏi <em>"Ai đang giữ IP 10.20.30.15?"</em>. Thiết bị giữ IP đó sẽ trả lời bằng gói <em>ARP Reply</em> đơn hướng (<em>Unicast</em>).</li><li><strong>Trên mạng IPv6:</strong> Khái niệm <em>Broadcast</em> bị loại bỏ hoàn toàn để tránh bão lưu lượng quảng bá trên mạng lớn. Thay vào đó, IPv6 sử dụng <strong>Giao thức Khám phá Láng giềng (Neighbor Discovery Protocol - NDP)</strong> hoạt động bên trên nền <strong>ICMPv6</strong> kết hợp địa chỉ đa hướng nút được yêu cầu (<em>Solicited-Node Multicast</em> có tiền tố <code>ff02::1:ff00:0/104</code>). Cụ thể, NDP dùng cặp thông điệp <strong>Neighbor Solicitation (ICMPv6 Type 135)</strong> và <strong>Neighbor Advertisement (ICMPv6 Type 136)</strong> để phân giải địa chỉ MAC, cùng cặp <strong>Router Solicitation (Type 133)</strong> và <strong>Router Advertisement - RA (Type 134)</strong> để tự động cấu hình địa chỉ mạng không trạng thái (<em>SLAAC</em>).</li></ul>
+<blockquote><p><strong>Cập nhật 2026–2027:</strong> Nhiều doanh nghiệp chỉ tập trung cấu hình tường lửa và <em>Dynamic ARP Inspection</em> cho IPv4 mà quên rằng hệ điều hành Windows và Linux hiện đại luôn bật sẵn ngăn xếp kép (<em>Dual-Stack IPv4/IPv6</em>) mặc định. Nếu bộ chuyển mạch nội bộ không bật tính năng <strong>IPv6 RA Guard (RFC 6105)</strong> và <strong>DHCPv6 Shield</strong>, một máy trạm bị xâm nhập trong mạng LAN có thể phát gói <em>ICMPv6 Router Advertisement</em> giả mạo, ép toàn bộ máy tính trong văn phòng định tuyến lưu lượng qua giao diện IPv6 của kẻ tấn công chỉ trong vài giây.</p></blockquote>
+<h2 id="u02_sample_s6">2.2. Kỹ thuật Khám phá Máy trạm Hoạt động và Phân tích Sâu Cơ chế Quét Cổng Nmap</h2>
+<p>Trong các đợt đánh giá bảo mật được cấp phép (<em>Authorized Security Assessment</em>) hoặc kiểm toán tài sản định kỳ, công cụ tiêu chuẩn toàn cầu để lập bản đồ hạ tầng mạng là <strong>Nmap (Network Mapper)</strong>. Để sử dụng Nmap một cách chính xác, an toàn cho hệ thống sản xuất và đọc hiểu dấu vết trên SIEM, kỹ sư bảo mật cần nắm vững cơ chế hoạt động ở mức gói tin của từng tham số.</p>
+<h3 id="u02_sample_s7">2.2.1. Khám phá máy đang hoạt động (Host Discovery / Ping Sweep)</h3>
+<p>Trước khi quét hàng nghìn cổng trên một dải mạng lớn, kỹ sư kiểm thử thực hiện bước xác định những địa chỉ IP nào thực sự có thiết bị đang hoạt động bằng tùy chọn <code>-sn</code> (trước đây gọi là <code>-sP</code>, chỉ khám phá máy sống mà không quét cổng):</p>
+<ul><li><strong>Quét ARP cục bộ (<code>nmap -sn -PR 10.20.30.0/24</code>):</strong> Khi máy kiểm định nằm trong cùng phân đoạn Layer 2 với dải mục tiêu, Nmap ưu tiên gửi truy vấn ARP. Đây là phương pháp nhanh và chính xác tuyệt đối vì tường lửa phần mềm trên hệ điều hành (như Windows Defender Firewall) có thể chặn gói Ping ICMP nhưng <strong>không thể chặn ARP</strong> nếu vẫn muốn duy trì kết nối mạng.</li><li><strong>Thăm dò ICMP đa dạng (<code>-PE</code>, <code>-PP</code>, <code>-PM</code>):</strong> Gửi yêu cầu <em>ICMP Echo Request</em> (Type 8), <em>Timestamp Request</em> (Type 13) hoặc <em>Address Mask Request</em> (Type 17). Tuy nhiên, hầu hết tường lửa doanh nghiệp hiện đại đều chặn ICMP đi qua các vùng mạng khác nhau (Inter-VLAN).</li><li><strong>Thăm dò TCP SYN / TCP ACK / UDP (<code>-PS80,443,22</code>, <code>-PA80,443</code>, <code>-PU53</code>):</strong> Khi đi xuyên qua bộ định tuyến có chặn ICMP, việc gửi gói thăm dò TCP <code>SYN</code> tới các cổng dịch vụ phổ biến (<code>-PS</code>) hoặc gói TCP <code>ACK</code> (<code>-PA</code> buộc máy đích đang sống phải phản hồi <code>RST</code>) giúp xác định chính xác máy chủ đang trực tuyến. Trong trường hợp biết chắc tường lửa chặn mọi gói thăm dò máy sống, tham số <code>-Pn</code> sẽ chỉ thị Nmap bỏ qua giai đoạn khám phá ban đầu và coi mọi IP đích đều đang hoạt động để chuyển thẳng sang quét cổng.</li></ul>
+<h3 id="u02_sample_s8">2.2.2. Phân tích chuyên sâu các chế độ quét cổng, NSE và Timing Templates</h3>
+<p>Nmap phân loại trạng thái cổng thành 6 mức, trong đó 3 trạng thái cốt lõi nhất là: <strong><code>open</code></strong> (có ứng dụng đang lắng nghe và chấp nhận kết nối), <strong><code>closed</code></strong> (máy chủ nhận được gói tin nhưng không có dịch vụ nào gắn vào cổng đó, phản hồi từ chối), và <strong><code>filtered</code></strong> (tường lửa hoặc bộ lọc gói tin chặn ngang đường truyền, không trả về bất kỳ phản hồi nào hoặc trả về mã lỗi <em>ICMP Administratively Prohibited</em>).</p>
+<table><thead><tr><th>Tham số Nmap</th><th>Tên kỹ thuật</th><th>Cơ chế trao đổi gói tin thực tế</th><th>Đặc điểm vận hành &amp; Dấu vết để lại</th></tr></thead><tbody><tr><td><strong><code>-sS</code></strong></td><td><strong>TCP SYN Scan</strong> (<em>Half-Open</em>)</td><td>Gửi <code>SYN</code>. Nếu nhận <code>SYN/ACK</code> → ghi nhận <code>open</code> rồi lập tức gửi <code>RST</code> hủy phiên (không gửi <code>ACK</code> bước 3). Nếu nhận <code>RST</code> → <code>closed</code>.</td><td>Mặc định khi chạy với quyền <code>root</code>/Admin. Nhanh, không hoàn tất phiên TCP nên một số ứng dụng cũ không ghi log tầng 7, nhưng <strong>luôn bị NGFW/IDS/SIEM hiện đại phát hiện dễ dàng</strong>.</td></tr><tr><td><strong><code>-sT</code></strong></td><td><strong>TCP Connect Scan</strong></td><td>Gọi hàm hệ thống <code>connect()</code> của hệ điều hành để hoàn tất đủ 3 bước <code>SYN</code> → <code>SYN/ACK</code> → <code>ACK</code>, sau đó mới đóng kết nối.</td><td>Dùng khi tài khoản chạy không có quyền tạo gói tin thô (<em>Raw Socket</em>) hoặc quét qua SOCKS Proxy. Tốn băng thông hơn và ghi nhật ký kết nối đầy đủ trên dịch vụ đích.</td></tr><tr><td><strong><code>-sU</code></strong></td><td><strong>UDP Scan</strong></td><td>Gửi gói UDP (rỗng hoặc mang tải tin chuẩn DNS/SNMP/NTP). Nhận phản hồi UDP → <code>open</code>. Nhận <em>ICMP Port Unreachable (Type 3, Code 3)</em> → <code>closed</code>. Không phản hồi → <code>open\|filtered</code>.</td><td>Tốc độ chậm hơn nhiều so với TCP do hệ điều hành Linux thường giới hạn tốc độ sinh gói lỗi ICMP (<em>ICMP Rate Limiting</em> khoảng 1 gói/giây). Bắt buộc phải quét các cổng UDP trọng yếu (<code>53, 123, 161, 500</code>).</td></tr><tr><td><strong><code>-sA</code></strong></td><td><strong>TCP ACK Scan</strong></td><td>Chỉ gửi gói bật cờ <code>ACK</code> đơn lẻ tới cổng đích.</td><td><strong>Không dùng để tìm cổng mở</strong>, mà dùng để kiểm định tường lửa có theo dõi trạng thái (<em>Stateful Firewall</em> sẽ chặn gói <code>ACK</code> lạc lõng → báo <code>filtered</code>) hay không trạng thái (<em>Stateless</em> cho qua và máy đích trả <code>RST</code> → báo <code>unfiltered</code>).</td></tr><tr><td><strong><code>-sV</code></strong></td><td><strong>Version Detection</strong></td><td>Sau khi thấy cổng mở, gửi các chuỗi thăm dò giao thức (<em>Service Probes</em>) để đọc tiêu đề phản hồi (<em>Banner</em>) và hành vi đặc tả.</td><td>Xác định chính xác phần mềm và phiên bản thực chạy (ví dụ phát hiện dịch vụ SSH chạy ngụy trang trên cổng <code>8443/TCP</code> là <code>OpenSSH 9.6p1</code>).</td></tr><tr><td><strong><code>-O</code></strong></td><td><strong>OS Fingerprinting</strong></td><td>Phân tích độ dài TTL, kích thước cửa sổ TCP (<em>Window Size</em>), thứ tự tùy chọn TCP (<code>MSS</code>, <code>SACK</code>, <code>Timestamp</code>) và cách phản ứng với gói dị dạng.</td><td>Đối chiếu với cơ sở dữ liệu dấu vân tay ngăn xếp TCP/IP để suy luận phiên bản nhân hệ điều hành đích.</td></tr></tbody></table>
+<p>Bên cạnh tham số <code>-O</code> chủ động, kỹ sư mạng có thể ước lượng nhanh họ hệ điều hành của máy đích chỉ bằng cách quan sát trường <strong>TTL (Time To Live)</strong> của một gói phản hồi bất kỳ (sau khi cộng bù số trạm định tuyến <em>hops</em> đã đi qua):</p>
+<ul><li><strong>TTL gốc ≈ 64</strong> (ví dụ nhận được <code>TTL = 62</code> qua 2 Router): Đặc trưng của nhân <strong>Linux</strong>, <strong>macOS</strong>, <strong>iOS/Android</strong>, <strong>FreeBSD</strong>.</li><li><strong>TTL gốc ≈ 128</strong> (ví dụ nhận được <code>TTL = 126</code> qua 2 Router): Đặc trưng của họ hệ điều hành <strong>Microsoft Windows</strong> (Windows 10/11, Windows Server 2019/2022/2025).</li><li><strong>TTL gốc ≈ 255</strong> (ví dụ nhận được <code>TTL = 253</code> qua 2 Router): Đặc trưng của thiết bị hạ tầng mạng <strong>Cisco IOS / NX-OS</strong>, thiết bị tường lửa phần cứng hoặc hệ thống <strong>Solaris</strong>.</li></ul>
+<p>Khi kiểm toán trên hệ thống sản xuất, hai yếu tố sống còn để không gây nghẽn mạng hay làm treo các dịch vụ nhúng cũ (như máy in mạng, PLC công nghiệp) là kiểm soát <strong>Tốc độ thời gian (<code>-T0</code> đến <code>-T5</code>)</strong> và <strong>Nmap Scripting Engine (NSE)</strong>:</p>
+<ul><li>Thang thời gian của Nmap trải từ <code>-T0</code> (<em>Paranoid</em> — chờ 5 phút mỗi gói) và <code>-T1</code> (<em>Sneaky</em>), sang <strong><code>-T2</code> (<em>Polite</em>)</strong> và <strong><code>-T3</code> (<em>Normal</em> — mặc định cân bằng)</strong>, tới <strong><code>-T4</code> (<em>Aggressive</em> — chỉ dùng trên mạng LAN băng thông cao ổn định)</strong> và <code>-T5</code> (<em>Insane</em> — dễ làm mất gói dẫn đến kết quả sai lệch và gây ngập bảng trạng thái tường lửa, tuyệt đối không dùng trên mạng sản xuất).</li><li>Hệ thống kịch bản <strong>NSE</strong> (viết bằng ngôn ngữ Lua) chia thành các nhóm an toàn như <code>default</code>, <code>safe</code>, <code>discovery</code>, <code>version</code> và các nhóm tác động mạnh như <code>vuln</code>, <code>brute</code>, <code>exploit</code>, <code>dos</code>. Trong kiểm định định kỳ hợp pháp, quản trị viên chỉ nên chỉ định tường minh kịch bản thuộc nhóm <code>safe</code> hoặc kiểm tra cấu hình TLS:</li></ul>
+<pre><code># Câu lệnh kiểm định dịch vụ và thuật toán mã hóa TLS hợp pháp trong phòng Lab (192.168.56.0/24)
+# Quét TCP SYN tốc độ chuẩn (-T3), nhận diện phiên bản (-sV) và kiểm tra cấu hình chứng chỉ/cipher TLS an toàn
+sudo nmap -sS -sV -T3 -p 22,80,443,445,3389,5432 \
+  --script "ssl-enum-ciphers,ssh2-enum-algos,smb-protocols" \
+  -oA bao_cao_kiem_dinh_192_168_56_20 192.168.56.20</code></pre>
+<h2 id="u02_sample_s9">2.3. Kiểm định Lộ lọt Thông tin Dịch vụ (Service Enumeration) và Kỹ thuật Khóa chặt</h2>
+<p>Nếu quét cổng chỉ giống như đi dọc hành lang để xem cánh cửa nào đang khép hờ, thì <strong>Kiểm định lộ lọt thông tin dịch vụ (Service Enumeration)</strong> là bước chủ động gõ cửa và đối thoại theo đúng ngôn ngữ giao thức của dịch vụ đó. Mục tiêu của quản trị viên và kiểm thử viên được ủy quyền là phát hiện xem cấu hình mặc định của dịch vụ có cho phép người dùng chưa xác thực trích xuất danh sách tài khoản, thư mục chia sẻ hay sơ đồ mạng hay không, từ đó áp dụng biện pháp khóa chặt (<em>Hardening</em>) tương ứng.</p>
+<h3 id="u02_sample_s10">2.3.1. Dịch vụ chia sẻ tệp SMB và NetBIOS (Cổng 137–139, 445/TCP)</h3>
+<p>Giao thức <em>Server Message Block (SMB)</em> và di sản cũ <em>NetBIOS over TCP/IP</em> là tâm điểm của hầu hết các cuộc tấn công di chuyển ngang trong mạng doanh nghiệp Windows:</p>
+<ul><li><strong>Điểm yếu thường gặp:</strong> Cấu hình cũ cho phép kết nối phiên rỗng không mật khẩu (<em>Null Session</em> đăng nhập với tài khoản trống <code>""</code>) qua ống dẫn <code>IPC$</code> để liệt kê danh sách người dùng miền, nhóm quản trị, chính sách độ dài mật khẩu và các thư mục chia sẻ dùng chung. Nguy hiểm hơn, giao thức <strong>SMBv1</strong> lỗi thời chứa hàng loạt lỗ hổng thực thi mã từ xa cấp nhân hệ điều hành (như EternalBlue) và không hỗ trợ mã hóa hiện đại; còn việc tắt ký số gói tin (<em>SMB Signing not required</em>) mở đường cho kỹ thuật tấn công chuyển tiếp xác thực <em>NTLM Relay</em>.</li><li><strong>Giải pháp khóa chặt chuẩn 2026:</strong></li></ul>
+<ol><li>Gỡ bỏ hoàn toàn tính năng SMBv1 và tắt <em>NetBIOS over TCP/IP</em> trên mọi máy chủ và máy trạm qua Group Policy.</li><li>Bắt buộc sử dụng <strong>SMBv3 (3.1.1)</strong> kèm cưỡng chế <strong>Ký số gói tin (Require SMB Signing)</strong> và bật <strong>Mã hóa luồng SMB (SMB Encryption AES-128-GCM / AES-256-GCM)</strong> cho toàn bộ thư mục chia sẻ dữ liệu nhạy cảm.</li><li>Chặn tuyệt đối cổng <code>135, 137–139, 445</code> tại tường lửa biên kết nối Internet và chỉ mở có chọn lọc qua chính sách vi phân đoạn tới đúng máy chủ lưu trữ tệp (<em>File Server</em>).</li></ol>
+<pre><code># Khóa chặt dịch vụ SMB Server trên Windows Server của miền corp-vn.local (chạy PowerShell quyền Administrator)
+Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force
+Set-SmbServerConfiguration -RequireSecuritySignature $true -EnableSecuritySignature $true -Force
+Set-SmbServerConfiguration -EncryptData $true -RejectUnencryptedAccess $true -Force</code></pre>
+<h3 id="u02_sample_s11">2.3.2. Giao thức quản trị thiết bị mạng SNMP (Cổng 161/162 UDP)</h3>
+<p><em>Simple Network Management Protocol (SNMP)</em> được cài đặt trên hầu hết bộ định tuyến, bộ chuyển mạch, tường lửa, máy in doanh nghiệp và máy chủ Linux/Windows để giám sát hiệu năng tập trung:</p>
+<ul><li><strong>Điểm yếu thường gặp:</strong> Hai phiên bản cũ <strong>SNMPv1</strong> và <strong>SNMPv2c</strong> hoàn toàn không mã hóa đường truyền và chỉ dựa vào một chuỗi ký tự tĩnh gọi là <em>Chuỗi cộng đồng (Community String)</em> truyền ở dạng văn bản rõ. Hàng nghìn thiết bị khi xuất xưởng vẫn giữ nguyên chuỗi mặc định <code>public</code> (quyền chỉ đọc — <em>Read-Only</em>) và <code>private</code> (quyền đọc/ghi — <em>Read-Write</em>). Chỉ với quyền đọc <code>public</code>, một truy vấn duyệt cây cơ sở dữ liệu quản trị <strong>MIB (Management Information Base)</strong> theo các mã định danh đối tượng <strong>OID</strong> (như <code>1.3.6.1.2.1.1</code> thông tin hệ thống, <code>1.3.6.1.4.1.77.1.2.25</code> danh sách tài khoản Windows cũ hoặc bảng ARP/định tuyến) sẽ làm lộ toàn bộ cấu trúc mạng. Nếu lộ chuỗi <code>private</code>, kẻ xấu có thể tải xuống hoặc ghi đè tệp cấu hình chạy của Router.</li><li><strong>Giải pháp khóa chặt chuẩn 2026:</strong> Tắt triệt để SNMPv1 và SNMPv2c trên toàn bộ thiết bị hạ tầng; chuyển 100% sang <strong>SNMPv3 ở cấp độ bảo mật cao nhất <code>authPriv</code></strong> (xác thực người dùng bằng thuật toán <code>SHA-256</code>/<code>SHA-512</code> và mã hóa toàn bộ gói tin bằng <code>AES-128</code>/<code>AES-256</code>), đồng thời gắn danh sách kiểm soát truy cập (<em>Management ACL</em>) chỉ cho phép duy nhất địa chỉ IP của máy chủ giám sát mạng (NMS) gửi truy vấn tới cổng <code>161/UDP</code>.</li></ul>
+<h3 id="u02_sample_s12">2.3.3. Dịch vụ thư mục LDAP / LDAPS (Cổng 389/636 TCP, 3268/3269 Global Catalog)</h3>
+<p><em>Lightweight Directory Access Protocol (LDAP)</em> là giao thức xương sống để truy vấn thông tin định danh trên <strong>Microsoft Active Directory</strong> và OpenLDAP:</p>
+<ul><li><strong>Điểm yếu thường gặp:</strong> Nếu máy chủ thư mục cho phép <em>Kết nối ẩn danh (Anonymous LDAP Bind)</em> hoặc cho phép mọi tài khoản quyền thấp truy vấn không giới hạn trên kênh văn bản rõ cổng <code>389/TCP</code>, kẻ tấn công đã chiếm được một chỗ đứng nhỏ trong mạng LAN có thể trích xuất toàn bộ sơ đồ phòng ban, danh sách quản trị viên miền (<code>Domain Admins</code>), danh sách tài khoản dịch vụ có gắn thuộc tính <code>servicePrincipalName</code> (phục vụ tấn công Kerberoasting) và thậm chí các mật khẩu ghi chú sơ suất trong trường <code>Description</code> của tài khoản.</li><li><strong>Giải pháp khóa chặt chuẩn 2026:</strong> Vô hiệu hóa hoàn toàn <em>Anonymous Bind</em> (trừ truy vấn <code>RootDSE</code> tối thiểu theo chuẩn), chuyển toàn bộ ứng dụng tích hợp sang giao tiếp qua <strong>LDAPS (<code>636/TCP</code> dùng TLS 1.2/1.3)</strong>, bật bắt buộc <strong>LDAP Server Signing</strong> (<code>LDAPServerIntegrity = 2</code>) và <strong>LDAP Channel Binding</strong> trên mọi máy chủ Domain Controller để miễn nhiễm với kỹ thuật chuyển tiếp xác thực <em>LDAP Relay</em>.</li></ul>
+<h3 id="u02_sample_s13">2.3.4. Hệ thống phân giải tên miền DNS (Cổng 53 UDP/TCP), NTP (123/UDP) và NFS (2049/TCP)</h3>
+<p>Ba dịch vụ nền tảng khác của hạ tầng Linux/Unix và doanh nghiệp cần được kiểm định nghiêm ngặt bao gồm:</p>
+<table><thead><tr><th>Dịch vụ &amp; Cổng</th><th>Lỗ hổng cấu hình phổ biến khi Kiểm định (Enumeration)</th><th>Cấu hình Gia cố Phòng thủ (Hardening) bắt buộc</th></tr></thead><tbody><tr><td><strong>DNS</strong>&lt;br&gt;(<code>53/UDP</code> truy vấn,&lt;br&gt;<code>53/TCP</code> chuyển vùng &amp; gói lớn)</td><td>Cho phép bất kỳ IP nào gửi lệnh <strong>Chuyển vùng tên miền (<code>AXFR</code> / <code>IXFR</code>)</strong>, trả về nguyên danh sách toàn bộ máy chủ và địa chỉ IP nội bộ của tổ chức chỉ sau một truy vấn duy nhất.</td><td>Cấu hình <code>allow-transfer { none; };</code> trên máy chủ DNS công cộng (hoặc chỉ định đúng IP máy chủ DNS phụ kèm xác thực khóa mật mã <strong>TSIG</strong>); tách biệt DNS nội bộ và công cộng (<em>Split-Horizon DNS</em>); ký xác thực bản ghi bằng <strong>DNSSEC</strong> và triển khai <strong>DoT / DoH</strong>.</td></tr><tr><td><strong>NTP</strong>&lt;br&gt;(<code>123/UDP</code>)</td><td>Bật lệnh chẩn đoán cũ <code>monlist</code> hoặc <code>readvar</code> trên máy chủ đồng bộ thời gian, vừa tiết lộ danh sách 600 địa chỉ IP máy khách vừa kết nối gần nhất, vừa bị lợi dụng làm bàn đạp khuếch đại DDoS (<em>NTP Amplification</em>).</td><td>Sử dụng trình dịch vụ hiện đại <strong>Chrony</strong> hoặc NTPd bản mới đã tắt <code>monlist</code>; khai báo <code>restrict default kod nomodify notrap nopeer noquery</code>; áp dụng chuẩn <strong>NTS (Network Time Security)</strong> xác thực nguồn thời gian bằng TLS.</td></tr><tr><td><strong>NFS</strong>&lt;br&gt;(<code>2049/TCP</code>, RPC <code>111</code>)</td><td>Khai báo chia sẻ thư mục trong <code>/etc/exports</code> với ký tự đại diện <code>*</code> cho mọi IP và gắn cờ nguy hiểm <strong><code>no_root_squash</code></strong> (cho phép người dùng <code>root</code> trên máy khách bất kỳ tạo/đọc tệp với quyền <code>root</code> thật trên máy chủ lưu trữ).</td><td>Gỡ bỏ NFSv2/v3 và đóng cổng <code>rpcbind 111</code> ra ngoài; chỉ vận hành <strong>NFSv4.1/v4.2</strong> trên cổng duy nhất <code>2049/TCP</code> kèm xác thực và mã hóa <strong>Kerberos (<code>sec=krb5p</code>)</strong>; luôn giữ mặc định <strong><code>root_squash</code></strong> và giới hạn IP máy khách chặt chẽ.</td></tr></tbody></table>
+    <div class="purchase-callout" style="font-family:'Segoe UI',sans-serif;">
+      <strong>End of Free Sample Preview.</strong> The complete 14-chapter commercial monograph (112,732 words) is published by <strong>Nguyen Van Kien (Kien Tech Publishing)</strong> on Google Play Books (<strong>GGKEY:QK9BQWZ35KC</strong>) and available for direct institutional licensing via <a href="mailto:ngay29t9@gmail.com">ngay29t9@gmail.com</a>.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>© 2026 Nguyen Van Kien (Nguyễn Văn Kiên) — Kien Tech Publishing.</strong> All worldwide digital &amp; print rights reserved.<br/>
+      Official Publisher &amp; Rights Contact: <a style="color:#fde68a;" href="mailto:ngay29t9@gmail.com">ngay29t9@gmail.com</a>
+    </div>
+    <div>
+      Google Play Books Partner Center Publisher ID: <strong>10961800533626261157</strong><br/>
+      <a style="color:#93c5fd;" href="../verification.html">Copyright &amp; Imprint Verification Certificate</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Copyright Ownership, Author Name &amp; Imprint Verification — Nguyen Van Kien (Kien Tech Publishing)</title>
+  <style>
+:root {
+  --navy: #0f1f38;
+  --navy-light: #1a3358;
+  --slate: #334155;
+  --muted: #64748b;
+  --ivory: #f8f7f3;
+  --card: #ffffff;
+  --border: #dce2ec;
+  --accent: #1d4ed8;
+  --gold: #9a6b16;
+  --gold-bg: #fef9ec;
+  --green-bg: #ecfdf5;
+  --green-border: #10b981;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: #1e293b;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  background: var(--navy);
+  color: #f8fafc;
+  border-bottom: 3px solid #c99b3b;
+}
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.brand-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+.brand-sub {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.nav-links a:hover { color: #fde68a; text-decoration: none; }
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+.hero {
+  background: linear-gradient(135deg, #0f1f38 0%, #1d3557 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 38px 36px;
+  margin-bottom: 32px;
+  box-shadow: 0 10px 28px rgba(15, 31, 56, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(201, 155, 59, 0.22);
+  border: 1px solid #d4af37;
+  color: #fde68a;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.05rem;
+  margin: 0 0 12px 0;
+  line-height: 1.28;
+}
+.hero p {
+  margin: 0;
+  color: #dbeafe;
+  max-width: 820px;
+  font-size: 1.02rem;
+}
+.verify-banner {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 5px solid #16a34a;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-bottom: 34px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.verify-banner h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.12rem;
+  color: #14532d;
+}
+.verify-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px 24px;
+  font-size: 0.92rem;
+}
+.verify-item strong { color: #0f172a; }
+.section-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  color: var(--navy);
+  margin: 0 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+.book-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 28px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+@media (max-width: 760px) {
+  .book-card { grid-template-columns: 1fr; }
+  .book-cover-wrap { max-width: 220px; }
+}
+.book-cover-wrap img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+}
+.lang-pill {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  margin-bottom: 8px;
+}
+.book-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.42rem;
+  margin: 4px 0 6px 0;
+  color: var(--navy);
+}
+.book-subtitle {
+  font-size: 1rem;
+  color: var(--slate);
+  font-weight: 500;
+  margin: 0 0 14px 0;
+}
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 12px 0 18px 0;
+}
+.meta-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.meta-table td:first-child {
+  width: 190px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none !important;
+}
+.btn-primary {
+  background: var(--navy);
+  color: #ffffff;
+}
+.btn-primary:hover { background: var(--navy-light); }
+.btn-outline {
+  background: #ffffff;
+  color: var(--navy);
+  border: 1px solid #94a3b8;
+}
+.btn-outline:hover { background: #f1f5f9; }
+.sample-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 40px;
+  margin-top: 26px;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.75;
+}
+@media (max-width: 760px) {
+  .sample-box { padding: 20px 18px; }
+}
+.sample-box h1, .sample-box h2, .sample-box h3, .sample-box h4 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--navy);
+}
+.sample-box h1 {
+  font-size: 1.55rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+  margin-top: 32px;
+}
+.sample-box h2 { font-size: 1.24rem; margin-top: 26px; color: #1e3a8a; }
+.sample-box pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px 16px;
+  border-radius: 7px;
+  overflow-x: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.sample-box code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88em;
+  background: #f1f5f9;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.sample-box pre code { background: transparent; padding: 0; color: inherit; }
+.sample-box table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+}
+.sample-box th, .sample-box td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.sample-box th { background: #f1f5f9; color: var(--navy); }
+.sample-box blockquote {
+  margin: 16px 0;
+  padding: 12px 18px;
+  background: #f0f9ff;
+  border-left: 4px solid #0284c7;
+}
+.sample-box img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin: 12px auto;
+  display: block;
+}
+.sample-figure { margin: 22px 0; text-align: center; }
+.figcaption, figcaption {
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+  margin-top: 6px;
+}
+.toc-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 26px 30px;
+  margin-top: 24px;
+}
+.toc-part-label {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 18px 0 6px 0;
+}
+.toc-ch-item {
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 0.94rem;
+}
+.purchase-callout {
+  background: var(--gold-bg);
+  border: 1px solid #eab308;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-top: 28px;
+}
+footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  padding: 30px 24px;
+  font-size: 0.88rem;
+}
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+code.hash {
+  font-family: Consolas, monospace;
+  font-size: 0.8rem;
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  word-break: break-all;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <div class="brand-title">KIEN TECH PUBLISHING</div>
+      <div class="brand-sub">Official Academic &amp; Engineering Monograph Imprint of Nguyen Van Kien (Nguyễn Văn Kiên)</div>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Catalog</a>
+      <a href="books/modern-cybersecurity-and-zero-trust-engineering.html">Cybersecurity (EN)</a>
+      <a href="books/an-ninh-mang-va-bao-mat-he-thong-hien-dai.html">An Ninh Mạng (VI)</a>
+      <a href="books/thiet-ke-he-thong-phan-tan-chiu-tai-lon.html">System Design (VI)</a>
+      <a href="verification.html">Rights &amp; Ownership Verification</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1 class="section-heading">Official Copyright Ownership, Pen-Name &amp; Imprint Verification</h1>
+
+  <div class="verify-banner">
+    <h2>Public Ownership Attestation for Storefront &amp; Retailer Verification</h2>
+    <p style="margin:6px 0 12px 0;">This public declaration confirms legal authorship, sole copyright ownership, and imprint identity for retail distribution platforms including <strong>Google Play Books Partner Center (Publisher Account ID: <code>10961800533626261157</code>)</strong>:</p>
+    <blockquote style="background:#f8fafc;border-left:4px solid #0f1f38;padding:14px 18px;margin:0;font-size:0.95rem;">
+      "I, <strong>Nguyen Van Kien</strong> (Vietnamese legal name: <strong>Nguyễn Văn Kiên</strong>; account contact: <strong>ngay29t9@gmail.com</strong>), confirm that I am the sole human author and exclusive worldwide copyright owner of all works published under the author names <strong>Nguyễn Văn Kiên</strong>, <strong>Nguyen Van Kien</strong>, and <strong>Kien Nguyen</strong>, as well as the sole proprietor and operator of the independent publishing imprint <strong>Kien Tech Publishing</strong>. I explicitly authorize distribution of titles <strong>GGKEY:QK9BQWZ35KC</strong> and <strong>GGKEY:0UNWR0PJ8BA</strong> under Google Play Books Partner Center Account ID <strong>10961800533626261157</strong>."
+    </blockquote>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="assets/Ownership_Verification_Nguyen_Van_Kien_10961800533626261157.pdf">Download Signed Ownership Verification Certificate (PDF)</a>
+      <a class="btn btn-outline" href="index.html">Browse Catalog &amp; Sample Chapters</a>
+    </div>
+  </div>
+
+  <div class="toc-card">
+    <h2 class="section-heading" style="margin-bottom:12px;">1. Author Name &amp; Publishing Imprint Equivalence Registry</h2>
+    <table class="meta-table" style="border:1px solid #cbd5e1;">
+      <tr style="background:#f1f5f9;"><td><strong>Registered Name / Label</strong></td><td><strong>Role &amp; Legal Relationship to Account Holder</strong></td></tr>
+      <tr><td><strong>NGUYEN VAN KIEN</strong></td><td>Legal account holder name registered on Google Play Books Partner Center (Account ID <code>10961800533626261157</code>, email <code>ngay29t9@gmail.com</code>).</td></tr>
+      <tr><td><strong>Nguyễn Văn Kiên</strong></td><td>Exact Vietnamese legal name with native Vietnamese diacritics; printed on the cover and OPF metadata of Vietnamese-language edition <code>GGKEY:QK9BQWZ35KC</code>.</td></tr>
+      <tr><td><strong>Nguyen Van Kien</strong></td><td>Exact ASCII/Latin transliteration of Nguyễn Văn Kiên; printed on the cover and OPF metadata of International English edition <code>GGKEY:0UNWR0PJ8BA</code>.</td></tr>
+      <tr><td><strong>Kien Nguyen</strong></td><td>International Given-Name + Surname author credit used on global distribution catalogs (e.g., Catalog #KTP-2026-03).</td></tr>
+      <tr><td><strong>Kien Tech Publishing</strong></td><td>Independent sole-proprietor self-publishing imprint founded, owned, and operated 100% by Nguyen Van Kien.</td></tr>
+    </table>
+  </div>
+
+  <div class="toc-card">
+    <h2 class="section-heading" style="margin-bottom:12px;">2. Verified Catalog &amp; Master EPUB 3.0 SHA-256 Registry</h2>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+        <thead>
+          <tr style="background:#f1f5f9;text-align:left;">
+            <th style="padding:10px;border:1px solid #cbd5e1;">Identifier</th>
+            <th style="padding:10px;border:1px solid #cbd5e1;">Title &amp; Live Sample Link</th>
+            <th style="padding:10px;border:1px solid #cbd5e1;">Author Credit</th>
+            <th style="padding:10px;border:1px solid #cbd5e1;">Extent / Date</th>
+            <th style="padding:10px;border:1px solid #cbd5e1;">Master EPUB 3.0 SHA-256 Digest</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td><strong>GGKEY:QK9BQWZ35KC</strong></td>
+          <td><strong><a href="books/an-ninh-mang-va-bao-mat-he-thong-hien-dai.html">An Ninh Mạng và Bảo Mật Hệ Thống Hiện Đại</a></strong><br/><span style="color:#475569;font-size:0.84rem;">Kiến Trúc Zero Trust, Phòng Thủ Hạ Tầng Đám Mây và An Toàn Dữ Liệu</span></td>
+          <td>Nguyễn Văn Kiên</td>
+          <td>112,732 words<br/><span style="color:#64748b;font-size:0.82rem;">December 10, 2026</span></td>
+          <td><code class="hash">11ed389936031850ca322502347c5c6cd10e4f46a5018f6f2757e83fe3ab8359</code><br/><span style="color:#64748b;font-size:0.8rem;">An_Ninh_Mang_Bao_Mat_He_Thong_2026_2027.epub (873,849 B)</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>GGKEY:0UNWR0PJ8BA</strong></td>
+          <td><strong><a href="books/modern-cybersecurity-and-zero-trust-engineering.html">Modern Cybersecurity and Zero Trust Engineering</a></strong><br/><span style="color:#475569;font-size:0.84rem;">Enterprise Network, Cloud-Native, AI and Cryptographic Defense Architecture</span></td>
+          <td>Nguyen Van Kien</td>
+          <td>105,400 words<br/><span style="color:#64748b;font-size:0.82rem;">December 11, 2026</span></td>
+          <td><code class="hash">5abaa0cc5e1a1e51d3b3be4134003009a758a8f05c66144f95833eb650181726</code><br/><span style="color:#64748b;font-size:0.8rem;">Modern_Cybersecurity_Zero_Trust_AI_Defense_2026_2027.epub (940,308 B)</span></td>
+        </tr>
+        
+        <tr>
+          <td><strong>Catalog #KTP-2026-03</strong></td>
+          <td><strong><a href="books/thiet-ke-he-thong-phan-tan-chiu-tai-lon.html">Thiết Kế Hệ Thống Phân Tán Chịu Tải Lớn</a></strong><br/><span style="color:#475569;font-size:0.84rem;">Kiến Trúc Microservices, Lưu Trữ Phân Mảnh, Xử Lý Hướng Sự Kiện và Hạ Tầng Đám Mây</span></td>
+          <td>Kien Nguyen (Nguyễn Văn Kiên)</td>
+          <td>124,909 words<br/><span style="color:#64748b;font-size:0.82rem;">December 12, 2026</span></td>
+          <td><code class="hash">f49bb4ac3c696622d924483f49288c29c0507ac67e5aef7878349d75e689ddbf</code><br/><span style="color:#64748b;font-size:0.8rem;">Thiet_Ke_He_Thong_Phan_Tan_Chiu_Tai_Lon_2026_2027.epub (1,943,742 B)</span></td>
+        </tr>
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>© 2026 Nguyen Van Kien (Nguyễn Văn Kiên) — Kien Tech Publishing.</strong> All worldwide digital &amp; print rights reserved.<br/>
+      Official Publisher &amp; Rights Contact: <a style="color:#fde68a;" href="mailto:ngay29t9@gmail.com">ngay29t9@gmail.com</a>
+    </div>
+    <div>
+      Google Play Books Partner Center Publisher ID: <strong>10961800533626261157</strong><br/>
+      <a style="color:#93c5fd;" href="verification.html">Copyright &amp; Imprint Verification Certificate</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
