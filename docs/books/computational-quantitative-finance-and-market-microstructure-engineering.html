@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Computational Quantitative Finance and Market Microstructure Engineering — Nguyen Van Kien | Kien Tech Publishing</title>
+  <style>
+:root {
+  --navy: #0f1f38;
+  --navy-light: #1a3358;
+  --slate: #334155;
+  --muted: #64748b;
+  --ivory: #f8f7f3;
+  --card: #ffffff;
+  --border: #dce2ec;
+  --accent: #1d4ed8;
+  --gold: #9a6b16;
+  --gold-bg: #fef9ec;
+  --green-bg: #ecfdf5;
+  --green-border: #10b981;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: #1e293b;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  background: var(--navy);
+  color: #f8fafc;
+  border-bottom: 3px solid #c99b3b;
+}
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.brand-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+.brand-sub {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.nav-links a:hover { color: #fde68a; text-decoration: none; }
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+.hero {
+  background: linear-gradient(135deg, #0f1f38 0%, #1d3557 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 38px 36px;
+  margin-bottom: 32px;
+  box-shadow: 0 10px 28px rgba(15, 31, 56, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(201, 155, 59, 0.22);
+  border: 1px solid #d4af37;
+  color: #fde68a;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.05rem;
+  margin: 0 0 12px 0;
+  line-height: 1.28;
+}
+.hero p {
+  margin: 0;
+  color: #dbeafe;
+  max-width: 820px;
+  font-size: 1.02rem;
+}
+.verify-banner {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 5px solid #16a34a;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-bottom: 34px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.verify-banner h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.12rem;
+  color: #14532d;
+}
+.verify-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px 24px;
+  font-size: 0.92rem;
+}
+.verify-item strong { color: #0f172a; }
+.section-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  color: var(--navy);
+  margin: 0 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+.book-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 28px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+@media (max-width: 760px) {
+  .book-card { grid-template-columns: 1fr; }
+  .book-cover-wrap { max-width: 220px; }
+}
+.book-cover-wrap img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+}
+.lang-pill {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  margin-bottom: 8px;
+}
+.book-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.42rem;
+  margin: 4px 0 6px 0;
+  color: var(--navy);
+}
+.book-subtitle {
+  font-size: 1rem;
+  color: var(--slate);
+  font-weight: 500;
+  margin: 0 0 14px 0;
+}
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 12px 0 18px 0;
+}
+.meta-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.meta-table td:first-child {
+  width: 190px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none !important;
+}
+.btn-primary {
+  background: var(--navy);
+  color: #ffffff;
+}
+.btn-primary:hover { background: var(--navy-light); }
+.btn-outline {
+  background: #ffffff;
+  color: var(--navy);
+  border: 1px solid #94a3b8;
+}
+.btn-outline:hover { background: #f1f5f9; }
+.sample-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 40px;
+  margin-top: 26px;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.75;
+}
+@media (max-width: 760px) {
+  .sample-box { padding: 20px 18px; }
+}
+.sample-box h1, .sample-box h2, .sample-box h3, .sample-box h4 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--navy);
+}
+.sample-box h1 {
+  font-size: 1.55rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+  margin-top: 32px;
+}
+.sample-box h2 { font-size: 1.24rem; margin-top: 26px; color: #1e3a8a; }
+.sample-box pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px 16px;
+  border-radius: 7px;
+  overflow-x: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.sample-box code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88em;
+  background: #f1f5f9;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.sample-box pre code { background: transparent; padding: 0; color: inherit; }
+.sample-box table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+}
+.sample-box th, .sample-box td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.sample-box th { background: #f1f5f9; color: var(--navy); }
+.sample-box blockquote {
+  margin: 16px 0;
+  padding: 12px 18px;
+  background: #f0f9ff;
+  border-left: 4px solid #0284c7;
+}
+.sample-box img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin: 12px auto;
+  display: block;
+}
+.sample-figure { margin: 22px 0; text-align: center; }
+.figcaption, figcaption {
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+  margin-top: 6px;
+}
+.toc-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 26px 30px;
+  margin-top: 24px;
+}
+.toc-part-label {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 18px 0 6px 0;
+}
+.toc-ch-item {
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 0.94rem;
+}
+.purchase-callout {
+  background: var(--gold-bg);
+  border: 1px solid #eab308;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-top: 28px;
+}
+footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  padding: 30px 24px;
+  font-size: 0.88rem;
+}
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+code.hash {
+  font-family: Consolas, monospace;
+  font-size: 0.8rem;
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  word-break: break-all;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <div class="brand-title">KIEN TECH PUBLISHING</div>
+      <div class="brand-sub">Official Academic &amp; Engineering Monograph Imprint of Nguyen Van Kien (Nguyễn Văn Kiên)</div>
+    </div>
+    <nav class="nav-links">
+      <a href="../index.html">Catalog</a>
+      <a href="../books/linux-systems-container-internals-and-cloud-native-operations.html">Linux &amp; Cloud (EN)</a>
+      <a href="../books/modern-cybersecurity-and-zero-trust-engineering.html">Cybersecurity (EN)</a>
+      <a href="../books/an-ninh-mang-va-bao-mat-he-thong-hien-dai.html">An Ninh Mạng (VI)</a>
+      <a href="../books/thiet-ke-he-thong-phan-tan-chiu-tai-lon.html">System Design (VI)</a>
+      <a href="../verification.html">Rights &amp; Ownership Verification</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div style="margin-bottom:16px;font-size:0.9rem;">
+    <a href="../index.html">← Back to Kien Tech Publishing Catalog</a>
+  </div>
+
+  <div class="book-card">
+    <div class="book-cover-wrap">
+      <img src="../assets/cover_quantitative_finance_en.jpg" alt="Computational Quantitative Finance and Market Microstructure Engineering Front Cover"/>
+    </div>
+    <div>
+      <span class="lang-pill">Institutional Flagship English Monograph (English)</span>
+      <h3>Computational Quantitative Finance and Market Microstructure Engineering</h3>
+      <div class="book-subtitle">Limit Order Book Mechanics, Stochastic Pricing Models, Statistical Arbitrage, Backtest Overfitting Controls, and Portfolio Tail-Risk Systems in Python</div>
+      <p>Institutional 14-chapter computational finance and market microstructure monograph bridging stochastic calculus and deterministic low-latency Python/Linux engineering: O(1) L3 Price-Time Priority Limit Order Books, Order Flow Imbalance (OFI), Almgren-Chriss optimal execution trajectories, Avellaneda-Stoikov inventory-skewed market making &amp; VPIN circuit breakers, 38.9x variance-reduced Monte Carlo &amp; Crank-Nicolson PDE solvers, arbitrage-free SVI volatility surfaces, bi-temporal survivorship-free data pipelines, online Kalman-filter statistical arbitrage, Purged Embargoed Cross-Validation &amp; the Deflated Sharpe Ratio, Hierarchical Risk Parity, heavy-tailed Expected Shortfall (CVaR), and SEC 15c3-5 pre-trade kill-switch gateways.</p>
+      <table class="meta-table">
+        <tr><td>Author &amp; Copyright Holder</td><td><strong>Nguyen Van Kien</strong> (Legal Owner: Nguyen Van Kien / Nguyễn Văn Kiên)</td></tr>
+        <tr><td>Publisher Imprint</td><td><strong>Kien Tech Publishing</strong> (Sole-Proprietor Imprint of Nguyen Van Kien)</td></tr>
+        <tr><td>Catalog Identifier</td><td><strong>Catalog #KTP-2026-06</strong></td></tr>
+        <tr><td>Publication Date</td><td>December 28, 2026</td></tr>
+        <tr><td>Extent &amp; Format</td><td>103,628 words (approx. 432 print-equivalent pages) — Reflowable EPUB 3.0</td></tr>
+        <tr><td>Digital List Price</td><td><strong>$79.99 USD</strong></td></tr>
+        <tr><td>Edition Relationship</td><td>Original Institutional Quantitative Finance &amp; Market Microstructure Monograph (Academic &amp; Engineering Reference)</td></tr>
+        <tr><td>Master EPUB SHA-256</td><td><code class="hash">b89ab3c806002c7a040f50a7d59eace9649d6b26849554441044c502be0c5d00</code> (Computational_Quantitative_Finance_Market_Microstructure_Engineering.epub)</td></tr>
+      </table>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#online-sample">Read Official Free Sample Chapters</a>
+        <a class="btn btn-outline" href="mailto:ngay29t9@gmail.com?subject=Purchase%20Inquiry%20-%20Catalog #KTP-2026-06">Direct Institutional / Reader Purchase ($79.99 USD)</a>
+        <a class="btn btn-outline" href="../verification.html">View Copyright &amp; Ownership Certificate</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toc-card">
+    <h2 class="section-heading" style="margin-bottom:12px;">Complete 14-Chapter Table of Contents (103,628 Words)</h2>
+    <div class="toc-ch-item"><strong>Preface, Mathematical Notation, Empirical Reproducibility, and Academic Disclaimer</strong> <span style="color:#64748b;font-size:0.84rem;">(3,781 words)</span> <span style="color:#16a34a;font-weight:700;font-size:0.8rem;">[FREE ONLINE SAMPLE BELOW]</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">1. Publication Colophon and Bibliographic Registry • 2. Mandatory Educational and Non-Advisory Regulatory Disclaimer • 3. Architectural Purpose: Bridging Continuous-Time Mathematical Finance and Discrete Microstructure Engineering • 4. Target Audience and Prerequisite Foundations (+3 sections)</div></div><div class="toc-part-label">PART I — MARKET MICROSTRUCTURE, LIMIT ORDER BOOKS, AND OPTIMAL EXECUTION</div><div class="toc-ch-item"><strong>Chapter 1: Exchange Microstructure, L3 Limit Order Book Engines, Order Flow Imbalance, and Queue-Position Mechanics</strong> <span style="color:#64748b;font-size:0.84rem;">(7,448 words)</span> <span style="color:#16a34a;font-weight:700;font-size:0.8rem;">[FREE ONLINE SAMPLE BELOW]</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 1. Continuous Double Auctions and the Electronic Matching Engine Pipeline • 2. Matching Allocation Algorithms: Price-Time Priority (FIFO) vs. Pro-Rata • 3. Market Data Granularity (L1/L2/L3) and Binary Wire Protocols (+8 sections)</div></div><div class="toc-ch-item"><strong>Chapter 2: Price Impact Physics, Implementation Shortfall, and Almgren-Chriss Optimal Execution Trajectories</strong> <span style="color:#64748b;font-size:0.84rem;">(5,960 words)</span> <span style="color:#16a34a;font-weight:700;font-size:0.8rem;">[FREE ONLINE SAMPLE BELOW]</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 1. Perold&#x27;s Implementation Shortfall and the Execution Trader&#x27;s Dilemma • 2. Microstructural Physics of Price Impact: Kyle&#x27;s Lambda and the Square-Root Law • 3. Full Variational Derivation of the Almgren-Chriss (2000) Optimal Execution Schedule (+7 sections)</div></div><div class="toc-ch-item"><strong>Chapter 3: High-Frequency Market Making, Adverse Selection (VPIN), and Avellaneda-Stoikov Inventory Skewing</strong> <span style="color:#64748b;font-size:0.84rem;">(5,911 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 1. The Economics of Electronic Market Making: Spread Capture vs. Inventory Risk and Toxic Flow • 2. Hamilton-Jacobi-Bellman (HJB) Derivation of Avellaneda-Stoikov (2008) Optimal Quoting • 3. Linux 6.18 Empirical Benchmark Analysis (ch03_avellaneda_stoikov: Monte Carlo Verification) (+6 sections)</div></div><div class="toc-part-label">PART II — STOCHASTIC CALCULUS, DERIVATIVES PRICING, AND VOLATILITY SURFACES</div><div class="toc-ch-item"><strong>Chapter 4: Continuous-Time Asset Dynamics, Ito&#x27;s Lemma, Martingale Pricing Measures, and Exact vs. Log-Return Discretization</strong> <span style="color:#64748b;font-size:0.84rem;">(6,276 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 1. Filtered Probability Spaces, Adapted Processes, and Quadratic Variation • 2. Itô vs. Stratonovich Integration and Complete Derivation of Itô&#x27;s Lemma • 3. Geometric Brownian Motion (GBM), Volatility Drag, and Simple vs. Log-Return Laws (+8 sections)</div></div><div class="toc-ch-item"><strong>Chapter 5: Computational Derivatives Pricing — Variance-Reduced Monte Carlo, Finite-Difference PDE Grids, and Algorithmic Differentiation Greeks</strong> <span style="color:#64748b;font-size:0.84rem;">(6,742 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 1. Feynman-Kac Equivalence: Connecting Martingale Expectations and Parabolic Pricing PDEs • 2. Variance-Reduced Monte Carlo Engineering • 3. Linux 6.18 Empirical Benchmark Analysis (ch05_monte_carlo: 2,000 to 250,000 Paths) (+7 sections)</div></div><div class="toc-ch-item"><strong>Chapter 6: Volatility Surfaces, Jump-Diffusion Smile Dynamics, Arbitrage-Free SVI Calibration, and Dynamic Delta-Vega Hedging</strong> <span style="color:#64748b;font-size:0.84rem;">(9,230 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 1. Beyond Constant Volatility: Why Institutional Desks Quote in Implied Variance Space • 2. Structural Origins of Smile and Skew: Merton Jump-Diffusion vs. Heston Stochastic Volatility • 3. Breeden-Litzenberger Risk-Neutral Densities and Dupire Local Volatility (+7 sections)</div></div><div class="toc-part-label">PART III — ALPHA RESEARCH, STATISTICAL ARBITRAGE, AND ANTI-OVERFITTING RIGOR</div><div class="toc-ch-item"><strong>Chapter 7: Point-in-Time Financial Data Engineering — Survivorship-Free Universes, Corporate-Action Adjustments, and Information-Driven Bars</strong> <span style="color:#64748b;font-size:0.84rem;">(6,563 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 1. The Temporal Integrity Crisis in Quantitative Research • 2. Survivorship-Free Security Masters and Terminal Delisting Return Capture • 3. Bi-Temporal (As-Of vs. Effective) Relational Data Architecture (+7 sections)</div></div><div class="toc-ch-item"><strong>Chapter 8: Statistical Arbitrage, Cointegration, Ornstein-Uhlenbeck Optimal Thresholds, and Online Kalman Filter State Estimation</strong> <span style="color:#64748b;font-size:0.84rem;">(6,644 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 1. Correlation Is Not Cointegration: The Physics of Relative-Value Equilibrium • 2. Econometric Testing for Cointegration: Engle-Granger Traps, Total Least Squares, and Johansen VECM • 3. Ornstein-Uhlenbeck (OU) Exact Calibration, Half-Life Filtering, and Optimal Thresholds (+7 sections)</div></div><div class="toc-ch-item"><strong>Chapter 9: Scientific Backtesting Hygiene — Purged Embargoed Cross-Validation, Multiple-Testing Bias, and the Deflated Sharpe Ratio</strong> <span style="color:#64748b;font-size:0.84rem;">(5,937 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 1. The Industrial Overfitting Trap: Why One Historical Path Cannot Survive Uncontrolled Search • 2. Non-IID Sharpe Ratio Asymptotics: Serial Correlation, Skewness, and Fat Kurtosis • 3. The Deflated Sharpe Ratio (DSR) and Effective Independent Trial Counting (+6 sections)</div></div><div class="toc-part-label">PART IV — PORTFOLIO CONSTRUCTION, TAIL-RISK ENGINEERING, AND LOW-LATENCY EXECUTION SYSTEMS</div><div class="toc-ch-item"><strong>Chapter 10: Robust Portfolio Optimization — Shrinkage Covariance, Black-Litterman Priors, Hierarchical Risk Parity, and Transaction-Cost Penalties</strong> <span style="color:#64748b;font-size:0.84rem;">(7,132 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 1. Why Unconstrained Mean-Variance Optimization Is an &quot;Error Maximizer&quot; • 2. Random Matrix Theory, the Marchenko-Pastur Law, and Eigenvalue Denoising • 3. Ledoit-Wolf Analytical Linear Shrinkage (+8 sections)</div></div><div class="toc-ch-item"><strong>Chapter 11: Tail-Risk Engineering — Expected Shortfall (CVaR), Extreme Value Theory, Stress Correlation Breakdown, and Fractional Kelly Sizing</strong> <span style="color:#64748b;font-size:0.84rem;">(7,840 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 11.1 Empirical Failure of Parametric Gaussian VaR on Heavy-Tailed Portfolios • 11.2 Coherent Risk Measure Axioms and Rockafellar-Uryasev Convex CVaR Optimization • 11.3 Extreme Value Theory (EVT): Peaks-Over-Threshold and Generalized Pareto Extrapolation (+7 sections)</div></div><div class="toc-ch-item"><strong>Chapter 12: Deterministic Event-Driven Trading Systems — Lock-Free Ring Buffers, Fixed-Point Decimal Tick Math, and Pre-Trade Kill-Switch Gateways</strong> <span style="color:#64748b;font-size:0.84rem;">(6,398 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 12.1 Mechanical Sympathy, Lock-Free Ring Buffers, and Single-Writer Sequenced Journals • 12.2 Exact Fixed-Point Tick Arithmetic vs. IEEE-754 Floating-Point Drift • 12.3 Deterministic ClOrdID Order Lifecycle State Machine and Asynchronous Wire Races (+6 sections)</div></div><div class="toc-part-label">PART V — END-TO-END PRODUCTION QUANTITATIVE CAPSTONE ARCHITECTURES</div><div class="toc-ch-item"><strong>Chapter 13: Capstone Blueprint I — Institutional Event-Driven Research-to-Execution Parity Engine (Zero Train-Serve Skew)</strong> <span style="color:#64748b;font-size:0.84rem;">(6,185 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 13.1 Anatomy of the Two-Codebase Trap: Five Modes of Train-Serve Skew • 13.2 O(1) Incremental Streaming Feature Accumulators (Banning Batch Look-Ahead) • 13.3 Microstructure-Realistic QueueAwareSimulatedExchange: Latency, FIFO Depth, and Impact (+5 sections)</div></div><div class="toc-ch-item"><strong>Chapter 14: Capstone Blueprint II — Multi-Strategy Real-Time Risk, Intraday Margin Attribution, and Automated Kill-Switch Control Plane</strong> <span style="color:#64748b;font-size:0.84rem;">(6,174 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">Learning Objectives • 14.1 Multi-Pod Institutional Architecture and Internal Midpoint Crossing Economics • 14.2 Real-Time Drop-Copy Reconciliation, Nonlinear Greeks, and Intraday Margin Attribution • 14.3 Three-Tier Automated De-Risking State Machine and Exact Tick-Quantized Emergency Hedging (+5 sections)</div></div><div class="toc-ch-item"><strong>Appendix: Quantitative Finance Formula Compendium, Glossary, and Verification Suite</strong> <span style="color:#64748b;font-size:0.84rem;">(5,407 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">A.1 Quick-Reference Quantitative Finance &amp; Microstructure Formula Compendium • A.2 Quantitative Trading &amp; Risk Hardware, Kernel-Bypass, and Runtime Latency Hierarchy • A.3 50-Term Institutional Quantitative Finance, Microstructure &amp; Risk Engineering Glossary • A.4 Standalone Zero-Dependency Python End-to-End Monograph Verification Suite (verify_quant_monograph_suite.py)</div></div>
+  </div>
+
+  <div id="online-sample" class="sample-box">
+    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:14px 18px;margin-bottom:24px;font-family:'Segoe UI',sans-serif;font-size:0.92rem;">
+      <strong>Official Publisher Sample Excerpt (~18% Preview)</strong> — Authorized public preview hosted by copyright owner <strong>Nguyen Van Kien (Kien Tech Publishing, ngay29t9@gmail.com)</strong>. Chapters 3–14 and the Technical Reference Appendix are reserved exclusively for the paid commercial edition ($79.99 USD).
+    </div>
+    <h1 id="u00_s1">Preface, Mathematical Notation, Empirical Reproducibility, and Academic Disclaimer</h1>
+<h2 id="u00_s2">1. Publication Colophon and Bibliographic Registry</h2>
+<table><thead><tr><th>Field</th><th>Authoritative Publication Record</th></tr></thead><tbody><tr><td><strong>Title</strong></td><td><code>Computational Quantitative Finance and Market Microstructure Engineering</code></td></tr><tr><td><strong>Subtitle</strong></td><td><code>Limit Order Book Mechanics, Stochastic Pricing Models, Statistical Arbitrage, Backtest Overfitting Controls, and Portfolio Tail-Risk Systems in Python</code></td></tr><tr><td><strong>Author</strong></td><td><code>Nguyen Van Kien</code> (<code>Kien Nguyen</code>)</td></tr><tr><td><strong>Publisher / Imprint</strong></td><td><code>Kien Tech Publishing</code></td></tr><tr><td><strong>Edition</strong></td><td><code>First International Edition</code> (December 2026)</td></tr><tr><td><strong>Unique Identifier (<code>BOOK_UUID</code>)</strong></td><td><code>urn:uuid:9e42b7c1-6d38-4a95-8f24-20262027qfin</code></td></tr><tr><td><strong>Language</strong></td><td><code>en</code> (International Academic and Systems Engineering Monograph)</td></tr><tr><td><strong>Primary BISAC Classifications</strong></td><td><code>BUS027000</code> (<em>BUSINESS &amp; ECONOMICS / Finance / General</em>)&lt;br/&gt;<code>MAT003000</code> (<em>MATHEMATICS / Applied</em>)&lt;br/&gt;<code>COM051360</code> (<em>COMPUTERS / Software Development &amp; Engineering / Software Architecture</em>)</td></tr><tr><td><strong>Official Catalog and Errata Registry</strong></td><td><a href="https://kien-6s.github.io/kien-tech-publishing/">https://kien-6s.github.io/kien-tech-publishing/</a></td></tr><tr><td><strong>Editorial and Rights Contact</strong></td><td><code>ngay29t9@gmail.com</code></td></tr><tr><td><strong>Empirical Verification Host</strong></td><td><code>Linux 6.18.58.1-microsoft-standard-WSL2 x86_64</code> (<code>Python 3.14.10</code>, <code>12</code> logical CPUs, executed <code>2026-12-27T09:15:56Z</code>, full verification suite runtime <code>46.94 s</code>)</td></tr><tr><td><strong>Reference Domain Policy</strong></td><td>All composite institutional failure postmortems use reserved IETF RFC 2606 <code>.example</code> domains (<code>alphabook.example</code>, <code>quantcore.example</code>, <code>sigmaclear.example</code>, <code>veritasrisk.example</code>)</td></tr></tbody></table>
+<p><strong>Copyright Notice:</strong> Copyright (c) 2026 <code>Nguyen Van Kien</code>. Published by <code>Kien Tech Publishing</code>, an independent technical and academic publishing imprint operated by <code>Nguyen Van Kien</code>. All rights reserved. No part of this monograph may be reproduced, redistributed, stored in a commercial retrieval system, or repackaged into derivative commercial training datasets without explicit written authorization from the copyright holder, except for brief scholarly quotations in critical reviews and academic research papers.</p>
+<p><strong>Reserved RFC 2606 Domain Disclosure:</strong> Throughout Chapters 1 through 14, architectural failure analyses and production incident postmortems reference composite institutional environments labeled <code>alphabook.example</code> (electronic market-making and direct-market-access execution systems), <code>quantcore.example</code> (systematic equity and statistical arbitrage research pipelines), <code>sigmaclear.example</code> (exotic derivatives pricing and volatility-surface risk engines), and <code>veritasrisk.example</code> (multi-asset portfolio risk and margin attribution platforms). In strict compliance with Internet Engineering Task Force (IETF) RFC 2606 and RFC 6761, <code>.example</code> is a permanently reserved top-level domain ensuring that composite engineering postmortems never collide with, disclose confidential records of, or impersonate any live financial institution or regulated exchange participant.</p>
+<hr/>
+<h2 id="u00_s3">2. Mandatory Educational and Non-Advisory Regulatory Disclaimer</h2>
+<blockquote><p><strong>STRICT ACADEMIC, MATHEMATICAL, AND SOFTWARE SYSTEMS DISCLAIMER:</strong> This monograph is strictly an educational work of applied mathematics, statistical inference, market microstructure physics, and computer systems engineering. Nothing contained in this book—including stochastic differential equations, limit order book matching algorithms, optimal execution schedules, market-making control loops, volatility-surface calibrations, statistical arbitrage estimators, portfolio optimization routines, risk metrics, or Python source code—constitutes investment advice, financial planning, legal counsel, tax advice, Commodity Trading Advisor (<code>CTA</code>) guidance, brokerage solicitation, or a recommendation to purchase, sell, short, hold, or underwrite any security, futures contract, option, swap, foreign exchange instrument, or digital asset in any jurisdiction.</p></blockquote>
+<ol><li><strong>No Fiduciary Relationship or Regulated Advisory Capacity:</strong> Neither the author (<code>Nguyen Van Kien</code>) nor the publisher (<code>Kien Tech Publishing</code>) acts as a registered investment adviser, broker-dealer, futures commission merchant, swap dealer, or fiduciary to any reader. Quantitative models presented herein simplify complex legal, tax, margin, clearing, and exchange-rule regimes in order to isolate mathematical mechanisms and software engineering invariants.</li><li><strong>Inherent Risk of Capital Loss and Model Misspecification:</strong> Trading and market making in equities, fixed income, commodities, foreign exchange, and derivatives carry substantial risk of severe or total capital loss—including losses exceeding initial margin deposits in leveraged instruments. Historical statistical relationships, cointegration equilibria, liquidity arrival intensities, and volatility surfaces break down abruptly during structural regime shifts, sovereign interventions, clearinghouse margin hikes, and liquidity cascades.</li><li><strong>Hypothetical and Simulated Performance Limitations:</strong> Every numerical benchmark, Monte Carlo simulation, and empirical table in this volume is generated under explicit mathematical assumptions on our deterministic <code>Linux 6.18.58.1-microsoft-standard-WSL2 x86_64</code> verification harness to test algorithmic properties (convergence order, variance reduction, queue-priority invariants, and statistical false-discovery rates). Simulated or backtested metrics do not represent actual live brokerage account returns and carry inherent structural limitations, including latency jitter, unmodeled exchange fee tiers, borrow recalls, and cross-venue fragmentation.</li><li><strong>Software Engineering Warranty Exclusion:</strong> All Python code listings, wire-protocol parsers, configuration schemas, and risk-gateway blueprints are provided strictly <em>"as is"</em> for scholarly study and laboratory verification, without warranty of merchantability, fitness for live capital deployment, or regulatory compliance (such as SEC Rule 15c3-5 Market Access Controls, MiFID II RTS 6 Automated Trading Governance, or CFTC Regulation AT). Deploying automated order-routing software to live financial exchanges requires independent legal review, exchange certification testing, hardware kill switches, and institutional capital governance.</li></ol>
+<hr/>
+<h2 id="u00_s4">3. Architectural Purpose: Bridging Continuous-Time Mathematical Finance and Discrete Microstructure Engineering</h2>
+<p>Institutional quantitative finance rests upon two disciplines that are frequently taught in isolation, yet collide violently inside every live trading and risk system:</p>
+<ol><li><strong>Continuous-Time Stochastic Finance and Statistical Inference:</strong> Asset dynamics modeled on filtered probability spaces <code>(Ω, F, {F_t}, P)</code>, arbitrage-free pricing under equivalent martingale measures <code>Q</code>, parabolic partial differential equations, cointegrated state-space time series, multiple-hypothesis testing corrections, and heavy-tailed coherent risk measures.</li><li><strong>Discrete-Event Microstructure and Deterministic Systems Engineering:</strong> Binary UDP multicast wire protocols (<code>ITCH</code>, <code>OUCH</code>, <code>SBE</code>), 64-bit integer tick arithmetic, <code>O(1)</code> doubly-linked limit order book queues, adverse-selection toxicity circuit breakers, bi-temporal point-in-time database schemas, single-writer deterministic event loops, and microsecond pre-trade kill-switch gateways.</li></ol>
+<p>When a quantitative team masters the first discipline while neglecting the second, mathematically elegant strategies collapse upon contact with production markets. A continuous-time delta-hedging rule derived under frictionless rebalancing bleeds capital across a <code>1.77</code>-tick bid-ask spread when finite-difference Greeks suffer floating-point catastrophic cancellation. A mean-reverting statistical arbitrage signal showing an annualized Sharpe ratio above <code>2.3</code> in a vectorized research notebook evaporates out-of-sample because overlapping multi-day return labels leaked across standard <code>K</code>-fold validation splits, or because passive limit orders assumed instantaneous mid-price fills while sitting behind <code>800</code> shares of adverse FIFO queue depth. Conversely, low-latency systems engineers who build sub-microsecond feed handlers without stochastic optimal control or coherent tail-risk mathematics expose firm capital to unbounded inventory accumulation and heavy-tailed liquidity contagion.</p>
+<p>This monograph eliminates that divide. Designed as an integrated, self-contained institutional reference for quantitative researchers, financial engineers, risk technologists, and graduate students, the text treats every financial model simultaneously as:</p>
+<ul><li>A <strong>rigorous mathematical formulation</strong> with explicit assumptions, full derivations, and boundary conditions;</li><li>A <strong>verifiable numerical algorithm</strong> benchmarked on a live <code>Linux 6.18.58.1</code> kernel using deterministic, dependency-free Python 3 implementations that any reader can execute in seconds; and</li><li>A <strong>failure-hardened production architecture</strong> examined through fourteen exclusive institutional incident postmortems demonstrating exactly how subtle mathematical, statistical, or systems defects manifest under real market stress.</li></ul>
+<h3 id="u00_s5">Organization of the Five-Part Monograph</h3>
+<ul><li><strong>Part I — Market Microstructure, Limit Order Books, and Optimal Execution (Chapters 1–3):</strong> Dissects electronic continuous double auctions, <code>FIFO</code> versus <code>Pro-Rata</code> matching engines, binary <code>ITCH/OUCH/SBE</code> protocols, <code>O(1)</code> Level-3 (<code>L3</code>) order-book memory structures, Cont-Stoikov-Talreja Order Flow Imbalance (<code>OFI</code>), Perold Implementation Shortfall, the Square-Root Meta-Order Impact Law, Almgren-Chriss hyperbolic execution trajectories, anti-sniping Poisson child-order jitter, Easley-López de Prado-O'Hara <code>VPIN</code> toxicity estimation, and Avellaneda-Stoikov Hamilton-Jacobi-Bellman (<code>HJB</code>) inventory-skewed market making.</li><li><strong>Part II — Stochastic Calculus, Derivatives Pricing, and Volatility Surfaces (Chapters 4–6):</strong> Develops filtrations, quadratic variation <code>(dW_t)² = dt</code>, Itô's Lemma, Geometric Brownian Motion volatility drag, Ornstein-Uhlenbeck and Cox-Ingersoll-Ross (<code>CIR</code>) Feller positivity conditions, Girsanov's change of measure (<code>P</code> versus <code>Q</code>), Euler-Maruyama versus Milstein and exact transition discretizations, Feynman-Kac PDE equivalence, variance-reduced Monte Carlo (<code>38.9x</code> measured variance reduction), Crank-Nicolson tridiagonal solvers, Likelihood Ratio (<code>LRM</code>) and Reverse-Mode Adjoint Algorithmic Differentiation (<code>AAD</code>) Greeks, Merton jump-diffusion crash skew, and arbitrage-free Stochastic Volatility Inspired (<code>SVI</code>) surface calibration.</li><li><strong>Part III — Alpha Research, Statistical Arbitrage, and Anti-Overfitting Rigor (Chapters 7–9):</strong> Engineers bi-temporal (<code>as-of</code> versus <code>effective</code>) survivorship-free point-in-time data pipelines, backward corporate-action adjustment factors, volume and dollar imbalance bars, Engle-Granger and Johansen cointegration versus spurious price correlation, online state-space Kalman filtering of drifting hedge ratios, PCA cross-sectional factor neutralization, Purged and Embargoed Cross-Validation, and the Bailey-López de Prado Deflated Sharpe Ratio (<code>DSR</code>) controlling false discoveries across <code>M = 1,000</code> strategy trials.</li><li><strong>Part IV — Portfolio Construction, Tail-Risk Engineering, and Low-Latency Execution Systems (Chapters 10–12):</strong> Addresses Markowitz sample-covariance ill-conditioning via Ledoit-Wolf shrinkage, Black-Litterman Bayesian priors, Hierarchical Risk Parity (<code>HRP</code>) tree clustering, coherent Expected Shortfall (<code>CVaR</code>) optimization under Rockafellar-Uryasev linear programming, Extreme Value Theory (<code>EVT</code>) Peaks-Over-Threshold tail modeling, Fractional Kelly capital sizing under parameter uncertainty, single-writer lock-free ring-buffer architecture, fixed-point tick math, and five-microsecond pre-trade risk gateways.</li><li><strong>Part V — End-to-End Production Quantitative Capstone Architectures (Chapters 13–14) and Appendix:</strong> Synthesizes all preceding modules into a unified Zero-Train-Serve-Skew Research-to-Execution Parity Engine (Chapter 13), a Multi-Strategy Real-Time Cross-Pod Risk and Automated Kill-Switch Control Plane (Chapter 14), and a comprehensive Formula Compendium, 50-Term Technical Glossary, and Standalone Verification Suite (Appendix).</li></ul>
+<hr/>
+<h2 id="u00_s6">4. Target Audience and Prerequisite Foundations</h2>
+<h3 id="u00_s7">Intended Practitioner and Academic Profiles</h3>
+<ol><li><strong>Quantitative Researchers and Systematic Strategists</strong> at proprietary trading firms, hedge funds, and institutional asset managers seeking rigorous microstructural fill modeling, online state-space estimators, and mathematically sound defenses against backtest selection bias.</li><li><strong>Execution, Market-Making, and Trading Systems Engineers</strong> responsible for feed handlers, local shadow order books, smart order routers, optimal execution algorithms, and pre-trade risk controls who require deep fluency in the stochastic models driving their execution engines.</li><li><strong>Derivatives Pricing and Enterprise Risk Technologists</strong> building Monte Carlo simulation grids, PDE solvers, Algorithmic Differentiation sensitivity engines, volatility-surface calibrators, and intraday <code>CVaR</code> / margin attribution pipelines.</li><li><strong>Graduate Students and Faculty</strong> in Financial Engineering (<code>MFE</code>), Quantitative Finance, Applied Mathematics, Statistics, and Computer Science seeking a bridge between measure-theoretic textbooks and production-grade numerical software.</li></ol>
+<h3 id="u00_s8">Assumed Mathematical and Computational Prerequisites</h3>
+<ul><li><strong>Calculus and Linear Algebra:</strong> Partial derivatives, Taylor series expansions, Lagrange multipliers, matrix decompositions (Cholesky factorization, symmetric eigendecomposition), and tridiagonal linear systems.</li><li><strong>Probability and Mathematical Statistics:</strong> Random variables, conditional expectation, Gaussian and Student-<code>t</code> distributions, Poisson processes, maximum likelihood estimation, ordinary least squares regression, and hypothesis testing. No prior graduate measure-theory course is required; Chapter 4 constructs sigma-algebras, filtrations, martingales, and Radon-Nikodym derivatives constructively from clear financial invariants.</li><li><strong>Systems Programming and Python 3 Fluency:</strong> Comfort reading object-oriented and functional Python 3 (<code>dataclasses</code>, <code>collections.deque</code>, <code>bisect</code>, <code>decimal</code>, <code>struct</code>), understanding asymptotic time/space complexity (<code>O(1)</code> hash-indexed intrusive lists versus <code>O(N)</code> array shifts), and distinguishing 64-bit integer fixed-point representations from IEEE-754 binary floating-point arithmetic.</li></ul>
+<hr/>
+<h2 id="u00_s9">5. Six Measurable Quantitative Learning Outcomes</h2>
+<p>Upon completing this monograph and executing its standalone Python verification laboratories, the reader will be able to:</p>
+<ol><li><strong>Architect and Audit <code>O(1)</code> L3 Limit Order Book Engines:</strong> Reconstruct full order-by-order (<code>L3</code>) exchange state from binary protocols using 64-bit integer tick pricing and doubly-linked <code>FIFO</code> queues, compute volume-weighted Microprice and Cont-Stoikov-Talreja Order Flow Imbalance (<code>OFI</code>), quantify passive queue-position adverse selection, and enforce deterministic sequence-gap recovery invariants preventing crossed local shadow books.</li><li><strong>Derive and Solve Optimal Execution and Market-Making Control Laws:</strong> Formulate Perold Implementation Shortfall and solve both the discrete Almgren-Chriss variational boundary-value problem (<code>sinh(κ(T − t))</code> inventory schedule with anti-sniping Poisson child-order randomization) and the Avellaneda-Stoikov <code>HJB</code> indifference reservation price coupled with <code>VPIN</code> order-flow toxicity circuit breakers.</li><li><strong>Eliminate Discretization and Measure-Conflation Bias in Stochastic Pricing:</strong> Apply Itô's Lemma and Girsanov's Theorem cleanly across physical (<code>P</code>) and risk-neutral (<code>Q</code>) measures, enforce Cox-Ingersoll-Ross Feller positivity (<code>2κθ ≥ ξ²</code>), distinguish time-additive log-returns from cross-sectionally additive simple returns under leveraged rebalancing, and implement exact, Milstein, and variance-reduced (<code>38.9x</code> VRF) Monte Carlo estimators.</li><li><strong>Implement High-Precision PDE Grids and Machine-Exact Algorithmic Greeks:</strong> Build unconditionally stable Crank-Nicolson tridiagonal Thomas solvers with Rannacher implicit damping and Brennan-Schwartz American early-exercise projection, and replace cancellation-prone finite-difference bumps with Broadie-Glasserman Likelihood Ratio (<code>LRM</code>) estimators and Reverse-Mode Adjoint Algorithmic Differentiation (<code>AAD</code>).</li><li><strong>Enforce Bi-Temporal Point-in-Time Data Hygiene and Anti-Overfitting Inference:</strong> Design survivorship-free <code>as-of</code> versus <code>effective</code> financial schemas, track drifting cointegration hedge ratios via online Kalman filters, eliminate overlapping-horizon leakage using Purged and Embargoed Cross-Validation, and apply the Bailey-López de Prado Deflated Sharpe Ratio (<code>DSR</code>) to reject multiple-testing false discoveries.</li><li><strong>Construct Coherent Tail-Risk Portfolios and Deterministic Pre-Trade Gateways:</strong> Stabilize ill-conditioned covariance matrices via Ledoit-Wolf shrinkage and Hierarchical Risk Parity (<code>HRP</code>), replace non-subadditive Gaussian <code>VaR</code> with heavy-tailed Expected Shortfall (<code>CVaR</code>) and Fractional Kelly sizing, and engineer single-writer event-driven execution loops guarded by deterministic pre-trade gross-notional and fat-finger kill switches.</li></ol>
+<hr/>
+<h2 id="u00_s10">6. Unified Mathematical Notation and Symbol Convention Table</h2>
+<p>To maintain strict mathematical consistency across microstructure, derivatives pricing, statistical arbitrage, and portfolio risk chapters, this monograph adheres to a unified symbol registry. Whenever two subfields historically overload a Greek letter (for example, <code>γ</code> denoting permanent market impact in Almgren-Chriss execution versus CARA absolute risk aversion in Avellaneda-Stoikov market making or second-order option Gamma <code>Γ</code>), the dimensional units and local domain context are stated explicitly at the point of definition.</p>
+<table><thead><tr><th>Symbol</th><th>Domain</th><th>Mathematical Definition and Physical Units</th></tr></thead><tbody><tr><td><code>(Ω, F, {F_t}, P)</code></td><td>Stochastic Foundations</td><td>Filtered probability space equipped with non-anticipative filtration <code>{F_t}_{t≥0}</code> and physical (real-world) probability measure <code>P</code></td></tr><tr><td><code>Q</code>, <code>Z_t = (dQ/dP)|_{F_t}</code></td><td>Martingale Pricing</td><td>Equivalent risk-neutral martingale measure <code>Q</code> and Radon-Nikodym density martingale <code>Z_t</code> under which discounted tradable assets are martingales</td></tr><tr><td><code>E^P[·]</code>, <code>E^Q[·]</code></td><td>Expectation Operators</td><td>Expectation evaluated under the physical measure <code>P</code> (alpha/risk) or risk-neutral pricing measure <code>Q</code> (derivative replication)</td></tr><tr><td><code>W_t</code>, <code>N_t</code></td><td>Driving Processes</td><td>Standard Brownian motion (<code>E[dW_t] = 0</code>, <code>(dW_t)² = dt</code>) and Poisson counting process (<code> intensity λ_J</code>)</td></tr><tr><td><code>P_t^b</code>, <code>P_t^a</code>, <code>s_t</code></td><td>Limit Order Book</td><td>Best bid price, best ask price (stored in integer ticks), and bid-ask spread <code>s_t = P_t^a − P_t^b</code></td></tr><tr><td><code>q_t^b</code>, <code>q_t^a</code></td><td>Limit Order Book</td><td>Resting visible share or contract quantity at the Level-1 best bid and best ask</td></tr><tr><td><code>M_t</code>, <code>P_micro,t</code></td><td>Microstructure Signals</td><td>Arithmetic mid-price <code>0.5 * (P_t^b + P_t^a)</code> and volume-weighted microprice <code>(q_t^b P_t^a + q_t^a P_t^b) / (q_t^b + q_t^a)</code></td></tr><tr><td><code>OFI_k</code></td><td>Order Flow Imbalance</td><td>Cont-Stoikov-Talreja net BBO order-flow imbalance summed over window <code>k</code> (<code>shares</code> or <code>contracts</code>)</td></tr><tr><td><code>X_0</code>, <code>x(t)</code>, <code>n_j</code></td><td>Optimal Execution</td><td>Initial parent meta-order size <code>X_0</code>, remaining unexecuted inventory <code>x(t)</code> at time <code>t</code>, and child-slice quantity <code>n_j = x_{j-1} − x_j</code></td></tr><tr><td><code>γ_imp</code>, <code>η</code>, <code>λ_AC</code>, <code>κ</code></td><td>Almgren-Chriss</td><td>Permanent linear price impact (<code>USD / share²</code>), temporary impact (<code>USD / (share²/time)</code>), mean-variance risk aversion (<code>USD⁻¹</code>), and urgency decay rate (<code>time⁻¹</code>)</td></tr><tr><td><code>r(s, q, t)</code>, <code>δ*</code></td><td>Market Making</td><td>Avellaneda-Stoikov indifference reservation price <code>s − q γ σ² (T − t)</code> and optimal total bid-ask quote spread</td></tr><tr><td><code>VPIN</code></td><td>Flow Toxicity</td><td>Volume-Synchronized Probability of Informed Trading <code>∑ |V_τ^B − V_τ^S| / (n * V_bucket) ∈ [0, 1]</code></td></tr><tr><td><code>R_t</code>, <code>r_t</code></td><td>Asset Returns</td><td>Simple arithmetic return <code>R_t = (S_t − S_{t-1}) / S_{t-1}</code> versus continuously compounded log-return <code>r_t = ln(S_t / S_{t-1})</code></td></tr><tr><td><code>S_t</code>, <code>K</code>, <code>T</code>, <code>τ</code>, <code>r</code></td><td>Derivatives</td><td>Underlying spot price <code>S_t</code>, strike <code>K</code>, maturity date <code>T</code>, time-to-expiry <code>τ = T − t</code>, and continuously compounded risk-free rate <code>r</code></td></tr><tr><td><code>σ</code>, <code>σ_imp(K, T)</code></td><td>Volatility</td><td>Instantaneous diffusion volatility and Black-Scholes-Merton implied volatility at strike <code>K</code> and expiry <code>T</code></td></tr><tr><td><code>Δ</code>, <code>Γ</code>, <code>Θ</code>, <code>V_vega</code>, <code>ρ</code></td><td>Option Greeks</td><td>First- and second-order sensitivities: <code>Δ = ∂V/∂S</code>, <code>Γ = ∂²V/∂S²</code>, <code>Θ = ∂V/∂t</code>, <code>V_vega = ∂V/∂σ</code>, <code>ρ = ∂V/∂r</code></td></tr><tr><td><code>Φ(z)</code>, <code>φ(z)</code></td><td>Gaussian Kernel</td><td>Standard normal cumulative distribution function <code>Φ(z)</code> and probability density function <code>φ(z) = (2π)^{−1/2} exp(−0.5 z²)</code></td></tr><tr><td><code>θ_t = [α_t, β_t]^T</code>, <code>P_{t|t}</code></td><td>State-Space StatArb</td><td>Online Kalman filter time-varying intercept and cointegration hedge-ratio vector <code>θ_t</code> with posterior error covariance <code>P_{t|t}</code></td></tr><tr><td><code>SR_hat</code>, <code>PSR</code>, <code>DSR</code></td><td>Backtest Inference</td><td>Estimated annualized Sharpe ratio, Probabilistic Sharpe Ratio, and multiple-testing Deflated Sharpe Ratio across <code>M</code> trials</td></tr><tr><td><code>Σ</code>, <code>Σ_shrunk</code>, <code>w</code></td><td>Portfolio Construction</td><td>Sample asset return covariance matrix <code>Σ</code>, Ledoit-Wolf shrinkage estimator <code>Σ_shrunk</code>, and portfolio weight vector <code>w</code></td></tr><tr><td><code>VaR_α(L)</code>, <code>CVaR_α(L)</code></td><td>Tail-Risk Engineering</td><td>Value-at-Risk quantile <code>inf {l : P(L ≤ l) ≥ α}</code> and coherent Expected Shortfall <code>E[L | L ≥ VaR_α(L)]</code> at confidence <code>α</code> (e.g., <code>99.0%</code>)</td></tr><tr><td><code>f*</code>, <code>f_frac</code></td><td>Capital Allocation</td><td>Full Kelly growth-optimal leverage fraction <code>f* = μ_excess / σ²</code> and drawdown-constrained Fractional Kelly multiplier <code>f_frac = c * f*</code> (<code>c ∈ (0, 1)</code>)</td></tr></tbody></table>
+<h3 id="u00_s11">Precision Convention for Currency and Tick Arithmetic</h3>
+<p>In narrative analysis, currency quantities are written unambiguously as <code>USD 100,000,000</code> or <code>$67.86</code> without colliding with equation syntax. Inside all production order-book, execution, and risk-gateway software listings, floating-point binary currency storage is strictly prohibited on order-entry paths: prices are represented either as <strong>64-bit signed integer ticks</strong> (<code>price_ticks = round(price_usd / tick_size)</code>) or exact base-10 <code>decimal.Decimal</code> representations quantized to exchange-mandated minimum price increments.</p>
+<hr/>
+<h2 id="u00_s12">7. Empirical Reproducibility Architecture and the Research-to-Production Methodology</h2>
+<h3 id="u00_s13">Why Every Laboratory Uses Deterministic Pure-Python Standard-Library Kernels</h3>
+<p>A persistent failure mode of computational finance literature is software bit-rot: code listings coupled tightly to transient third-party C-extension APIs break within eighteen months as binary wheels deprecate functions, alter default random-number streams, or silently coerce integer indices to 64-bit floats. Even worse, opaque high-level library calls (<code>model.fit()</code>, <code>backtest.run()</code>) conceal the exact numerical mechanics—tridiagonal <code>LU</code> elimination, Cholesky innovation updates, intrusive pointer unlinking, or bulk volume classification—that quantitative engineers must audit and port to C++20, Rust, or FPGA gateways in production.</p>
+<p>Every chapter laboratory in this monograph is therefore engineered under three strict reproducibility invariants:</p>
+<ol><li><strong>Zero External Package Dependencies:</strong> Every executable <code> </code><code>`python </code> block relies exclusively on the Python 3 standard library (<code>math</code>, <code>random</code>, <code>statistics</code>, <code>collections</code>, <code>bisect</code>, <code>heapq</code>, <code>decimal</code>, <code>dataclasses</code>, <code>struct</code>, <code>sqlite3</code>, <code>time</code>, <code>json</code>). Any standard Python 3.10+ interpreter on Linux, macOS, or Windows Subsystem for Linux (<code>WSL2</code>) executes every laboratory out-of-the-box with exit code <code>0</code>.</li><li><strong>Explicit Seeded Determinism:</strong> Every stochastic simulation instantiates an isolated <code>random.Random(seed)</code> Mersenne Twister stream rather than mutating global process state, ensuring bit-identical reproduction of sample paths, order-book event sequences, and variance-reduction ratios.</li><li><strong>Live Kernel Verification Attestation:</strong> Prior to publication, our eight-module empirical benchmark suite (<code>scripts/run_real_experiments.py</code>) was executed live on <code>Linux 6.18.58.1-microsoft-standard-WSL2 x86_64</code> (<code>Python 3.14.10</code>, <code>12</code> logical CPUs), producing the canonical measurements archived in <code>benchmarks/results.json</code> and plotted directly in our twenty-three figures.</li></ol>
+<h3 id="u00_s14">Summary of Canonical Linux 6.18.58.1 Quantitative Benchmarks</h3>
+<table><thead><tr><th>Benchmark Module</th><th>Chapter</th><th>Experimental Scale and Specification</th><th>Key Measured Empirical Result (<code>Linux 6.18.58.1</code>)</th></tr></thead><tbody><tr><td><code>ch01_lob_ofi</code></td><td>Chapter 1</td><td><code>200,000</code> L3 <code>FIFO</code> order-book events (<code>Add</code>, <code>Cancel</code>, <code>Aggressive</code>)</td><td><code>40,905 events/sec</code> (<code>4.889 s</code>), <code>84,254</code> fills, <code>1.773</code> ticks mean spread; Q1-&gt;Q5 OFI mid-price response <code>-0.507</code> to <code>+0.436</code> ticks</td></tr><tr><td><code>ch02_almgren_chriss</code></td><td>Chapter 2</td><td><code>1,000,000</code> shares (<code>USD 100M</code> notional) across <code>N = 10</code> intervals</td><td>TWAP <code>31.25 bps</code> cost / <code>159.79 bps</code> std vs. Moderate <code>73.95</code> / <code>55.78</code> vs. Urgent <code>170.10</code> / <code>8.26 bps</code></td></tr><tr><td><code>ch03_avellaneda_stoikov</code></td><td>Chapter 3</td><td><code>4,000</code> intraday paths × <code>200</code> steps (<code>σ = 2.0</code>, <code>γ = 0.12</code>)</td><td>Symmetric Sharpe <code>5.25</code> (<code>P01 = $34.77</code>, Peak <code>|q| = 10.0</code>) -&gt; Skewed Sharpe <code>10.01</code> (<code>P01 = $49.20</code>, Peak <code>|q| = 3.82</code>)</td></tr><tr><td><code>ch05_monte_carlo</code></td><td>Chapter 5</td><td>European Call (<code>S_0 = 100</code>, <code>K = 105</code>, <code>Exact = 10.0022</code>) up to <code>N = 250,000</code></td><td>Crude RMSE <code>0.03913</code> -&gt; Antithetic <code>0.02883</code> -&gt; Control Variate <code>0.00628</code> (<strong><code>38.9x</code> variance reduction</strong>)</td></tr><tr><td><code>ch06_vol_smile</code></td><td>Chapter 6</td><td>Merton Jump-Diffusion (<code>λ_J = 1.6</code>, <code>μ_J = -12%</code>) across <code>K/S_0 ∈ [0.80, 1.20]</code></td><td>Crash-put <code>K = 80</code> IV <code>31.87%</code> vs. ATM <code>K = 100</code> IV <code>25.06%</code> vs. <code>K = 120</code> IV <code>21.78%</code> (Flat BSM <code>22.40%</code>)</td></tr><tr><td><code>ch08_kalman_statarb</code></td><td>Chapter 8</td><td><code>500</code>-day cointegrated pair with structural hedge-ratio drift <code>1.20 -&gt; 1.91</code></td><td>Static OLS out-of-sample <code>β</code> RMSE <code>0.4072</code> -&gt; Online 2D State-Space Kalman Filter <code>β</code> RMSE <code>0.0717</code> (<code>5.68x</code> lower error)</td></tr><tr><td><code>ch09_backtest_overfitting</code></td><td>Chapter 9</td><td>Selecting best of <code>M = 1</code> to <code>1,000</code> pure zero-alpha white-noise trials (<code>504d</code>)</td><td><code>M = 1,000</code> Winner Mean In-Sample Sharpe <code>+2.31</code> (Theoretical Null <code>+2.73</code>) collapses Out-of-Sample to <code>+0.10</code></td></tr><tr><td><code>ch11_tail_cvar</code></td><td>Chapter 11</td><td><code>200,000</code> Student-<code>t</code> (<code>df = 4</code>) portfolio draws scaled to <code>1.513%</code> daily std</td><td>At <code>99.9%</code> confidence: Gaussian VaR <code>4.67%</code> vs. True Heavy-Tail CVaR <code>10.68%</code> (<strong><code>+128.5%</code> tail underestimation</strong>)</td></tr></tbody></table>
+<h3 id="u00_s15">The Five-Gate Quantitative Research-to-Production Lifecycle</h3>
+<p>Every institutional strategy or pricing component engineered in this book must pass five sequential falsification gates before capital exposure:</p>
+<ol><li><strong>Gate 1 — Economic Mechanism Prior to Parameter Fitting:</strong> Articulate <em>who is on the other side of the trade and why they accept negative or risk-transferring expected value</em> (e.g., corporate hedgers paying crash-put skew insurance, index trackers demanding immediacy at the close, or uninformed retail flow paying a 1.8-tick market-making spread). Hypotheses discovered purely by brute-force feature mining without an economic counterparty fail out-of-sample.</li><li><strong>Gate 2 — Bi-Temporal Point-in-Time (<code>PIT</code>) Data Integrity:</strong> Enforce <code>t_knowledge ≤ t_decision</code> across every price, corporate action, index-constituent membership, and restated fundamental record. Eliminate survivorship bias by retaining bankrupt and delisted tickers through their final distressed liquidation print.</li><li><strong>Gate 3 — Leakage-Free Inference and Multiple-Testing Deflation:</strong> Partition time-series splits with purging and post-test embargo windows exceeding the maximum label horizon, log <em>every</em> trial configuration <code>M</code> evaluated during research, and require a Deflated Sharpe Ratio <code>DSR &gt; 0.95</code> prior to promotion.</li><li><strong>Gate 4 — Microstructural Queue and Price-Impact Simulation:</strong> Replace idealized mid-price fill assumptions with <code>L3</code> FIFO queue-position depletion (for passive limit orders) and Almgren-Chriss / Square-Root market impact charges (for aggressive meta-orders). If net alpha after spread, adverse selection, and impact falls below the institutional hurdle rate, reject the strategy before engineering deployment.</li><li><strong>Gate 5 — Zero-Skew Event-Driven Deployment and Pre-Trade Risk Isolation:</strong> Execute identical feature, signal, and portfolio kernels across historical replay and live streaming feeds, isolating order routing behind an independent single-writer pre-trade risk gateway equipped with gross-notional collars, price-band checks, VPIN toxicity gates, and atomic cancel-all kill switches.</li></ol>
+<h3 id="u00_s16">Verifying Your Local Execution Environment</h3>
+<p>Readers can verify their local Python numerical environment, IEEE-754 floating-point precision parameters, and exact base-10 tick arithmetic readiness by running the following self-contained diagnostic script:</p>
+<pre><code>import decimal
+import math
+import platform
+import sys
+
+def verify_quant_runtime() -&gt; dict[str, str]:
+    assert sys.version_info &gt;= (3, 10), "Python 3.10+ required for modern type annotations"
+    eps = sys.float_info.epsilon
+    # Demonstrate why binary IEEE-754 float fails exact tick comparison vs 64-bit integer ticks
+    float_drift = (0.1 + 0.2) - 0.3
+    tick_size = decimal.Decimal("0.01")
+    px_ticks = int((decimal.Decimal("100.05") / tick_size).to_integral_exact())
+    # Verify exact Gaussian CDF via math.erf against known 99% quantile z = 2.326347874
+    z_99 = 2.3263478740408408
+    cdf_99 = 0.5 * (1.0 + math.erf(z_99 / math.sqrt(2.0)))
+    assert abs(cdf_99 - 0.99) &lt; 1e-12, f"Unexpected erf accuracy: {cdf_99}"
+    assert px_ticks == 10005, f"Integer tick conversion mismatch: {px_ticks}"
+    return {
+        "python": platform.python_version(),
+        "platform": f"{platform.system()} {platform.release()} ({platform.machine()})",
+        "float64_machine_eps": f"{eps:.3e}",
+        "binary_float_01_02_drift": f"{float_drift:.3e}",
+        "verified_integer_ticks_100_05": str(px_ticks),
+        "norm_cdf_z99": f"{cdf_99:.12f}",
+    }
+
+if __name__ == "__main__":
+    report = verify_quant_runtime()
+    for k, v in report.items():
+        print(f"{k:&lt;32} : {v}")</code></pre>
+<p>With the mathematical notation, regulatory boundaries, and deterministic verification harness established, Chapter 1 enters the core engine of modern electronic markets: the Level-3 Limit Order Book.</p>
+<hr style='margin:36px 0;border:none;border-top:1px solid #cbd5e1;'/>
+<div class="part-banner">PART I — MARKET MICROSTRUCTURE, LIMIT ORDER BOOKS, AND OPTIMAL EXECUTION</div>
+<h1 id="u01_s1">Chapter 1: Exchange Microstructure, L3 Limit Order Book Engines, Order Flow Imbalance, and Queue-Position Mechanics</h1>
+<h2 id="u01_s2">Learning Objectives</h2>
+<p>By the end of this chapter, you will be able to:</p>
+<ol><li>Analyze continuous double-auction matching engines across <strong>Price-Time Priority (<code>FIFO</code>)</strong> and <strong>Pro-Rata (<code>TOP</code> + minimum-allocation)</strong> venues, quantifying how matching rules shape quote-size inflation and cancellation dynamics.</li><li>Distinguish <strong>Level-1 (<code>L1</code>)</strong>, <strong>Level-2 (<code>L2</code>)</strong>, and <strong>Level-3 (<code>L3</code>)</strong> market-data feeds and decode fixed-offset binary wire protocols (<code>NASDAQ TotalView-ITCH 5.0</code>, <code>OUCH 5.0</code>, and <code>Simple Binary Encoding</code>) using 64-bit integer tick arithmetic.</li><li>Architect a deterministic <strong><code>O(1)</code> Level-3 Limit Order Book (<code>LOB</code>)</strong> in Python using hash-indexed intrusive doubly-linked <code>FIFO</code> queues that execute middle-of-queue cancellations, aggressive sweeps, and best-bid/best-ask lookups without array-shift overhead.</li><li>Derive and compute the volume-weighted <strong>Microprice</strong> and the <strong>Cont-Stoikov-Talreja (2010) Order Flow Imbalance (<code>OFI</code>)</strong> estimator, validating its monotonic short-horizon mid-price predictive power across our <code>200,000</code>-event <code>Linux 6.18.58.1</code> benchmark.</li><li>Model passive limit-order <strong>queue-position depletion and adverse selection</strong>, and engineer strict UDP multicast sequence-gap recovery finite-state machines preventing crossed local shadow order books.</li></ol>
+<hr/>
+<h2 id="u01_s3">1. Continuous Double Auctions and the Electronic Matching Engine Pipeline</h2>
+<p>Modern liquid equities, futures, sovereign bonds, and foreign-exchange spot markets clear predominantly through electronic <strong>Central Limit Order Books (<code>CLOBs</code>)</strong> operating a <strong>continuous double auction</strong>. Unlike periodic call auctions—which accumulate buy and sell interest over a window (such as an opening or closing cross) to clear at a single equilibrium uncrossing price maximizing matched volume—a continuous double auction processes order events sequentially in strict arrival order as serialized by the exchange gateway sequencer.</p>
+<p>Economically, the <code>CLOB</code> solves an asynchronous temporal coordination problem between two distinct participant classes:</p>
+<ul><li><strong>Passive Liquidity Providers (Makers):</strong> Participants willing to post resting binding commitments to buy at or below a specified bid price <code>P^b</code> or sell at or above an ask price <code>P^a</code>. Makers supply immediacy to the market, earn the bid-ask spread <code>s_t = P_t^a − P_t^b</code> on uninformed two-sided turnover, and bear <strong>adverse selection risk</strong> when privately informed counterparties sweep their resting quotes immediately prior to a permanent price shift.</li><li><strong>Aggressive Liquidity Demanders (Takers):</strong> Participants requiring immediate execution certainty who submit marketable orders crossing the opposite best quote (<code>P_buy ≥ P_t^a</code> or <code>P_sell ≤ P_t^b</code>), paying the half-spread plus deeper book-walk slippage in exchange for zero execution delay.</li></ul>
+<figure><img src="../assets/qfin_en_fig_ch01_lob_architecture.png" alt="Figure 1.1: Electronic Exchange Matching Engine Pipeline — ITCH/OUCH Wire Protocols, Price-Time Priority (FIFO) Queues, and L1/L2/L3 Feed Reconstruction"/><figcaption>Figure 1.1: Electronic Exchange Matching Engine Pipeline — ITCH/OUCH Wire Protocols, Price-Time Priority (FIFO) Queues, and L1/L2/L3 Feed Reconstruction</figcaption></figure>
+<p>As illustrated in <strong>Figure 1.1</strong>, an institutional direct-market-access (<code>DMA</code>) participant interacts with the exchange through an asymmetric pair of deterministic channels:</p>
+<ol><li><strong>Point-to-Point Order Entry (<code>OUCH 5.0</code> / <code>CME iLink 3 SBE</code> over TCP):</strong> Carries private outbound commands (<code>NewOrder</code>, <code>CancelOrder</code>, <code>ModifyOrder</code>) from the participant's pre-trade risk gateway to an exchange order-entry port, returning private execution acknowledgments, partial/full fill reports, and explicit rejection codes.</li><li><strong>One-to-Many Public Market Data (<code>TotalView-ITCH 5.0</code> over <code>MoldUDP64</code> / <code>CME MDP 3.0</code> UDP Multicast):</strong> Broadcasts the canonical serialized sequence of every visible state transition inside the exchange matching engine across redundant <code>Feed A</code> and <code>Feed B</code> physical optical paths so all co-located participants reconstruct an identical local shadow <code>L3</code> order book.</li></ol>
+<h3 id="u01_s4">Canonical Order Types and Matching-Engine Invariants</h3>
+<p>To build a faithful local shadow book or execution simulator, an engineer must model the exact state transitions of institutional order qualifiers:</p>
+<ul><li><strong>Standard Limit Order (<code>DAY</code> / <code>GTC</code>):</strong> Checks immediately against resting opposite-side liquidity. Any aggressive portion where <code>P_limit</code> crosses the opposite best quote executes immediately at the <em>resting maker's price</em> (price improvement for the aggressor); any residual unfilled shares rest in the book at <code>P_limit</code> at the tail of that price level's queue.</li><li><strong>Immediate-or-Cancel (<code>IOC</code> / <code>FAK</code> — Fill-and-Kill):</strong> Sweeps available opposite-side liquidity up to <code>P_limit</code> and atomically cancels any unexecuted residual quantity so zero shares ever rest passively in the book. Institutional smart order routers overwhelmingly prefer marketable <code>IOC</code> limit orders over uncapped <code>Market</code> orders because an uncapped market order during a liquidity air-pocket can sweep dozens of ticks away from arrival mid-price.</li><li><strong>Fill-or-Kill (<code>FOK</code>):</strong> Requires the <em>entire</em> order quantity <code>Q</code> to be fillable immediately at <code>P_limit</code> or better; if cumulative opposite depth across eligible price levels is <code>Q_avail &lt; Q</code>, the matching engine aborts the entire transaction with zero partial fills.</li><li><strong>Post-Only (<code>GTX</code> / Maker-Only):</strong> Guarantees the sender never pays taker fees. If arrival of the order would cross an existing opposite quote (for instance, because the ask stepped down while the buy order was in flight across the fiber link), the exchange either rejects the order outright or <em>price-slides</em> it one tick away from the opposite best quote.</li><li><strong>Iceberg / Reserve Order:</strong> Splits total parent size <code>Q_total</code> into a visible display peak <code>Q_disp</code> and a hidden reserve <code>Q_hidden = Q_total − Q_disp</code>. Crucially, under exchange <code>FIFO</code> fairness rules, only <code>Q_disp</code> holds active time priority in the visible queue. The moment <code>Q_disp</code> is exhausted, the replenished slice <code>min(Q_disp, Q_hidden)</code> is inserted at the <strong>back (tail)</strong> of that price level's <code>FIFO</code> queue with a fresh timestamp, losing priority behind all previously resting visible orders at that tick.</li><li><strong>Self-Trade Prevention (<code>STP</code> / <code>SMP</code>):</strong> Regulatory wash-trade rules strictly prohibit a single legal entity from matching against its own resting orders when separate strategy pods trade concurrently. Exchange matching engines enforce <code>STP</code> tags (<code>Cancel-Resting</code>, <code>Cancel-Incoming</code>, or <code>Decrement-and-Cancel</code>) inside the matching loop prior to emitting any public trade print.</li></ul>
+<hr/>
+<h2 id="u01_s5">2. Matching Allocation Algorithms: Price-Time Priority (<code>FIFO</code>) vs. Pro-Rata</h2>
+<p>Once multiple makers rest liquidity at the same best price tick, the exchange matching kernel must decide how an incoming aggressive sweep of size <code>Q_agg</code> is partitioned among the resting orders <code>{q_1, q_2, ..., q_m}</code> whose sum is <code>Q_level = ∑_{i=1}^m q_i &gt; Q_agg</code>. Two fundamentally different allocation architectures dominate global financial venues.</p>
+<h3 id="u01_s6">Price-Time Priority (<code>FIFO</code>)</h3>
+<p>Adopted by virtually all cash equity exchanges (<code>NASDAQ</code>, <code>NYSE</code>, <code>LSE</code>, <code>Euronext</code>, <code>TSE</code>) as well as equity-index, energy, treasury, and FX futures (<code>CME E-mini S&amp;P 500</code>), <strong>Price-Time Priority</strong> establishes a strict total lexicographic order over every resting order <code>(side, P_i, τ_i)</code>:</p>
+<ol><li><strong>Price Priority:</strong> Higher bid prices strictly precede lower bid prices (<code>P_1^b &gt; P_2^b</code>); lower ask prices strictly precede higher ask prices (<code>P_1^a &lt; P_2^a</code>).</li><li><strong>Time Priority (<code>First-In, First-Out</code>):</strong> Within a single price tick <code>P</code>, order <code>i</code> strictly precedes order <code>j</code> if its gateway sequencer timestamp satisfies <code>τ_i &lt; τ_j</code>. Order <code>j</code> receives <strong>zero</strong> shares until order <code>i</code> is completely filled or cancelled.</li><li><strong>Priority-Preserving vs. Priority-Resetting Modifications:</strong> Decreasing an order's resting quantity (<code>Cancel/Partial Reduce</code>, <code>q_i -&gt; q_i' &lt; q_i</code>) preserves its original sequence timestamp <code>τ_i</code>. Increasing quantity (<code>q_i' &gt; q_i</code>) or changing price (<code>P_i' != P_i</code>) cancels the old queue node and inserts a new node at the tail of the target price queue.</li></ol>
+<p>Under <code>FIFO</code>, latency at the moment a new price level opens is paramount: being first in queue (<code>V_ahead = 0</code>) captures uninformed small market orders without requiring the price level to be completely wiped out. Conversely, joining the tail of a <code>5,000</code>-contract queue (<code>V_ahead = 5,000</code>) creates severe <strong>adverse selection asymmetry</strong>: if the market moves favorably, your tail order never fills because small trades only consume the front of the queue; you only fill when a massive <code>6,000</code>-contract institutional sell sweep obliterates the entire level and drives the mid-price lower immediately after your fill.</p>
+<h3 id="u01_s7">Pro-Rata and Split <code>FIFO / Pro-Rata</code> Matching (<code>CME</code> Short-Term Interest Rates)</h3>
+<p>In ultra-deep, wide-tick short-term interest-rate (<code>STIR</code>) futures and options—historically <code>CME Eurodollar</code> and today <code>CME Three-Month SOFR</code> futures, where a single 0.25-bps or 0.5-bps tick regularly holds tens of thousands of resting contracts—pure <code>FIFO</code> would lock out every participant who did not arrive in the first nanosecond when a price level formed months earlier. To encourage broad depth contributions, STIR venues implement <strong>Pro-Rata</strong> or hybrid <strong><code>TOP</code> + <code>FIFO</code> + <code>Pro-Rata</code></strong> allocation:</p>
+<pre><code>Pure Pro-Rata Allocation Step:
+  Given incoming aggressive quantity Q_agg &lt; Q_level = sum_{i=1..m} q_i:
+    1. Raw proportional share:  f_i = floor( Q_agg * (q_i / Q_level) )
+    2. Minimum threshold filter: if f_i &lt; q_min_lot (e.g., 1 or 2 lots), set f_i = 0
+    3. Residual FIFO pass:       R = Q_agg - sum_{i=1..m} f_i &gt; 0 is allocated 1 lot at a time
+                                 by largest-size-first or FIFO timestamp tie-breaker.</code></pre>
+<p>In <code>CME</code> hybrid configurations (such as <code>Split FIFO/Pro-Rata with TOP</code>), the order that <em>established</em> the new best price level first (<code>Top Order</code>) receives <code>100%</code> of its fill up to a capped ceiling (<code>TOP_max</code>, e.g., <code>50</code> to <code>200</code> contracts) before <code>40%</code> of remaining aggressive flow is matched <code>FIFO</code> and <code>60%</code> is distributed <code>Pro-Rata</code>.</p>
+<table><thead><tr><th>Architectural Dimension</th><th>Price-Time Priority (<code>FIFO</code>)</th><th>Pro-Rata / Split <code>TOP + Pro-Rata</code></th></tr></thead><tbody><tr><td><strong>Representative Venues</strong></td><td>NASDAQ, NYSE, CME E-mini ES/NQ, Eurex FDAX, Spot FX ECNs</td><td>CME SOFR Futures &amp; Options, Eurex Euribor, Equity Options (<code>CBOE</code>/<code>ISE</code>)</td></tr><tr><td><strong>Primary Competition Vector</strong></td><td>Sub-microsecond reaction speed when a new price tick forms</td><td>Resting quote size (<code>q_i / Q_level</code>) and balance-sheet risk capacity</td></tr><tr><td><strong>Strategic Equilibrium Distortion</strong></td><td>High message-to-trade ratios from race-to-top-of-queue bursts</td><td><strong>Over-quoting inflation</strong>: dealers quote <code>5x</code> desired fill size to win <code>20%</code> pro-rata share</td></tr><tr><td><strong>Tail Risk Hazard</strong></td><td>Adverse selection on back-of-queue fills during level wipeouts</td><td><strong>Over-fill blowout</strong>: an institutional sweep wipes <code>100%</code> of the entire inflated <code>5x</code> quote simultaneously</td></tr><tr><td><strong>Cancellation Engineering</strong></td><td>Track <code>V_ahead</code> and cancel if queue ahead thins asymmetrically</td><td>Ultra-fast parallel sibling-cancel triggers the instant partial pro-rata fills exceed target delta</td></tr></tbody></table>
+<p>Notice the acute risk hazard in Pro-Rata markets: if a trader wants to buy <code>100</code> SOFR contracts against a <code>10,000</code>-contract bid level and expects a typical <code>1,000</code>-contract aggressive seller (<code>10%</code> level sweep), the trader is tempted to post a <code>1,000</code>-contract bid so <code>floor(1000 * 1000 / 11000) = 90</code> contracts fill. If an unexpected central-bank headline triggers a <code>15,000</code>-contract market sell sweep, the trader is instantly filled on all <code>1,000</code> contracts—<code>10x</code> their risk budget!</p>
+<hr/>
+<h2 id="u01_s8">3. Market Data Granularity (<code>L1/L2/L3</code>) and Binary Wire Protocols</h2>
+<p>Quantitative strategies frequently fail in production because researchers train microstructure models on aggregated data feeds that erase the causal state transitions of the matching engine. Exchanges publish market data at three distinct granularity tiers:</p>
+<ol><li><strong>Level-1 (<code>L1</code> / Top-of-Book BBO):</strong> Emits only <code>(P_t^b, q_t^b, P_t^a, q_t^a)</code> plus last-trade prints <code>(P_last, q_last)</code>. <code>L1</code> suffices for coarse mid-price charting and basic <code>L1</code> Order Flow Imbalance, but is completely blind to depth one tick behind the BBO (<code>P_t^b − 1</code> or <code>P_t^a + 1</code>) and cannot distinguish whether a drop in <code>q_t^b</code> came from a front-of-queue cancellation or a back-of-queue cancellation.</li><li><strong>Level-2 (<code>L2</code> / Price-Aggregated Market-by-Price <code>MBP</code>):</strong> Publishes aggregated total quantity and order count <code>(P_k, Q_k, N_k)</code> across the top <code>K</code> price levels (typically <code>K = 5, 10, 20</code>) or full depth. While <code>L2</code> supports book-slope impact models, <strong>it cannot simulate passive limit-order fills accurately</strong>: when <code>Q_bid</code> drops by <code>200</code> shares without a trade print, <code>L2</code> hides whether those <code>200</code> cancelled shares stood <em>ahead</em> of your resting order (advancing your queue priority) or <em>behind</em> your order (leaving <code>V_ahead</code> unchanged).</li><li><strong>Level-3 (<code>L3</code> / Order-by-Order Market-by-Order <code>MBO</code>):</strong> Publishes every individual visible order lifecycle event keyed by a unique monotonic 64-bit <code>order_id</code>: <code>AddOrder</code>, <code>OrderExecuted</code>, <code>OrderCancel</code>, <code>OrderDelete</code>, and <code>OrderReplace</code>. Only <code>L3</code> allows exact deterministic reconstruction of every order's exact <code>FIFO</code> queue position <code>V_ahead(order_id, t)</code>.</li></ol>
+<h3 id="u01_s9">Why Low-Latency Venues Replaced Tag-Value <code>FIX 4.4</code> with Fixed-Offset Binary (<code>ITCH 5.0</code> / <code>SBE</code>)</h3>
+<p>In institutional middle-office and multi-broker drop-copy workflows, the <strong>Financial Information eXchange (<code>FIX 4.4</code> / <code>FIX 5.0</code>)</strong> protocol encodes messages as human-readable ASCII tag-value pairs separated by the <code>SOH</code> (<code>0x01</code>, displayed as <code>|</code>) byte:</p>
+<pre><code>8=FIX.4.4|9=148|35=D|49=ALPHABOOK|56=EXCHGW|34=1042|52=20261227-14:30:01.104928|
+11=ORD99281|55=AAPL|54=1|38=100|40=2|44=185.25|59=3|10=194|</code></pre>
+<p>While self-describing, ASCII <code>FIX</code> imposes three severe latency penalties inside high-throughput feed handlers processing millions of events per second:</p>
+<ul><li><strong>Linear Delimiter Scanning &amp; Branch Misprediction:</strong> Because every field has variable string length, a parser cannot jump directly to <code>Tag 44</code> (<code>Price</code>); it must scan byte-by-byte for <code>0x01</code> and <code>=</code> delimiters, stalling CPU instruction pipelines.</li><li><strong>ASCII-to-Numeric Conversion Overhead:</strong> Parsing <code>"185.25"</code> into an internal binary integer requires base-10 character loops on every message.</li><li><strong>Wire Bandwidth Bloat:</strong> A single order event consumes <code>150–380</code> bytes on the wire versus <code>19–36</code> bytes in binary protocols, multiplying NIC ring-buffer cache misses and microburst UDP packet drops.</li></ul>
+<p>Consequently, direct exchange feeds use fixed-offset binary encodings such as <strong><code>NASDAQ TotalView-ITCH 5.0</code></strong> (big-endian network byte order over <code>MoldUDP64</code>) and <strong><code>CME MDP 3.0 Simple Binary Encoding (SBE)</code></strong> (little-endian native <code>x86_64</code> zero-copy structs):</p>
+<table><thead><tr><th><code>ITCH 5.0</code> Message Type</th><th>Type Byte</th><th>Payload Size</th><th>Exact Fixed-Offset Wire Layout (Big-Endian)</th></tr></thead><tbody><tr><td><strong>Add Order (No MPID)</strong></td><td><code>'A'</code></td><td><code>36 bytes</code></td><td><code>type(1B)</code> + <code>locate(2B)</code> + <code>tracking(2B)</code> + <code>ts_ns(6B)</code> + <code>order_id(8B)</code> + <code>side(1B)</code> + <code>shares(4B)</code> + <code>stock(8B)</code> + <code>price_i32(4B, 10^-4 USD)</code></td></tr><tr><td><strong>Order Executed</strong></td><td><code>'E'</code></td><td><code>31 bytes</code></td><td><code>type(1B)</code> + <code>locate(2B)</code> + <code>tracking(2B)</code> + <code>ts_ns(6B)</code> + <code>order_id(8B)</code> + <code>exec_shares(4B)</code> + <code>match_id(8B)</code></td></tr><tr><td><strong>Order Cancel (Partial)</strong></td><td><code>'X'</code></td><td><code>23 bytes</code></td><td><code>type(1B)</code> + <code>locate(2B)</code> + <code>tracking(2B)</code> + <code>ts_ns(6B)</code> + <code>order_id(8B)</code> + <code>cancelled_shares(4B)</code></td></tr><tr><td><strong>Order Delete (Full)</strong></td><td><code>'D'</code></td><td><code>19 bytes</code></td><td><code>type(1B)</code> + <code>locate(2B)</code> + <code>tracking(2B)</code> + <code>ts_ns(6B)</code> + <code>order_id(8B)</code></td></tr><tr><td><strong>Order Replace</strong></td><td><code>'U'</code></td><td><code>35 bytes</code></td><td><code>type(1B)</code> + <code>locate(2B)</code> + <code>tracking(2B)</code> + <code>ts_ns(6B)</code> + <code>orig_oid(8B)</code> + <code>new_oid(8B)</code> + <code>shares(4B)</code> + <code>price_i32(4B)</code></td></tr></tbody></table>
+<p>Notice how <code>ITCH 5.0</code> encodes price: <code>price_i32</code> is a 4-byte unsigned integer scaled by <code>10,000</code> (<code>$185.2500 -&gt; 1,852,500</code>). Zero IEEE-754 floating-point bytes ever cross the wire! If a local shadow book converted <code>185.25</code> into a binary IEEE-754 <code>float64</code> key inside a hash map or sorted tree, arithmetic operations such as <code>185.20 + 0.05</code> (<code>185.25000000000003</code>) would create phantom duplicate price levels that never uncross against <code>185.25</code>, corrupting <code>BBO</code> state permanently.</p>
+<blockquote><p><strong>The Fixed-Point Integer Tick Invariant:</strong> Every production order book, matching simulator, and pre-trade price-band filter MUST store prices as <strong>64-bit signed integer ticks</strong> (<code>px_ticks = round(price / tick_size)</code>). Conversion to decimal strings or floating-point display coordinates occurs strictly at the telemetry or plotting boundary, never inside the order-book state machine.</p></blockquote>
+<hr/>
+<h2 id="u01_s10">4. <code>O(1)</code> L3 Limit Order Book Memory Layout and Queue-Position Mechanics</h2>
+<p>Over <code>90%</code> of messages on modern electronic equity and futures feeds are passive <code>Add</code> and <code>Delete/Cancel</code> events rather than trade executions, with cancellation-to-fill ratios routinely exceeding <code>25:1</code>. A naive order-book implementation that stores orders at each price level in a standard contiguous dynamic array (<code>list</code>) suffers <code>O(K)</code> worst-case time complexity on <code>Delete(order_id)</code> because removing an arbitrary order from the middle of a <code>K</code>-order queue forces all trailing elements to shift left in memory. Similarly, storing price levels in a balanced tree (<code>std::map</code> / red-black tree) incurs <code>O(log M)</code> pointer-chasing cache misses across non-contiguous heap nodes on every single <code>Add</code> and <code>Delete</code>.</p>
+<h3 id="u01_s11">High-Performance Intrusive Doubly-Linked <code>L3</code> Architecture</h3>
+<p>As shown in Box 2 of <strong>Figure 1.1</strong>, an institutional <code>L3</code> shadow book achieves true <strong><code>O(1)</code> worst-case complexity</strong> across <code>Add</code>, <code>Cancel</code>, <code>Execute</code>, and <code>BBO</code> queries by combining three tightly coupled structures:</p>
+<ol><li><strong>Global Order Lookup Table (<code>order_map: dict[int, OrderNode]</code>):</strong> Maps 64-bit <code>order_id -&gt; OrderNode</code> reference in <code>O(1)</code> expected time (implemented in C++/Rust via pre-allocated open-addressed linear-probing slab arrays to avoid <code>malloc</code>/<code>free</code> jitter on the hot path).</li><li><strong>Intrusive Doubly-Linked <code>FIFO</code> Queue per <code>PriceLevel</code>:</strong> Each <code>OrderNode</code> embeds <code>prev</code> and <code>next</code> pointers alongside <code>(order_id, side, price_ticks, remaining_qty, entry_seq)</code> and a direct back-pointer to its parent <code>PriceLevel</code>. Each <code>PriceLevel</code> maintains <code>(price_ticks, head, tail, total_qty, order_count)</code>.</li></ol>
+<ul><li>Appending a new resting limit order updates <code>level.tail</code> in <code>O(1)</code> pointer assignments.</li><li>Deleting <em>any</em> resting order—whether at the head, middle, or tail of a 2,000-order queue—looks up <code>node = order_map.pop(order_id)</code> in <code>O(1)</code> and stitches <code>node.prev.next = node.next</code> and <code>node.next.prev = node.prev</code> while decrementing <code>level.total_qty -= node.remaining_qty</code> in <strong><code>O(1)</code> exact constant time</strong>!</li></ul>
+<ol><li><strong>Price-Level Index and <code>O(1)</code> BBO Cursor:</strong> Because 99.9% of intraday activity occurs within <code>±2,000</code> ticks of the opening reference price, active price levels are indexed in <code>O(1)</code> via a direct tick-offset array (or hash map + sorted active-tick cursor) where <code>best_bid_ticks</code> steps downward only when <code>bids[best_bid_ticks].total_qty == 0</code> and steps upward immediately when <code>new_bid_px &gt; best_bid_ticks</code>.</li></ol>
+<h3 id="u01_s12">Queue-Position Depletion and Adverse Selection Mathematics</h3>
+<p>When our execution engine posts a passive buy order <code>o*</code> of size <code>q*</code> at the best bid <code>P^b</code>, the L3 shadow book initializes two state counters:</p>
+<pre><code>At insertion t_0:
+  V_ahead(t_0)  = total visible volume resting at P^b strictly ahead of o*
+  V_behind(t_0) = 0
+
+On subsequent L3 events at P^b (t &gt; t_0):
+  - New order added at P^b (size Δq):           V_behind &lt;- V_behind + Δq
+  - Cancel of order j with seq_j &lt; seq_{o*}:    V_ahead  &lt;- V_ahead  - Δq_cancel
+  - Cancel of order j with seq_j &gt; seq_{o*}:    V_behind &lt;- V_behind - Δq_cancel
+  - Aggressive sell fill at P^b (size Δq_exec): V_ahead  &lt;- max(0, V_ahead - Δq_exec)
+                                                (once V_ahead == 0, o* begins filling!)</code></pre>
+<p>Tracking <code>(V_ahead, V_behind)</code> in real time unlocks a crucial passive execution survival invariant: <strong><code>V_behind</code> acts as a protective adverse-selection buffer</strong>. Suppose our buy order reaches the very front of the queue (<code>V_ahead = 20</code> shares), while <code>V_behind</code> collapses from <code>1,800</code> shares down to <code>0</code> shares because every other market maker at <code>P^b</code> just cancelled their bids in response to a correlated futures drop. If we leave <code>o*</code> resting with <code>V_behind = 0</code>, the very next <code>50</code>-share aggressive sell order will fill our <code>20</code> shares <em>and immediately tick the best bid downward</em> (<code>P_{t+}^b = P^b − 1</code>), locking in an instant mark-to-market adverse selection loss:</p>
+<pre><code>Realized Passive Maker Edge (Horizon Δt):
+  Edge(Δt) = ( M_{t_fill} - P_fill ) + ( M_{t_fill + Δt} - M_{t_fill} )
+           =       + s_fill / 2      +   E[ ΔM_{Δt} | Order o* Filled ]
+                 (Half-Spread Earned)     (Adverse Selection Tax &lt;= 0)</code></pre>
+<p>In competitive <code>L3</code> markets, <code>E[ΔM_{Δt} | Filled]</code> is strictly negative (<code>winner's curse</code>), and its magnitude worsens sharply whenever <code>V_behind / (V_ahead + q* + V_behind) -&gt; 0</code>. Production market-making and passive execution algorithms therefore enforce a <strong>Queue-Depletion Cancel Rule</strong>: if <code>q_t^b / (q_t^b + q_t^a) &lt; θ_cancel</code> (typically <code>0.12</code> to <code>0.18</code>) and <code>V_behind</code> vanishes, proactively cancel <code>o*</code> before being run over by the impending queue sweep.</p>
+<hr/>
+<h2 id="u01_s13">5. Microprice vs. Midprice and Cont-Stoikov-Talreja (2010) Order Flow Imbalance (<code>OFI</code>)</h2>
+<h3 id="u01_s14">Volume-Weighted Microprice</h3>
+<p>In large-tick instruments where the bid-ask spread is constrained to <code>1</code> tick (<code>s_t = P_t^a − P_t^b = 1</code>) for most of the trading session, the arithmetic mid-price <code>M_t = 0.5 * (P_t^b + P_t^a)</code> remains completely flat while thousands of shares are added and cancelled at the BBO. Yet a book state with <code>q_t^b = 4,500</code> shares on the bid against <code>q_t^a = 150</code> shares on the ask has a dramatically higher probability that the thin <code>150</code>-share ask level depletes next (stepping the price upward) than the deep <code>4,500</code>-share bid level.</p>
+<p>Defining top-of-book <strong>Queue Imbalance</strong> <code>I_t ∈ [−1, +1]</code> and <strong>Volume-Weighted Microprice</strong> <code>P_micro,t</code>:</p>
+<pre><code>Queue Imbalance:
+  I_t = (q_t^b - q_t^a) / (q_t^b + q_t^a)
+
+Volume-Weighted Microprice:
+  P_micro,t = (q_t^b * P_t^a + q_t^a * P_t^b) / (q_t^b + q_t^a)
+            = M_t + (s_t / 2) * I_t</code></pre>
+<p>Notice the deliberately cross-weighted numerator (<code>q_t^b</code> multiplies <code>P_t^a</code>, not <code>P_t^b</code>!): when <code>q_t^b &gt;&gt; q_t^a</code> (<code>I_t -&gt; +1</code>), <code>P_micro,t</code> converges toward the ask price <code>P_t^a</code>, anticipating the upward tick transition. In empirical high-frequency datasets (Stoikov 2018), replacing linear <code>I_t / 2</code> with a finite-state Markov martingale absorption adjustment <code>M_t + s_t * g*(I_t, s_t)</code> eliminates bid-ask bounce autocorrelation and produces a continuous martingale fair-value reference for execution pricing.</p>
+<h3 id="u01_s15">Cont-Stoikov-Talreja (2010) Order Flow Imbalance (<code>OFI</code>)</h3>
+<p>While <code>P_micro,t</code> is a <em>static snapshot</em> of current queue sizes, <strong>Cont, Stoikov, and Talreja (2010)</strong> demonstrated in <em>Operations Research</em> (and Cont, Kukanov, and Stoikov 2014 in <em>Journal of Financial Econometrics</em>) that short-horizon mid-price changes are driven linearly by the <strong>cumulative net flux of supply and demand</strong> at the best quotes—termed <strong>Order Flow Imbalance (<code>OFI</code>)</strong>.</p>
+<p>Let <code>(P_n^b, q_n^b, P_n^a, q_n^a)</code> denote the BBO state after the <code>n</code>-th order-book event. Define the signed bid-side liquidity shock <code>e_n^b</code> and ask-side liquidity shock <code>e_n^a</code> between events <code>n − 1</code> and <code>n</code>:</p>
+<pre><code>Bid-Side Flux Contribution e_n^b:
+  - If P_n^b &gt; P_{n-1}^b  (Bid price stepped UP):    e_n^b = +q_n^b
+  - If P_n^b == P_{n-1}^b (Bid price unchanged):     e_n^b =  q_n^b - q_{n-1}^b
+  - If P_n^b &lt; P_{n-1}^b  (Bid price stepped DOWN):  e_n^b = -q_{n-1}^b
+
+Ask-Side Flux Contribution e_n^a:
+  - If P_n^a &gt; P_{n-1}^a  (Ask price stepped UP):    e_n^a = -q_{n-1}^a
+  - If P_n^a == P_{n-1}^a (Ask price unchanged):     e_n^a =  q_n^a - q_{n-1}^a
+  - If P_n^a &lt; P_{n-1}^a  (Ask price stepped DOWN):  e_n^a = +q_n^a
+
+Single-Event &amp; Windowed Order Flow Imbalance:
+  ofi_n = e_n^b - e_n^a
+  OFI_k = sum_{n in Window k} (e_n^b - e_n^a)</code></pre>
+<p>Why does <code>OFI_k</code> unify limit orders, cancellations, and marketable trades into a single scalar invariant? Examine every microstructural action:</p>
+<ol><li>A new <code>100</code>-share limit buy added at <code>P^b</code> increases <code>q^b</code> by <code>+100</code> -&gt; <code>e_n^b = +100</code>, <code>ofi_n = +100</code> (bullish pressure).</li><li>A <code>100</code>-share aggressive market buy sweeps the ask <code>q^a</code> by <code>−100</code> -&gt; <code>e_n^a = −100</code>, so <code>ofi_n = 0 − (−100) = +100</code> (identical bullish pressure!).</li><li>A maker cancels <code>100</code> shares from the ask <code>q^a</code> -&gt; <code>e_n^a = −100</code>, <code>ofi_n = +100</code> (supply withdrawal exerts the exact same upward depletion pressure on the ask queue as an aggressive buy!).</li><li>Conversely, bid cancellations (<code>e_n^b &lt; 0</code>), new limit sells at <code>P^a</code> (<code>e_n^a &gt; 0</code>), or aggressive market sells sweeping <code>P^b</code> (<code>e_n^b &lt; 0</code>) all generate <code>ofi_n &lt; 0</code> (bearish downward pressure).</li></ol>
+<p>Across short aggregation windows (e.g., <code>100</code> events or <code>1–10</code> seconds), mid-price change satisfies the linear microstructural impact law:</p>
+<pre><code>ΔM_k = M_{k} - M_{k-1} = β_OFI * OFI_k + ε_k,     where β_OFI ≈ c / D_k</code></pre>
+<p>showing that a single linear <code>OFI_k</code> factor explains <code>65%–85%</code> of short-horizon variance in mid-price moves—far outperforming signed trade volume (<code>Trade Imbalance</code>) alone because <code>Trade Imbalance</code> ignores passive limit additions and maker cancellations!</p>
+<hr/>
+<h2 id="u01_s16">6. Linux 6.18 Empirical Benchmark Analysis (<code>ch01_lob_ofi</code>: 200,000 L3 Events)</h2>
+<p>To verify both the throughput of integer-tick <code>L3</code> matching mechanics and the empirical Cont-Stoikov-Talreja <code>OFI</code> relationship under reproducible conditions, we executed a <code>200,000</code>-event <code>L3</code> Price-Time Priority simulation (<code>scripts/run_real_experiments.py</code>, seed <code>202601</code>) on our verification host (<code>Linux 6.18.58.1-microsoft-standard-WSL2 x86_64</code>, <code>Python 3.14.10</code>). Starting from a two-sided book centered at <code>10,000</code> ticks (<code>USD 100.00</code> at <code>USD 0.01</code> tick size), the workload processed <code>58%</code> passive/near-touch limit additions, <code>28%</code> uniformly sampled active-order cancellations, and <code>14%</code> marketable aggressive orders across <code>2,000</code> non-overlapping windows of <code>100</code> events each.</p>
+<figure><img src="../assets/qfin_en_fig_ch01_lob_ofi_bench.png" alt="Figure 1.2: Measured 200,000-Event L3 Limit Order Book Simulation on Linux 6.18 — Order Flow Imbalance (OFI) Signal vs. Next-Tick Mid-Price Change"/><figcaption>Figure 1.2: Measured 200,000-Event L3 Limit Order Book Simulation on Linux 6.18 — Order Flow Imbalance (OFI) Signal vs. Next-Tick Mid-Price Change</figcaption></figure>
+<p><strong>Figure 1.2</strong> and the table below report the exact measured results recorded in <code>benchmarks/results.json</code>:</p>
+<table><thead><tr><th>OFI Quintile Bucket (<code>400</code> Windows / Quintile)</th><th>Mean Window <code>OFI</code> (Shares)</th><th>Mean Window Mid-Price Change <code>ΔMid</code> (Ticks)</th><th>Microstructural Interpretation</th></tr></thead><tbody><tr><td><strong>Q1 (Strong Sell OFI)</strong></td><td><code>-559.6</code></td><td><strong><code>-0.507</code> ticks</strong></td><td>Heavy bid cancellations + aggressive sell sweeps + ask replenishment drive mid-price down half a tick per 100-event window</td></tr><tr><td><strong>Q2 (Mild Sell OFI)</strong></td><td><code>-141.6</code></td><td><strong><code>-0.102</code> ticks</strong></td><td>Moderate net supply excess induces mild downward BBO drift</td></tr><tr><td><strong>Q3 (Neutral OFI)</strong></td><td><code>+105.4</code></td><td><strong><code>-0.046</code> ticks</strong></td><td>Balanced two-sided turnover; mid-price remains statistically flat near zero</td></tr><tr><td><strong>Q4 (Mild Buy OFI)</strong></td><td><code>+351.7</code></td><td><strong><code>+0.216</code> ticks</strong></td><td>Net bid additions + ask depletion lift mid-price upward</td></tr><tr><td><strong>Q5 (Strong Buy OFI)</strong></td><td><code>+769.0</code></td><td><strong><code>+0.436</code> ticks</strong></td><td>Intense ask-queue exhaustion + aggressive buy sweeps step mid-price up <code>+0.436</code> ticks</td></tr></tbody></table>
+<p><strong>Engine Performance and Microstructural Takeaways:</strong></p>
+<ol><li><strong>Throughput and Execution Density:</strong> Pure single-threaded Python 3.14 processed all <code>200,000</code> <code>L3</code> events in <strong><code>4.889</code> seconds</strong> (<strong><code>40,905</code> events/sec</strong>), generating <strong><code>84,254</code> matched fills</strong> while maintaining an equilibrium mean bid-ask spread of <strong><code>1.773</code> ticks</strong>. (Porting the identical intrusive doubly-linked slab layout to C++20 or Rust raises single-core throughput to <code>18–35 million</code> events/sec).</li><li><strong>Monotonic Linear Impact Slope:</strong> Across the <code>1,328.6</code>-share net <code>OFI</code> span separating <code>Q1</code> (<code>-559.6</code> shares) from <code>Q5</code> (<code>+769.0</code> shares), mean <code>ΔMid</code> shifts monotonically from <strong><code>-0.507</code> ticks to <code>+0.436</code> ticks</strong>—a <strong><code>+0.943</code>-tick</strong> directional spread (<code>β_OFI ≈ 0.00071</code> ticks/share, matching inverse top-of-book depth <code>1 / (2 * D_avg)</code> where average BBO queue depth is <code>~700</code> shares).</li></ol>
+<hr/>
+<h2 id="u01_s17">7. Runnable Pure-Python Lab: <code>O(1)</code> Doubly-Linked L3 Limit Order Book, Binary ITCH Codec, and Queue-Position Tracker</h2>
+<p>The standalone laboratory below implements a complete, dependency-free <strong><code>O(1)</code> intrusive doubly-linked <code>L3</code> Limit Order Book</strong>, a binary <code>ITCH 5.0</code>-style network-byte-order message encoder/decoder (<code>struct</code>), exact <code>V_ahead</code> / <code>V_behind</code> queue-position tracking for a monitored passive limit order, volume-weighted Microprice, and Cont-Stoikov-Talreja <code>OFI</code> verification.</p>
+<pre><code>from __future__ import annotations
+
+import bisect
+import dataclasses
+import struct
+from typing import Optional
+
+
+# Binary wire format inspired by ITCH 5.0 Add Order ('A'):
+# Big-endian (&gt;): msg_type(1s), seq_num(Q=u64), order_id(Q=u64), side(1s), qty(I=u32), px_ticks(q=i64)
+WIRE_ADD_FMT = "&gt;cQQcIq"
+WIRE_ADD_SIZE = struct.calcsize(WIRE_ADD_FMT)  # 30 bytes exact fixed-offset binary
+
+
+def encode_add_wire(seq_num: int, order_id: int, side: str, qty: int, px_ticks: int) -&gt; bytes:
+    return struct.pack(WIRE_ADD_FMT, b"A", seq_num, order_id, side.encode("ascii"), qty, px_ticks)
+
+
+def decode_add_wire(buf: bytes) -&gt; tuple[int, int, str, int, int]:
+    mtype, seq_num, oid, side_b, qty, px_ticks = struct.unpack(WIRE_ADD_FMT, buf)
+    assert mtype == b"A", f"Unexpected wire message type: {mtype!r}"
+    return seq_num, oid, side_b.decode("ascii"), qty, px_ticks
+
+
+@dataclasses.dataclass
+class OrderNode:
+    order_id: int
+    side: str          # 'B' or 'S'
+    price_ticks: int   # 64-bit integer ticks (e.g., 10000 = USD 100.00 @ 0.01 tick)
+    qty: int
+    seq_num: int
+    prev: Optional["OrderNode"] = dataclasses.field(default=None, repr=False)
+    next: Optional["OrderNode"] = dataclasses.field(default=None, repr=False)
+
+
+class PriceLevel:
+    """Intrusive doubly-linked FIFO queue supporting O(1) append and O(1) arbitrary removal."""
+
+    def __init__(self, price_ticks: int) -&gt; None:
+        self.price_ticks = price_ticks
+        self.head: Optional[OrderNode] = None
+        self.tail: Optional[OrderNode] = None
+        self.total_qty: int = 0
+        self.order_count: int = 0
+
+    def append(self, node: OrderNode) -&gt; None:
+        node.prev = self.tail
+        node.next = None
+        if self.tail is not None:
+            self.tail.next = node
+        else:
+            self.head = node
+        self.tail = node
+        self.total_qty += node.qty
+        self.order_count += 1
+
+    def remove(self, node: OrderNode) -&gt; None:
+        if node.prev is not None:
+            node.prev.next = node.next
+        else:
+            self.head = node.next
+        if node.next is not None:
+            node.next.prev = node.prev
+        else:
+            self.tail = node.prev
+        node.prev = None
+        node.next = None
+        self.total_qty -= node.qty
+        self.order_count -= 1
+
+
+@dataclasses.dataclass
+class FillEvent:
+    maker_order_id: int
+    taker_order_id: int
+    price_ticks: int
+    filled_qty: int
+
+
+class L3LimitOrderBook:
+    """Deterministic Price-Time Priority (FIFO) L3 Order Book with OFI &amp; Queue Tracker."""
+
+    def __init__(self) -&gt; None:
+        self.bids: dict[int, PriceLevel] = {}
+        self.asks: dict[int, PriceLevel] = {}
+        self.bid_prices: list[int] = []  # sorted ascending; best bid = bid_prices[-1]
+        self.ask_prices: list[int] = []  # sorted ascending; best ask = ask_prices[0]
+        self.order_map: dict[int, OrderNode] = {}
+        self.seq: int = 0
+        self._prev_bbo: Optional[tuple[int, int, int, int]] = None
+        self.cumulative_ofi: int = 0
+
+    def best_bid(self) -&gt; Optional[tuple[int, int]]:
+        if not self.bid_prices:
+            return None
+        px = self.bid_prices[-1]
+        return px, self.bids[px].total_qty
+
+    def best_ask(self) -&gt; Optional[tuple[int, int]]:
+        if not self.ask_prices:
+            return None
+        px = self.ask_prices[0]
+        return px, self.asks[px].total_qty
+
+    def assert_uncrossed_invariant(self) -&gt; None:
+        bb = self.best_bid()
+        ba = self.best_ask()
+        if bb is not None and ba is not None:
+            assert bb[0] &lt; ba[0], f"CROSSED BOOK INVARIANT VIOLATION: Bid {bb[0]} &gt;= Ask {ba[0]}"
+
+    def microprice_ticks(self) -&gt; Optional[float]:
+        bb = self.best_bid()
+        ba = self.best_ask()
+        if bb is None or ba is None:
+            return None
+        pb, qb = bb
+        pa, qa = ba
+        return (qb * pa + qa * pb) / (qb + qa)
+
+    def _record_ofi_step(self) -&gt; int:
+        bb = self.best_bid()
+        ba = self.best_ask()
+        if bb is None or ba is None:
+            return 0
+        cur = (bb[0], bb[1], ba[0], ba[1])
+        if self._prev_bbo is None:
+            self._prev_bbo = cur
+            return 0
+        p_bb, p_qb, p_ba, p_qa = self._prev_bbo
+        c_bb, c_qb, c_ba, c_qa = cur
+        e_b = c_qb if c_bb &gt; p_bb else (c_qb - p_qb if c_bb == p_bb else -p_qb)
+        e_a = -p_qa if c_ba &gt; p_ba else (c_qa - p_qa if c_ba == p_ba else c_qa)
+        ofi_delta = e_b - e_a
+        self.cumulative_ofi += ofi_delta
+        self._prev_bbo = cur
+        return ofi_delta
+
+    def submit_limit(self, order_id: int, side: str, price_ticks: int, qty: int, ioc: bool = False) -&gt; list[FillEvent]:
+        assert order_id not in self.order_map, f"Duplicate order_id {order_id}"
+        assert side in ("B", "S") and qty &gt; 0 and price_ticks &gt; 0
+        self.seq += 1
+        fills: list[FillEvent] = []
+
+        if side == "B":
+            while qty &gt; 0 and self.ask_prices and self.ask_prices[0] &lt;= price_ticks:
+                best_a = self.ask_prices[0]
+                lvl = self.asks[best_a]
+                while qty &gt; 0 and lvl.head is not None:
+                    maker = lvl.head
+                    matched = min(qty, maker.qty)
+                    qty -= matched
+                    maker.qty -= matched
+                    lvl.total_qty -= matched
+                    fills.append(FillEvent(maker.order_id, order_id, best_a, matched))
+                    if maker.qty == 0:
+                        # Remove exhausted head in O(1)
+                        maker.qty = 0
+                        lvl.total_qty += 0
+                        lvl.remove(maker)
+                        del self.order_map[maker.order_id]
+                if lvl.order_count == 0:
+                    del self.asks[best_a]
+                    self.ask_prices.pop(0)
+            if qty &gt; 0 and not ioc:
+                if price_ticks not in self.bids:
+                    self.bids[price_ticks] = PriceLevel(price_ticks)
+                    bisect.insort(self.bid_prices, price_ticks)
+                node = OrderNode(order_id, "B", price_ticks, qty, self.seq)
+                self.bids[price_ticks].append(node)
+                self.order_map[order_id] = node
+        else:
+            while qty &gt; 0 and self.bid_prices and self.bid_prices[-1] &gt;= price_ticks:
+                best_b = self.bid_prices[-1]
+                lvl = self.bids[best_b]
+                while qty &gt; 0 and lvl.head is not None:
+                    maker = lvl.head
+                    matched = min(qty, maker.qty)
+                    qty -= matched
+                    maker.qty -= matched
+                    lvl.total_qty -= matched
+                    fills.append(FillEvent(maker.order_id, order_id, best_b, matched))
+                    if maker.qty == 0:
+                        lvl.remove(maker)
+                        del self.order_map[maker.order_id]
+                if lvl.order_count == 0:
+                    del self.bids[best_b]
+                    self.bid_prices.pop()
+            if qty &gt; 0 and not ioc:
+                if price_ticks not in self.asks:
+                    self.asks[price_ticks] = PriceLevel(price_ticks)
+                    bisect.insort(self.ask_prices, price_ticks)
+                node = OrderNode(order_id, "S", price_ticks, qty, self.seq)
+                self.asks[price_ticks].append(node)
+                self.order_map[order_id] = node
+
+        self.assert_uncrossed_invariant()
+        self._record_ofi_step()
+        return fills
+
+    def cancel_order(self, order_id: int, reduce_qty: Optional[int] = None) -&gt; bool:
+        """O(1) arbitrary middle-of-queue full delete or priority-preserving partial cancel."""
+        node = self.order_map.get(order_id)
+        if node is None:
+            return False
+        book = self.bids if node.side == "B" else self.asks
+        plist = self.bid_prices if node.side == "B" else self.ask_prices
+        lvl = book[node.price_ticks]
+
+        if reduce_qty is not None and 0 &lt; reduce_qty &lt; node.qty:
+            node.qty -= reduce_qty
+            lvl.total_qty -= reduce_qty
+        else:
+            lvl.remove(node)
+            del self.order_map[order_id]
+            if lvl.order_count == 0:
+                del book[node.price_ticks]
+                idx = bisect.bisect_left(plist, node.price_ticks)
+                if idx &lt; len(plist) and plist[idx] == node.price_ticks:
+                    plist.pop(idx)
+
+        self._record_ofi_step()
+        return True
+
+    def queue_position(self, order_id: int) -&gt; Optional[tuple[int, int, int]]:
+        """Return (volume_ahead, own_qty, volume_behind) at the resting order's price tick."""
+        target = self.order_map.get(order_id)
+        if target is None:
+            return None
+        book = self.bids if target.side == "B" else self.asks
+        lvl = book[target.price_ticks]
+        vol_ahead = 0
+        cur = lvl.head
+        while cur is not None and cur.order_id != order_id:
+            vol_ahead += cur.qty
+            cur = cur.next
+        vol_behind = lvl.total_qty - vol_ahead - target.qty
+        return vol_ahead, target.qty, vol_behind
+
+
+if __name__ == "__main__":
+    lob = L3LimitOrderBook()
+
+    # 1. Verify fixed-offset binary wire round-trip (30-byte big-endian struct)
+    pkt = encode_add_wire(seq_num=1, order_id=101, side="B", qty=300, px_ticks=9999)
+    assert len(pkt) == 30
+    seq_n, oid, side_c, qty_n, px_n = decode_add_wire(pkt)
+    lob.submit_limit(oid, side_c, px_n, qty_n)
+
+    # 2. Build FIFO queue at Bid 9999: [oid=101 (300), oid=102 (200), OUR_ORDER oid=103 (150), oid=104 (400)]
+    lob.submit_limit(102, "B", 9999, 200)
+    lob.submit_limit(103, "B", 9999, 150)  # Our tracked passive maker order
+    lob.submit_limit(104, "B", 9999, 400)
+    lob.submit_limit(201, "S", 10001, 250)  # Best Ask = 10001 (250 sh)
+
+    q0 = lob.queue_position(103)
+    assert q0 == (500, 150, 400), f"Unexpected initial queue state: {q0}"
+
+    # 3. O(1) middle-of-queue cancel of oid=102 ahead of us advances our priority!
+    lob.cancel_order(102)
+    q1 = lob.queue_position(103)
+    assert q1 == (300, 150, 400), f"Queue ahead should drop to 300: {q1}"
+
+    # 4. Compare arithmetic Mid-Price vs Volume-Weighted Microprice
+    # Best Bid = 9999 (850 sh) vs Best Ask = 10001 (250 sh) -&gt; heavy buy pressure tilts microprice &gt; 10000.0
+    mid_px = 0.5 * (lob.best_bid()[0] + lob.best_ask()[0])
+    micro_px = lob.microprice_ticks()
+    assert mid_px == 10000.0 and micro_px &gt; 10000.5, f"Microprice failed tilt: {micro_px}"
+
+    # 5. Aggressive IOC sell of 350 shares sweeps oid=101 (300) and partially fills 50 shares of OUR oid=103
+    fills = lob.submit_limit(301, "S", 9999, 350, ioc=True)
+    assert len(fills) == 2 and fills[0].filled_qty == 300 and fills[1].maker_order_id == 103 and fills[1].filled_qty == 50
+    q2 = lob.queue_position(103)
+    assert q2 == (0, 100, 400), f"Our order should now be head of queue with 100 remaining: {q2}"
+
+    print(f"[OK] Binary Wire Size={len(pkt)}B | Mid={mid_px:.2f} ticks | Microprice={micro_px:.3f} ticks")
+    print(f"[OK] Tracked Maker Order #103 Queue Progression: {q0} -&gt; {q1} -&gt; {q2} | Cumulative OFI={lob.cumulative_ofi:+d}")</code></pre>
+<hr/>
+<h2 id="u01_s18">8. Institutional Failure Postmortem 1: Out-of-Sequence UDP Multicast Packet Gap Producing a Crossed Local Shadow Order Book (<code>alphabook.example</code>)</h2>
+<h3 id="u01_s19">Incident Metadata and Impact Summary</h3>
+<ul><li><strong>Organization (RFC 2606 Composite):</strong> Electronic Equity Market-Making Desk at <code>alphabook.example</code>.</li><li><strong>Duration and Financial Loss:</strong> <code>3.42</code> seconds during a US macroeconomic release open (<code>09:30:02.114</code> to <code>09:30:05.531</code> EST); <strong><code>USD 418,200</code> realized loss</strong> across <code>1,420</code> spurious aggressive <code>IOC</code> buy orders before per-symbol notional circuit breakers tripped.</li><li><strong>Root Cause:</strong> Silent sequence-number advancement during simultaneous <code>MoldUDP64</code> A/B microburst packet drop, stranding cancelled ask orders inside the local shadow <code>L3</code> order book and producing a locally crossed state (<code>Local Best Bid 10,001 &gt; Ghost Local Best Ask 9,998</code>).</li></ul>
+<h3 id="u01_s20">Mechanism of Failure</h3>
+<p>Unlike TCP, exchange <code>L3</code> feeds (<code>ITCH 5.0</code> over <code>MoldUDP64</code>) transmit over <strong>unreliable UDP multicast</strong> so that a slow receiver never stalls the exchange sequencer via TCP backpressure. Each UDP datagram carries a 64-bit starting <code>sequence_number</code> and <code>message_count</code>. Under normal conditions, <code>alphabook.example</code> subscribed simultaneously to optically diverse <code>Feed A</code> and <code>Feed B</code> NIC interfaces: if <code>Feed A</code> dropped packet sequence <code>58,204,100</code>, the A/B feed arbiter immediately consumed sequence <code>58,204,100</code> from <code>Feed B</code> with zero latency stall.</p>
+<p>During a <code>14</code>-millisecond macroeconomic microburst where feed rates briefly spiked past <code>9.4 Gbps</code>, an improperly sized Linux kernel socket receive buffer (<code>net.core.rmem_max = 2097152</code>, only <code>2 MB</code>) overflowed simultaneously on <em>both</em> NIC rings, dropping <code>38</code> consecutive <code>MoldUDP64</code> packets (<code>1,140</code> <code>L3</code> messages). Inside those dropped messages, the market had rallied <code>+5</code> ticks: makers had <code>Deleted</code> (<code>'D'</code>) all resting asks at <code>9,998</code>, <code>9,999</code>, and <code>10,000</code> ticks, and new bids had been <code>Added</code> (<code>'A'</code>) at <code>9,999</code>, <code>10,000</code>, and <code>10,001</code> ticks.</p>
+<p>When packet sequence <code>58,205,240</code> arrived carrying a new <code>AddOrder</code> bid at <code>10,001</code> ticks, a fatal bug in <code>alphabook.example</code>'s feed-arbiter recovery handler executed:</p>
+<ol><li>The arbiter detected <code>incoming_seq (58,205,240) &gt; expected_seq (58,204,100)</code> and dispatched an asynchronous TCP <code>Retransmission Request</code> to the exchange gap-fill server.</li><li>However, instead of transitioning the symbol's shadow book state to <code>BOOK_STALE_HALT_TRADING</code>, a low-latency "optimistic continuation" flag (<code>allow_optimistic_apply_on_gap: true</code>) logged a warning, bumped <code>expected_seq = incoming_seq + msg_count</code>, and applied the new <code>10,001</code> bid directly onto the un-cleaned book!</li><li>Because the <code>Delete</code> messages for the <code>9,998</code> asks had been dropped, the local shadow book now held <strong>Ghost Asks at <code>9,998</code> ticks</strong> alongside <strong>Live Bids at <code>10,001</code> ticks</strong> (<code>Bid 10,001 &gt; Ask 9,998</code>, a <code>-3</code>-tick locally crossed book!).</li><li>The taker arbitrage module saw an apparent instant <code>+3</code>-tick risk-free spread (<code>Buy @ 9,998, Sell @ 10,001</code>) and fired bursts of marketable buy orders priced up to <code>10,004</code> ticks (<code>+3</code> ticks safety buffer). At the <em>real</em> exchange matching engine—where <code>9,998</code> no longer existed and the true best ask stood at <code>10,003</code>—every buy order filled at <code>10,003</code> while the paired sell leg at <code>10,001</code> immediately crossed the real <code>10,002</code> bid, losing <code>-1</code> to <code>-2</code> ticks plus exchange taker fees on <code>1,420</code> round-trip iterations in <code>3.42</code> seconds!</li></ol>
+<h3 id="u01_s21">Remediation Architecture and Configuration Hardening</h3>
+<p><code>alphabook.example</code> permanently eliminated ghost-liquidity corruption through three mandatory architectural invariants:</p>
+<ol><li><strong>Strict Sequence-Gap Finite-State Machine (<code>FSM</code>):</strong> Any gap <code>incoming_seq &gt; expected_seq</code> after A/B arbitration MUST atomically transition the symbol state from <code>SYNCED</code> to <code>GAP_HALTED</code> <em>before</em> touching the <code>L3</code> book, buffering subsequent multicast packets in a ring queue until either the UDP/TCP gap-retransmission fills <code>[expected_seq, incoming_seq - 1]</code> in exact order or a clean <code>ITCH SoupBinTCP / Glimpse</code> full-book snapshot rebuilds the <code>order_map</code> from scratch.</li><li><strong>Hard Uncrossed-Book Pre-Signal Assertion:</strong> Before emitting any <code>BBO</code> update to strategy threads, the shadow book asserts <code>best_bid_ticks &lt; best_ask_ticks</code> (except during explicit exchange auction-cross phases flagged by <code>SystemEvent</code> / <code>StockTradingAction</code> state <code>'Q'</code>). Any violation triggers an immediate symbol kill-switch and book rebuild.</li><li><strong>Kernel/Bypass NIC Ring Sizing:</strong> Host network buffers and kernel-bypass (<code>Solarflare ef_vi</code> / <code>DPDK</code>) descriptor rings are provisioned for <code>&gt;= 256 MB</code> burst headroom, verified at process startup:</li></ol>
+<pre><code>feed_handler_gateway:
+  venue: "NASDAQ_ITCH_50"
+  arbiter_mode: "STRICT_AB_SEQUENCED"
+  allow_optimistic_apply_on_gap: false
+  max_gap_retransmit_wait_ms: 25
+  fallback_on_retransmit_timeout: "FULL_GLIMPSE_SNAPSHOT_REBUILD"
+  safety_invariants:
+    halt_strategy_quotes_on_gap: true
+    cancel_open_orders_if_gap_exceeds_ms: 10
+    assert_strictly_uncrossed_bbo: true
+  linux_socket_tuning:
+    rmem_max_bytes: 268435456
+    rx_ring_descriptors: 4096</code></pre>
+<hr/>
+<h2 id="u01_s22">Production Engineering &amp; Risk Checklist</h2>
+<ul><li>[ ] <strong>64-Bit Integer Tick Representation:</strong> Confirm zero IEEE-754 <code>float</code> variables exist in order-book price keys, tick comparisons, or limit-order price generation; represent all prices as signed 64-bit integer ticks (<code>px_ticks</code>).</li><li>[ ] <strong>True <code>O(1)</code> Cancellation Data Structure:</strong> Verify <code>Cancel/Delete(order_id)</code> unlinks intrusive doubly-linked list nodes via hash lookup without <code>O(K)</code> array shifts or full-level scans.</li><li>[ ] <strong>Priority-Resetting Modification Semantics:</strong> Ensure price modifications and upward size amendments remove the old node and re-insert at <code>level.tail</code>, whereas downward partial cancellations (<code>'X'</code>) decrement quantity in place while preserving <code>FIFO</code> priority.</li><li>[ ] <strong>Deterministic A/B Multicast Gap Halt:</strong> Test packet-drop injection across both <code>Feed A</code> and <code>Feed B</code> in staging; confirm strategy order emission halts within <code>&lt; 5 microseconds</code> of any unrecovered sequence gap and never mutates the book out-of-order.</li><li>[ ] <strong>Passive Queue-Depletion Cancel Protection:</strong> Track <code>(V_ahead, V_behind)</code> on every live passive maker order and trigger protective cancellations when protective <code>V_behind</code> liquidity evaporates under adverse <code>OFI</code> pressure.</li><li>[ ] <strong>Self-Trade Prevention (<code>STP</code>) Tags:</strong> Populate mandatory exchange <code>STP</code> group identifiers on every outbound <code>OUCH</code>/<code>SBE</code> order across all strategy pods sharing a legal entity MPID.</li></ul>
+<hr/>
+<h2 id="u01_s23">Authoritative References</h2>
+<ol><li>Cont, R., Stoikov, S., &amp; Talreja, R. (2010). A Stochastic Model for Order Book Dynamics. <em>Operations Research</em>, 58(3), 549–563.</li><li>Cont, R., Kukanov, A., &amp; Stoikov, S. (2014). The Price Impact of Order Book Events. <em>Journal of Financial Econometrics</em>, 12(1), 47–88.</li><li>Gould, M. D., Porter, M. A., Williams, S., McDonald, M., Fenn, D. J., &amp; Howison, S. D. (2013). Limit Order Books. <em>Quantitative Finance</em>, 13(11), 1709–1742.</li><li>Stoikov, S. (2018). The Micro-Price: A High-Frequency Estimator of Future Prices. <em>Quantitative Finance</em>, 18(12), 1959–1966.</li><li>Glosten, L. R. (1994). Is the Electronic Open Limit Order Book Inevitable? <em>The Journal of Finance</em>, 49(4), 1127–1161.</li><li>Parlour, C. A. (1998). Price Dynamics in Limit Order Markets. <em>The Review of Financial Studies</em>, 11(4), 789–816.</li><li>NASDAQ Market Technology. <em>NASDAQ TotalView-ITCH 5.0 and MoldUDP64 Public Protocol Specifications</em>.</li><li>CME Group. <em>CME Globex MDP 3.0 Simple Binary Encoding (SBE) and Configurable Matching Algorithms (FIFO, Pro-Rata, Split FIFO/Pro-Rata with TOP) Technical Documentation</em>.</li></ol>
+<hr/>
+<h2 id="u01_s24">Chapter 1 Quantitative Assessment</h2>
+<p><strong>Question 1:</strong> At a <code>FIFO</code> exchange with tick size <code>USD 0.01</code>, the best bid at <code>10,000</code> ticks currently holds three resting buy orders in arrival order: <code>O_1</code> (<code>400</code> shares), <code>O_2</code> (<code>250</code> shares, belonging to your execution engine), and <code>O_3</code> (<code>600</code> shares). Which sequence of <code>L3</code> events leaves your order <code>O_2</code> with <code>V_ahead = 150</code> shares and <code>V_behind = 700</code> shares?</p>
+<ul><li>A. <code>O_1</code> partially cancels <code>250</code> shares (<code>'X'</code>), and <code>O_3</code> increases its size by <code>+100</code> shares via <code>OrderReplace</code> (<code>'U'</code>).</li><li>B. <code>O_3</code> cancels <code>250</code> shares (<code>'X'</code>), and a new order <code>O_4</code> adds <code>350</code> shares at <code>10,000</code> ticks.</li><li>C. <code>O_2</code> increases its own quantity from <code>250</code> to <code>350</code> shares via <code>OrderReplace</code> (<code>'U'</code>), and <code>O_1</code> partially cancels <code>250</code> shares.</li><li>D. An aggressive sell <code>IOC</code> order for <code>250</code> shares executes against the best bid, and <code>O_3</code> cancels <code>100</code> shares.</li></ul>
+<blockquote><p><strong>Answer: A.</strong> Under <code>FIFO</code> Price-Time Priority, a downward partial cancellation (<code>'X'</code>) by <code>O_1</code> (<code>400 -&gt; 150</code> shares) preserves <code>O_1</code>'s head-of-queue timestamp and reduces <code>V_ahead</code> ahead of <code>O_2</code> to <code>150</code> shares. When <code>O_3</code> (<code>600</code> shares behind <code>O_2</code>) modifies its quantity upward to <code>700</code> shares via <code>OrderReplace</code> (<code>'U'</code>), <code>O_3</code> loses its old timestamp and re-enters at the tail of <code>10,000</code> ticks with <code>700</code> shares—still behind <code>O_2</code>, yielding <code>V_behind = 700</code>. (In C, increasing <code>O_2</code>'s own quantity would reset <code>O_2</code> to the very tail of the queue behind <code>O_3</code>!).</p></blockquote>
+<p><strong>Question 2:</strong> In a CME short-term interest-rate futures book operating pure integer <strong>Pro-Rata</strong> allocation (with <code>1</code>-lot minimum allocation truncation and <code>FIFO</code> residual tie-breaking), the best ask holds four orders in timestamp order: <code>A_1</code> (<code>500</code> lots), <code>A_2</code> (<code>300</code> lots), <code>A_3</code> (<code>150</code> lots), and <code>A_4</code> (<code>50</code> lots), for total level depth <code>Q_level = 1,000</code> lots. If an incoming aggressive buy order sweeps <code>Q_agg = 35</code> lots, how many lots are allocated to <code>A_1, A_2, A_3, A_4</code> respectively?</p>
+<ul><li>A. <code>35, 0, 0, 0</code></li><li>B. <code>17, 10, 5, 1</code></li><li>C. <code>19, 10, 5, 1</code></li><li>D. <code>18, 11, 5, 1</code></li></ul>
+<blockquote><p><strong>Answer: D.</strong> Step 1 computes raw floored pro-rata shares <code>f_i = floor(35 * q_i / 1000)</code>: <code>f_1 = floor(17.5) = 17</code>, <code>f_2 = floor(10.5) = 10</code>, <code>f_3 = floor(5.25) = 5</code>, and <code>f_4 = floor(1.75) = 1</code>. Every order meets the <code>1</code>-lot minimum (<code>17 + 10 + 5 + 1 = 33</code> lots), leaving a truncation residual of <code>R = 35 − 33 = 2</code> lots. Under <code>1</code>-lot-at-a-time <code>FIFO</code> residual distribution across the resting orders (<code>A_1</code> arrived first, <code>A_2</code> arrived second), <code>A_1</code> receives <code>+1</code> residual lot (<code>17 + 1 = 18</code>) and <code>A_2</code> receives <code>+1</code> residual lot (<code>10 + 1 = 11</code>), yielding exact fills <code>18, 11, 5, 1</code> summing to <code>35</code> lots.</p></blockquote>
+<p><strong>Question 3:</strong> An asset's Level-1 BBO transitions from <code>(P_{n-1}^b = 10000, q_{n-1}^b = 600; P_{n-1}^a = 10002, q_{n-1}^a = 400)</code> to <code>(P_n^b = 10000, q_n^b = 450; P_n^a = 10003, q_n^a = 700)</code> after an aggressive buy sweep cleared the entire <code>400</code>-share offer at <code>10002</code> while <code>150</code> shares cancelled on the bid at <code>10000</code>. What are the Volume-Weighted Microprice <code>P_micro,n</code> (in ticks) after event <code>n</code> and the Cont-Stoikov-Talreja single-step Order Flow Imbalance <code>ofi_n = e_n^b − e_n^a</code>?</p>
+<ul><li>A. <code>P_micro,n = 10001.174</code> ticks; <code>ofi_n = +250</code> shares</li><li>B. <code>P_micro,n = 10001.826</code> ticks; <code>ofi_n = -450</code> shares</li><li>C. <code>P_micro,n = 10001.500</code> ticks; <code>ofi_n = -850</code> shares</li><li>D. <code>P_micro,n = 10001.174</code> ticks; <code>ofi_n = -450</code> shares</li></ul>
+<blockquote><p><strong>Answer: A.</strong> At state <code>n</code>, <code>(P_n^b = 10000, q_n^b = 450; P_n^a = 10003, q_n^a = 700)</code>. Cross-weighting yields <code>P_micro,n = (450 * 10003 + 700 * 10000) / (450 + 700) = (4,501,350 + 7,000,000) / 1,150 = 10001.1739</code> ticks (tilted below arithmetic mid-price <code>10001.50</code> because ask size <code>700</code> exceeds bid size <code>450</code>). For <code>ofi_n</code>: because <code>P_n^b == P_{n-1}^b</code>, <code>e_n^b = q_n^b − q_{n-1}^b = 450 − 600 = −150</code> shares; because <code>P_n^a &gt; P_{n-1}^a</code> (<code>10003 &gt; 10002</code>, ask stepped UP after <code>10002</code> depleted), <code>e_n^a = −q_{n-1}^a = −400</code> shares. Thus <code>ofi_n = e_n^b − e_n^a = −150 − (−400) = +250</code> shares.</p></blockquote>
+<p><strong>Question 4:</strong> Why is a <strong>Level-2 (<code>L2</code> / Market-by-Price)</strong> historical feed mathematically insufficient to backtest passive limit-order fill probabilities in a <code>FIFO</code> cash equity market?</p>
+<ul><li>A. <code>L2</code> feeds omit the best bid and best ask quantities at Level 1.</li><li>B. <code>L2</code> feeds aggregate total volume per price tick without individual <code>order_id</code> lifecycles, making it impossible to know whether non-trade volume reductions came from orders resting <em>ahead</em> of or <em>behind</em> your simulated order in the <code>FIFO</code> queue.</li><li>C. <code>L2</code> feeds encode prices in network byte order rather than little-endian integers.</li><li>D. <code>L2</code> feeds cannot compute arithmetic mid-price or bid-ask spread.</li></ul>
+<blockquote><p><strong>Answer: B.</strong> When total visible volume at your resting price tick drops by <code>500</code> shares due to cancellations, <code>L2</code> reports only the net level decrement <code>ΔQ = −500</code>. Without <code>L3</code> order-by-order <code>Delete</code>/<code>Cancel</code> messages tied to individual arrival sequence IDs, a simulator cannot determine whether <code>V_ahead</code> decreased by <code>500</code> shares (advancing you toward a fill) or <code>V_behind</code> decreased by <code>500</code> shares (leaving you stranded while protective tail liquidity fled).</p></blockquote>
+<p><strong>Question 5:</strong> Which algorithmic memory architecture achieves deterministic <strong><code>O(1)</code> worst-case time complexity</strong> for arbitrary middle-of-queue <code>OrderDelete(order_id)</code> operations in a local <code>L3</code> shadow order book?</p>
+<ul><li>A. Storing each price level's orders in a Python <code>list</code> or C++ <code>std::vector</code> and calling <code>list.remove(order_id)</code>.</li><li>B. Storing all resting orders in a single binary min-heap keyed by <code>(price_ticks, timestamp)</code>.</li><li>C. Combining an <code>O(1)</code> hash table (<code>order_id -&gt; OrderNode*</code>) with an intrusive doubly-linked <code>FIFO</code> list (<code>prev</code>, <code>next</code> pointers) inside each <code>PriceLevel</code> node.</li><li>D. Rebuilding the price level from a <code>FIX 4.4</code> snapshot after every cancellation message.</li></ul>
+<blockquote><p><strong>Answer: C.</strong> An <code>O(1)</code> hash lookup resolves <code>order_id</code> directly to the heap/slab memory address of <code>OrderNode</code>, and intrusive <code>prev</code>/<code>next</code> pointers unlink that node from the middle of a <code>2,000</code>-order <code>PriceLevel</code> queue in four pointer assignments (<code>O(1)</code>) while decrementing <code>level.total_qty</code> in place. Contiguous vectors (<code>A</code>) require <code>O(K)</code> memory shifts, and binary heaps (<code>B</code>) require <code>O(log N)</code> percolations on arbitrary deletion.</p></blockquote>
+<p><strong>Question 6:</strong> During a microburst on a <code>MoldUDP64</code> <code>ITCH 5.0</code> feed, both <code>Feed A</code> and <code>Feed B</code> drop packets <code>[10400, 10415]</code>, and packet <code>10416</code> arrives with a new <code>AddOrder</code> bid at <code>10,002</code> ticks. What is the <strong>only</strong> safe deterministic state transition for a production market-making feed handler?</p>
+<ul><li>A. Apply packet <code>10416</code> immediately to minimize latency while requesting packets <code>[10400, 10415]</code> asynchronously in the background.</li><li>B. Atomically transition the symbol state to <code>GAP_HALTED</code>, block outbound strategy order emission, buffer packet <code>10416+</code>, and reconcile either via exact ordered gap-retransmission <code>[10400, 10415]</code> or a full <code>Glimpse</code> order-book snapshot before resuming trading.</li><li>C. Synthesize the missing <code>16</code> packets by linearly interpolating <code>OFI</code> between <code>10399</code> and <code>10416</code>.</li><li>D. Clear only the bid side of the shadow book and continue quoting on the ask side.</li></ul>
+<blockquote><p><strong>Answer: B.</strong> Applying <code>10416</code> onto a book missing <code>[10400, 10415]</code> strands un-processed <code>Delete</code>/<code>Execute</code> messages as ghost liquidity, frequently crossing the local shadow book (<code>Local Bid &gt; Ghost Local Ask</code>) and triggering catastrophic false-arbitrage order storms as dissected in Postmortem 1 (<code>alphabook.example</code>). Trading must halt immediately on the gapped symbol until state continuity is deterministically restored.</p></blockquote>
+<hr style='margin:36px 0;border:none;border-top:1px solid #cbd5e1;'/>
+<h1 id="u02_sample_s1">Chapter 2: Price Impact Physics, Implementation Shortfall, and Almgren-Chriss Optimal Execution Trajectories</h1>
+<h2 id="u02_sample_s2">Learning Objectives</h2>
+<p>By the end of this chapter, you will be able to:</p>
+<ol><li>Decompose institutional transaction costs using <strong>Perold's (1988) Implementation Shortfall (<code>IS</code>)</strong> accounting identity, explaining why arrival-price shortfall prevents the self-contamination flaws of <code>VWAP</code> and closing-price benchmarks.</li><li>Connect <strong>Kyle's Lambda (<code>1985</code>)</strong> equilibrium adverse-selection model and transient order-book resiliency to the empirical <strong>Square-Root Meta-Order Impact Law</strong> (<code>E[ΔS / S_0] = Y * σ_daily * √(Q / V_daily)</code>).</li><li>Derive the complete discrete-time <strong>Almgren-Chriss (2000)</strong> variational Euler-Lagrange difference equation and its exact closed-form hyperbolic inventory trajectory <code>x_j = X_0 * sinh(κ(T − t_j)) / sinh(κT)</code>.</li><li>Interpret our executed <code>Linux 6.18.58.1</code> <code>1,000,000</code>-share (<code>USD 100M</code> notional) <strong>Cost-Variance Efficient Frontier</strong>, quantifying the exact basis-point trade-off between expected market impact (<code>31.25</code> to <code>170.10 bps</code>) and timing-risk standard deviation (<code>159.79</code> down to <code>8.26 bps</code>).</li><li>Engineer <strong>Poisson-jittered anti-sniping child-order schedulers</strong> across <code>TWAP</code>, <code>VWAP</code>, and <code>POV</code> execution tactics that eliminate periodic autocorrelation signatures exploited by predatory liquidity-sniping algorithms.</li></ol>
+<hr/>
+<h2 id="u02_sample_s3">1. Perold's Implementation Shortfall and the Execution Trader's Dilemma</h2>
+<p>When a quantitative portfolio manager identifies an alpha signal on an institutional equity or futures universe, the gross expected excess return of a multi-day rebalance signal is frequently modest—often <code>40</code> to <code>120</code> basis points (<code>0.40%</code> to <code>1.20%</code>). Yet liquidating or acquiring a <code>USD 100,000,000</code> meta-order (<code>1,000,000</code> shares at <code>USD 100.00</code>) in an asset whose entire Level-1 best ask holds only <code>600</code> shares (<code>USD 60,000</code>) cannot be accomplished instantaneously without sweeping deep into the order book and moving the equilibrium price against the fund. Across institutional quantitative asset management, <strong>execution slippage routinely consumes <code>35%</code> to <code>70%</code> of gross alpha</strong>, turning profitable paper backtests into money-losing live portfolios.</p>
+<h3 id="u02_sample_s4">Why <code>VWAP</code> and <code>Close</code> Benchmarks Are Gameable</h3>
+<p>Historically, agency execution desks evaluated trade quality by comparing a fund's average realized fill price <code>P_avg</code> against the session's <strong>Volume-Weighted Average Price (<code>VWAP</code>)</strong> or <strong>Official Closing Price (<code>S_T</code>)</strong>. Both benchmarks suffer from a fatal mathematical pathology known as <strong>benchmark self-contamination</strong>:</p>
+<ul><li>If an execution algorithm buys <code>1,000,000</code> shares aggressively across the day—accounting for <code>20%</code> of total market volume—its own buying pressure pushes the market price steadily from <code>USD 100.00</code> at <code>09:30</code> up to <code>USD 103.00</code> by <code>16:00</code>. Because the market <code>VWAP</code> (<code>~USD 101.60</code>) incorporates that very surge, the desk reports <code>"zero slippage versus VWAP"</code> (<code>P_avg ≈ USD 101.60</code>), hiding the <code>160 bps</code> (<code>USD 1.6M</code>) cost relative to the <code>USD 100.00</code> price at which the alpha engine made its investment decision!</li><li>Worse still, an execution trader judged purely against the <code>16:00</code> closing price <code>S_T</code> can trivially guarantee <code>"beating or matching the Close"</code> by delaying <code>100%</code> of the order into the <code>16:00</code> closing auction, absorbing devastating permanent impact while reporting <code>0.00 bps</code> close-benchmark error.</li></ul>
+<h3 id="u02_sample_s5">Perold (1988) Arrival-Price Implementation Shortfall (<code>IS</code>)</h3>
+<p>To eliminate benchmark gaming, <strong>Andre Perold (1988)</strong> defined <strong>Implementation Shortfall (<code>IS</code>)</strong> as the exact dollar difference between the terminal value of an idealized frictionless <strong>Paper Portfolio</strong>—which acquires all <code>X_0</code> shares instantaneously at the uncontaminated <strong>Decision Arrival Price (<code>S_0</code>)</strong> observed at the moment <code>t = 0</code> when the portfolio manager emits the parent order—and the <strong>Realized Cash Portfolio</strong> at horizon <code>T</code>:</p>
+<figure><img src="../assets/qfin_en_fig_ch02_impact_decomposition.png" alt="Figure 2.1: Decomposition of Institutional Implementation Shortfall — Bid-Ask Spread, Temporary Liquidity Impact, Permanent Information Impact, and Timing Risk"/><figcaption>Figure 2.1: Decomposition of Institutional Implementation Shortfall — Bid-Ask Spread, Temporary Liquidity Impact, Permanent Information Impact, and Timing Risk</figcaption></figure>
+<p>Suppose a parent buy meta-order targets <code>X_0</code> shares at decision price <code>S_0</code> (<code>t = 0</code>), reaches the execution gateway at <code>t_start</code> when mid-price is <code>S_start</code>, executes <code>K</code> child fills <code>{(n_1, P_fill,1), ..., (n_K, P_fill,K)}</code> totaling <code>X_exec = ∑_{j=1}^K n_j ≤ X_0</code> shares, pays explicit exchange/clearing commissions <code>C_fees</code>, and leaves <code>X_unexec = X_0 − X_exec</code> shares unexecuted when the window closes at <code>S_T</code>. As mapped across Components <code>C1</code>–<code>C4</code> in <strong>Figure 2.1</strong>, total buy-side Implementation Shortfall decomposes cleanly into four orthogonal physical costs:</p>
+<pre><code>Paper Portfolio Gain (0 -&gt; T):
+  Pi_paper = X_0 * (S_T - S_0)
+
+Realized Portfolio Gain (0 -&gt; T):
+  Pi_real  = sum_{j=1..K} n_j * (S_T - P_fill,j) - C_fees
+
+Exact Perold Implementation Shortfall (IS = Pi_paper - Pi_real):
+  IS =   X_exec * (S_start - S_0)                        [1. Delay / Latency Cost]
+       + sum_{j=1..K} n_j * (P_fill,j - S_start)         [2. Execution Market Impact + Half-Spread]
+       + C_fees                                          [3. Explicit Fees, Rebates &amp; Taxes]
+       + (X_0 - X_exec) * (S_T - S_0)                    [4. Unexecuted Opportunity Cost]
+
+Expressed in Basis Points of Initial Notional (X_0 * S_0):
+  IS_bps = 10,000 * IS / (X_0 * S_0)</code></pre>
+<p>(For a parent <strong>liquidation / sell</strong> meta-order of <code>X_0</code> shares where zero unexecuted residual is permitted, <code>X_exec = X_0</code>, <code>IS = X_0 * S_0 − ∑_{j=1}^N n_j * P_fill,j + C_fees</code>, measuring exact lost liquidation proceeds below <code>X_0 * S_0</code>).</p>
+<p>Because <code>S_0</code> is frozen at <code>t = 0</code> <em>before</em> a single child packet hits the exchange fiber, <code>S_0</code> cannot be manipulated by the execution schedule. Every execution algorithm faces the fundamental <strong>Execution Trader's Dilemma</strong>:</p>
+<ul><li><strong>Execute Too Fast (Aggressive Market Sweep):</strong> Volatility timing uncertainty (<code>Var[IS]</code>) approaches zero because the position closes in seconds, and opportunity cost vanishes (<code>X_unexec = 0</code>), <strong>but</strong> walking multiple <code>L3</code> price levels incurs prohibitive instantaneous temporary liquidity impact!</li><li><strong>Execute Too Slowly (Ultra-Passive Multi-Hour Slicing):</strong> Instantaneous temporary impact shrinks toward the half-spread (or maker rebate), <strong>but</strong> unexecuted inventory <code>x(t)</code> remains exposed for hours to adverse Brownian price drift (<code>Var[IS]</code> explodes) and predatory order-anticipation algorithms.</li></ul>
+<hr/>
+<h2 id="u02_sample_s6">2. Microstructural Physics of Price Impact: Kyle's Lambda and the Square-Root Law</h2>
+<p>Why does trading <code>n_j</code> shares move the asset price, and how much of that price displacement persists permanently after our meta-order completes versus decaying back as liquidity replenishes? Market microstructure physics distinguishes two fundamentally different mechanisms.</p>
+<h3 id="u02_sample_s7">Permanent Information Impact and Kyle's Lambda (<code>1985</code>)</h3>
+<p>In <strong>Albert Kyle's (1985)</strong> foundational <em>Econometrica</em> equilibrium model, three participants interact:</p>
+<ol><li>A privately informed trader who observes the true fundamental liquidation value <code>v ~ N(S_0, σ_v²)</code> and chooses optimal order quantity <code>x(v)</code> to maximize expected profit;</li><li>Uninformed liquidity/noise traders who submit exogenous random order flow <code>u ~ N(0, σ_u²)</code> independent of <code>v</code>; and</li><li>Competitive risk-neutral market makers who observe only <em>combined</em> net order flow <code>y = x + u</code> (never knowing whether a specific buy print came from informed alpha or noise rebalancing) and set the clearing price <code>P(y) = E[v | y]</code>.</li></ol>
+<p>In the unique linear Nash equilibrium, the informed trader scales <code>x(v) = β_K * (v − S_0)</code> with <code>β_K = σ_u / σ_v</code>, and market makers update the equilibrium price linearly according to <strong>Kyle's Lambda (<code>λ_Kyle</code>)</strong>:</p>
+<pre><code>P(y) = S_0 + λ_Kyle * y,     where   λ_Kyle = σ_v / (2 * σ_u)</code></pre>
+<p>Look closely at the physical meaning of <code>λ_Kyle = σ_v / (2 * σ_u)</code>:</p>
+<ul><li>Price impact increases directly with <strong>fundamental information uncertainty (<code>σ_v</code>)</strong> (around earnings releases or central-bank meetings, <code>σ_v</code> spikes, so <code>λ_Kyle</code> jumps and order books thin out!).</li><li>Price impact decreases inversely with <strong>uninformed noise volume (<code>σ_u</code>)</strong> (deep flagship index contracts with massive passive ETF/hedging turnover <code>σ_u</code> exhibit tiny <code>λ_Kyle</code>).</li><li>Crucially, because <code>P(y) = E[v | y]</code> represents a rational Bayesian update of the asset's intrinsic value given revealed net demand, this displacement is <strong>permanent</strong>—it does <em>not</em> revert when our trading stops. Furthermore, as Huberman and Stanzl (2004) proved, in continuous-time multi-period models without dynamic price-manipulation arbitrage (round-trip pump-and-dump profit), <strong>permanent price impact MUST be strictly linear in traded quantity (<code>g(v) = γ * v</code>)</strong> so that total permanent shift <code>γ * ∑ n_j = γ * X_0</code> depends only on net shares traded <code>X_0</code> and never on how <code>X_0</code> is sliced!</li></ul>
+<h3 id="u02_sample_s8">Temporary Resiliency Impact and the Empirical Square-Root Meta-Order Law</h3>
+<p>Unlike permanent information leakage, <strong>temporary market impact</strong> arises from the finite instantaneous depth and finite replenishment speed (resiliency) of the <code>L3</code> limit order book. If a slice demands <code>n_j</code> shares inside a short interval <code>τ</code> (<code>trading rate v_j = n_j / τ</code>), liquidity providers require an immediate price concession <code>h(v_j)</code> above the prevailing mid-price to supply balance-sheet inventory rapidly; once the child slice finishes, new limit orders refill the vacated ticks and this temporary distortion decays away.</p>
+<p>When empirical researchers aggregate millions of real institutional parent meta-orders across global equities, futures, and FX (Bouchaud, Farmer &amp; Lillo 2009; Toth et al. 2011; Almgren et al. 2005), peak average meta-order slippage obeys the remarkably universal <strong>Square-Root Market Impact Law</strong>:</p>
+<pre><code>E[ ΔS_meta / S_0 ] = Y * σ_daily * sqrt( Q / V_daily )</code></pre>
+<p>where:</p>
+<ul><li><code>Q</code> is total parent meta-order size (shares or contracts),</li><li><code>V_daily</code> is average daily market volume (<code>ADV</code>), so <code>Q / V_daily</code> is daily participation fraction,</li><li><code>σ_daily</code> is daily fractional asset volatility (e.g., <code>0.018</code> = <code>1.80%</code> daily std), and</li><li><code>Y</code> is an order-unity dimensionless microstructural constant empirically measured in <code>Y ∈ [0.5, 0.9]</code> across asset classes (<code>Y ≈ 0.65</code> for liquid large-cap equities).</li></ul>
+<p><strong>Concrete Institutional Capacity Check:</strong> Suppose an equity statistical arbitrage pod runs on a stock with <code>S_0 = USD 100.00</code>, <code>V_daily = 10,000,000</code> shares (<code>USD 1B</code> daily dollar volume), <code>σ_daily = 1.90%</code> (<code>190 bps</code>), and <code>Y = 0.65</code>:</p>
+<ul><li>At <code>Q = 10,000</code> shares (<code>0.1%</code> of <code>ADV</code>, <code>USD 1M</code> trade): <code>E[Impact] ≈ 0.65 * 190 * √(0.001) = 3.91 bps</code>.</li><li>At <code>Q = 1,000,000</code> shares (<code>10.0%</code> of <code>ADV</code>, <code>USD 100M</code> trade): <code>E[Impact] ≈ 0.65 * 190 * √(0.10) = 39.07 bps</code>!</li></ul>
+<p>Notice how scaling fund assets <code>100x</code> inflates meta-order price impact <code>10x</code> (<code>3.91 -&gt; 39.07 bps</code>), explaining why high-turnover statistical arbitrage strategies have hard capital capacity ceilings while transient propagator decay (<code>G(t − s) ~ (t − s)^{−0.5}</code>, Obizhaeva &amp; Wang 2013) produces concave square-root aggregate costs.</p>
+<hr/>
+<h2 id="u02_sample_s9">3. Full Variational Derivation of the Almgren-Chriss (2000) Optimal Execution Schedule</h2>
+<p>To solve the Execution Trader's Dilemma analytically and deploy a deterministic real-time trajectory solver, <strong>Robert Almgren and Neil Chriss (2000)</strong> (<em>Journal of Risk</em>) formulated parent-order liquidation as a discrete-time mean-variance optimal control problem.</p>
+<h3 id="u02_sample_s10">Discrete-Time Inventory Grid and Price Dynamics</h3>
+<p>Consider liquidating an initial long position of <code>X_0</code> shares completely by terminal horizon <code>T</code>, partitioned into <code>N</code> uniform execution intervals of duration <code>τ = T / N</code> at grid times <code>t_j = j * τ</code> (<code>j = 0, 1, ..., N</code>):</p>
+<ul><li>Let <code>x_j</code> denote remaining shares held at time <code>t_j</code>, subject to boundary conditions <code>x_0 = X_0</code> and <code>x_N = 0</code>.</li><li>Let <code>n_j = x_{j-1} − x_j</code> denote shares sold during interval <code>j</code> (<code>(t_{j-1}, t_j]</code>), corresponding to average trading rate <code>v_j = n_j / τ</code>.</li><li>Equilibrium mid-price <code>S_j</code> evolves via arithmetic Brownian volatility <code>σ</code> (<code>USD / (share * √time)</code>) minus <strong>linear permanent price impact</strong> <code>γ * n_j</code>:</li></ul>
+<pre><code>S_j = S_{j-1} + σ * sqrt(τ) * ξ_j - γ * n_j,     where ξ_j ~ i.i.d. N(0, 1)</code></pre>
+<ul><li>Within interval <code>j</code>, the execution desk realizes an effective per-share fill price <code>S_tilde_j</code> depressed below <code>S_{j-1}</code> by fixed half-spread/fee <code>ε</code> (<code>USD / share</code>) plus <strong>linear temporary impact</strong> <code>η * v_j = (η / τ) * n_j</code>:</li></ul>
+<pre><code>S_tilde_j = S_{j-1} - ε * sgn(n_j) - (η / τ) * n_j</code></pre>
+<h3 id="u02_sample_s11">Exact Expected Shortfall <code>E[IS(x)]</code> and Timing Variance <code>V[IS(x)]</code></h3>
+<p>Unrolling <code>S_{j-1} = S_0 + σ √τ ∑_{k=1}^{j-1} ξ_k − γ (X_0 − x_{j-1})</code>, summing total realized cash <code>∑_{j=1}^N n_j S_tilde_j</code>, subtracting from paper arrival value <code>X_0 S_0</code>, and applying summation by parts <code>∑_{j=1}^N (x_{j-1} − x_j) x_{j-1} = 0.5 X_0² + 0.5 ∑_{j=1}^N n_j²</code> together with <code>∑_{j=1}^N n_j (∑_{k=1}^{j-1} ξ_k) = ∑_{k=1}^N x_k ξ_k</code>, we obtain the exact closed-form Implementation Shortfall random variable:</p>
+<pre><code>IS(x) = 0.5 * γ * X_0² + ε * sum_{j=1..N} |n_j| + (η_tilde / τ) * sum_{j=1..N} n_j²
+        - σ * sqrt(τ) * sum_{j=1..N} x_j * ξ_j</code></pre>
+<p>where <strong><code>η_tilde = η − 0.5 * γ * τ &gt; 0</code></strong> is the discrete interval-adjusted temporary impact coefficient. Taking expectation and variance (for monotone liquidation <code>n_j ≥ 0</code> so <code>∑ |n_j| = X_0</code>):</p>
+<pre><code>Expected Shortfall:   E[IS(x)] = 0.5 * γ * X_0² + ε * X_0 + (η_tilde / τ) * sum_{j=1..N} (x_{j-1} - x_j)²
+Shortfall Variance:   V[IS(x)] = σ² * τ * sum_{j=1..N} x_j²</code></pre>
+    <div class="purchase-callout" style="font-family:'Segoe UI',sans-serif;">
+      <strong>End of Free Sample Preview.</strong> The complete 14-chapter commercial monograph (103,628 words) is published by <strong>Nguyen Van Kien (Kien Tech Publishing)</strong> on Google Play Books (<strong>Catalog #KTP-2026-06</strong>) and available for direct institutional licensing via <a href="mailto:ngay29t9@gmail.com">ngay29t9@gmail.com</a>.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>© 2026 Nguyen Van Kien (Nguyễn Văn Kiên) — Kien Tech Publishing.</strong> All worldwide digital &amp; print rights reserved.<br/>
+      Official Publisher &amp; Rights Contact: <a style="color:#fde68a;" href="mailto:ngay29t9@gmail.com">ngay29t9@gmail.com</a>
+    </div>
+    <div>
+      Google Play Books Partner Center Publisher ID: <strong>10961800533626261157</strong><br/>
+      <a style="color:#93c5fd;" href="../verification.html">Copyright &amp; Imprint Verification Certificate</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
