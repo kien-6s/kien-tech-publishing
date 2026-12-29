@@ -18,4 +18,8 @@ Official public catalog, sample chapter reader, and copyright ownership verifica
 
 6. **Computational Quantitative Finance and Market Microstructure Engineering: Limit Order Book Mechanics, Stochastic Pricing Models, Statistical Arbitrage, Backtest Overfitting Controls, and Portfolio Tail-Risk Systems in Python** (`Catalog #KTP-2026-06`, English Edition, Author: `Nguyen Van Kien`, 103,628 words) — [Browse Sample Chapters](https://kien-6s.github.io/kien-tech-publishing/books/computational-quantitative-finance-and-market-microstructure-engineering.html)
 
+7. **Viết Lại Không-Thời Gian: Từ Giản Đồ Minkowski đến Hình Học Lượng Tử và Thiên Văn Học Sóng Hấp Dẫn** (`Catalog #KTP-2026-08`, Author: `Nguyễn Văn Kiên`, 71,518 words, Price: `$16.99 USD / 249,000 ₫`) — [Browse Sample Chapters](https://kien-6s.github.io/kien-tech-publishing/books/viet-lai-khong-thoi-gian-tu-gian-do-minkowski-den-hinh-hoc-luong-tu.html)
+
+8. **Computational Relativistic Physics, Gravitational-Wave Astronomy, and Quantum Spacetime Engineering: Tensor Differential Geometry, Precision GNSS Clock Metrology, Black-Hole Geodesic Ray-Tracing, Multi-Messenger Interferometry, and Holographic Quantum Gravity in Python** (`Catalog #KTP-2026-07`, Author: `Nguyen Van Kien`, 176,069 words, Price: `$149.99 USD`) — [Browse Sample Chapters](https://kien-6s.github.io/kien-tech-publishing/books/computational-relativistic-physics-gravitational-wave-astronomy-and-quantum-spacetime-engineering.html)
+
 © 2026 Nguyen Van Kien (Nguyễn Văn Kiên) — Kien Tech Publishing. All rights reserved.

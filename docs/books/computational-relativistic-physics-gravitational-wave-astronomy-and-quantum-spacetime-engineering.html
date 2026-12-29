@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Computational Relativistic Physics, Gravitational-Wave Astronomy, and Quantum Spacetime Engineering — Nguyen Van Kien | Kien Tech Publishing</title>
+  <style>
+:root {
+  --navy: #0f1f38;
+  --navy-light: #1a3358;
+  --slate: #334155;
+  --muted: #64748b;
+  --ivory: #f8f7f3;
+  --card: #ffffff;
+  --border: #dce2ec;
+  --accent: #1d4ed8;
+  --gold: #9a6b16;
+  --gold-bg: #fef9ec;
+  --green-bg: #ecfdf5;
+  --green-border: #10b981;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: #1e293b;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  background: var(--navy);
+  color: #f8fafc;
+  border-bottom: 3px solid #c99b3b;
+}
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.brand-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+.brand-sub {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.nav-links a:hover { color: #fde68a; text-decoration: none; }
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+.hero {
+  background: linear-gradient(135deg, #0f1f38 0%, #1d3557 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 38px 36px;
+  margin-bottom: 32px;
+  box-shadow: 0 10px 28px rgba(15, 31, 56, 0.14);
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(201, 155, 59, 0.22);
+  border: 1px solid #d4af37;
+  color: #fde68a;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.05rem;
+  margin: 0 0 12px 0;
+  line-height: 1.28;
+}
+.hero p {
+  margin: 0;
+  color: #dbeafe;
+  max-width: 820px;
+  font-size: 1.02rem;
+}
+.verify-banner {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 5px solid #16a34a;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-bottom: 34px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.verify-banner h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.12rem;
+  color: #14532d;
+}
+.verify-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px 24px;
+  font-size: 0.92rem;
+}
+.verify-item strong { color: #0f172a; }
+.section-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  color: var(--navy);
+  margin: 0 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+.book-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 28px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+@media (max-width: 760px) {
+  .book-card { grid-template-columns: 1fr; }
+  .book-cover-wrap { max-width: 220px; }
+}
+.book-cover-wrap img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+}
+.lang-pill {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  margin-bottom: 8px;
+}
+.book-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.42rem;
+  margin: 4px 0 6px 0;
+  color: var(--navy);
+}
+.book-subtitle {
+  font-size: 1rem;
+  color: var(--slate);
+  font-weight: 500;
+  margin: 0 0 14px 0;
+}
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 12px 0 18px 0;
+}
+.meta-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.meta-table td:first-child {
+  width: 190px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none !important;
+}
+.btn-primary {
+  background: var(--navy);
+  color: #ffffff;
+}
+.btn-primary:hover { background: var(--navy-light); }
+.btn-outline {
+  background: #ffffff;
+  color: var(--navy);
+  border: 1px solid #94a3b8;
+}
+.btn-outline:hover { background: #f1f5f9; }
+.sample-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 40px;
+  margin-top: 26px;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.75;
+}
+@media (max-width: 760px) {
+  .sample-box { padding: 20px 18px; }
+}
+.sample-box h1, .sample-box h2, .sample-box h3, .sample-box h4 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--navy);
+}
+.sample-box h1 {
+  font-size: 1.55rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+  margin-top: 32px;
+}
+.sample-box h2 { font-size: 1.24rem; margin-top: 26px; color: #1e3a8a; }
+.sample-box pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px 16px;
+  border-radius: 7px;
+  overflow-x: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.sample-box code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88em;
+  background: #f1f5f9;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.sample-box pre code { background: transparent; padding: 0; color: inherit; }
+.sample-box table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+}
+.sample-box th, .sample-box td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.sample-box th { background: #f1f5f9; color: var(--navy); }
+.sample-box blockquote {
+  margin: 16px 0;
+  padding: 12px 18px;
+  background: #f0f9ff;
+  border-left: 4px solid #0284c7;
+}
+.sample-box img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin: 12px auto;
+  display: block;
+}
+.sample-figure { margin: 22px 0; text-align: center; }
+.figcaption, figcaption {
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+  margin-top: 6px;
+}
+.toc-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 26px 30px;
+  margin-top: 24px;
+}
+.toc-part-label {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 18px 0 6px 0;
+}
+.toc-ch-item {
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 0.94rem;
+}
+.purchase-callout {
+  background: var(--gold-bg);
+  border: 1px solid #eab308;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-top: 28px;
+}
+footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  padding: 30px 24px;
+  font-size: 0.88rem;
+}
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+code.hash {
+  font-family: Consolas, monospace;
+  font-size: 0.8rem;
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  word-break: break-all;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <div class="brand-title">KIEN TECH PUBLISHING</div>
+      <div class="brand-sub">Official Academic &amp; Engineering Monograph Imprint of Nguyen Van Kien (Nguyễn Văn Kiên)</div>
+    </div>
+    <nav class="nav-links">
+      <a href="../index.html">Catalog</a>
+      <a href="../books/linux-systems-container-internals-and-cloud-native-operations.html">Linux &amp; Cloud (EN)</a>
+      <a href="../books/modern-cybersecurity-and-zero-trust-engineering.html">Cybersecurity (EN)</a>
+      <a href="../books/an-ninh-mang-va-bao-mat-he-thong-hien-dai.html">An Ninh Mạng (VI)</a>
+      <a href="../books/thiet-ke-he-thong-phan-tan-chiu-tai-lon.html">System Design (VI)</a>
+      <a href="../verification.html">Rights &amp; Ownership Verification</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div style="margin-bottom:16px;font-size:0.9rem;">
+    <a href="../index.html">← Back to Kien Tech Publishing Catalog</a>
+  </div>
+
+  <div class="book-card">
+    <div class="book-cover-wrap">
+      <img src="../assets/cover_computational_spacetime_en.jpg" alt="Computational Relativistic Physics, Gravitational-Wave Astronomy, and Quantum Spacetime Engineering Front Cover"/>
+    </div>
+    <div>
+      <span class="lang-pill">Institutional Reference Monograph — English ($149.99 Tier)</span>
+      <h3>Computational Relativistic Physics, Gravitational-Wave Astronomy, and Quantum Spacetime Engineering</h3>
+      <div class="book-subtitle">Tensor Differential Geometry, Precision GNSS Clock Metrology, Black-Hole Geodesic Ray-Tracing, Multi-Messenger Interferometry, and Holographic Quantum Gravity in Python</div>
+      <p>Institutional 16-chapter computational theoretical physics, multi-messenger gravitational-wave astronomy, precision GNSS metrology, and quantum spacetime desk reference unifying SL(2,C) spinor algebras, ADM/BSSN 3+1 numerical relativity, GRAVITY VLT star S2 DOP853 geodesic precession, WGS-84 J2 and eccentric Galileo satellite clock compensation, millimeter 87Sr optical lattice clocks, Kerr black-hole backward null ray-tracing (EHT M87* &amp; Sagittarius A*), PSD-whitened FFT matched-filter LIGO-Virgo-KAGRA O4/GWTC-5.0 interferometry &amp; 300 m filter-cavity quantum squeezing, DESI DR2 dynamical dark energy &amp; NANOGrav Hellings-Downs correlations, Quantum Extremal Surface unitary Page curves, SU(2) Loop Quantum Gravity discrete area spectra, and AdS/CFT HaPPY quantum error-correcting tensor networks.</p>
+      <table class="meta-table">
+        <tr><td>Author &amp; Copyright Holder</td><td><strong>Nguyen Van Kien</strong> (Legal Owner: Nguyen Van Kien / Nguyễn Văn Kiên)</td></tr>
+        <tr><td>Publisher Imprint</td><td><strong>Kien Tech Publishing</strong> (Sole-Proprietor Imprint of Nguyen Van Kien)</td></tr>
+        <tr><td>Catalog Identifier</td><td><strong>Catalog #KTP-2026-07</strong></td></tr>
+        <tr><td>Publication Date</td><td>December 30, 2026</td></tr>
+        <tr><td>Extent &amp; Format</td><td>176,069 words (approx. 734 print-equivalent pages) — Reflowable EPUB 3.0</td></tr>
+        <tr><td>Digital List Price</td><td><strong>$149.99 USD</strong></td></tr>
+        <tr><td>Edition Relationship</td><td>Expanded 16-Chapter International Institutional English Reference Monograph (26 300-DPI Figures &amp; 16 Executable Python Laboratories)</td></tr>
+        <tr><td>Master EPUB SHA-256</td><td><code class="hash">8a8d170bf089663cd09d416d797f641a320b212011d456fcf9b25b2f36efdc47</code> (Computational_Relativistic_Physics_Gravitational_Astronomy_Quantum_Spacetime.epub)</td></tr>
+      </table>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#online-sample">Read Official Free Sample Chapters</a>
+        <a class="btn btn-outline" href="mailto:ngay29t9@gmail.com?subject=Purchase%20Inquiry%20-%20Catalog #KTP-2026-07">Direct Institutional / Reader Purchase ($149.99 USD)</a>
+        <a class="btn btn-outline" href="../verification.html">View Copyright &amp; Ownership Certificate</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toc-card">
+    <h2 class="section-heading" style="margin-bottom:12px;">Complete 14-Chapter Table of Contents (176,069 Words)</h2>
+    <div class="toc-ch-item"><strong>Preface, Tensor Conventions, CODATA 2022 Constants, and Reproducibility Manifest</strong> <span style="color:#64748b;font-size:0.84rem;">(2,288 words)</span> <span style="color:#16a34a;font-weight:700;font-size:0.8rem;">[FREE ONLINE SAMPLE BELOW]</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">1. Why Spacetime Physics Requires an Institutional Computational Rewrite After 2015 • 2. Sign Conventions, Tensor Index Rules, and Differential Geometry Notation • 3. CODATA 2022 and IAU Nominal Physical &amp; Astronomical Constants • 4. Computational Reproducibility Manifest and Benchmark Summary (+1 sections)</div></div><div class="toc-part-label">PART I — LORENTZIAN GEOMETRY, CAUSAL STRUCTURE, AND RELATIVISTIC FIELD THEORY</div><div class="toc-ch-item"><strong>Chapter 1: Minkowski Geometry, Lorentz Lie Algebras, SL(2,C) Spinor Maps, and High-Energy Particle Kinematics</strong> <span style="color:#64748b;font-size:0.84rem;">(12,317 words)</span> <span style="color:#16a34a;font-weight:700;font-size:0.8rem;">[FREE ONLINE SAMPLE BELOW]</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">1.1 The Atmospheric Cosmic-Ray Muon Survival Paradox and Failure of Galilean Kinematics • 1.2 Breakdown of Galilean Invariance in Maxwell&#x27;s Wave Operator and Null Aether Searches • 1.3 Einstein&#x27;s Two Postulates, Minkowski Pseudo-Euclidean Geometry, and Hyperbolic Rapidity • 1.4 The Lorentz and Poincaré Lie Algebras, Non-Commutative Boosts, and Thomas–Wigner Precession (+5 sections)</div></div><div class="toc-ch-item"><strong>Chapter 2: Causal Cones, Foliations of Simultaneity, Tachyonic Anti-Telephones, and Global Hyperbolicity</strong> <span style="color:#64748b;font-size:0.84rem;">(9,993 words)</span> <span style="color:#16a34a;font-weight:700;font-size:0.8rem;">[FREE ONLINE SAMPLE BELOW]</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">2.1 Causal Hierarchy on Lorentzian Manifolds: Chronological Cones, Causal Diamonds, and Alexandrov Topology • 2.2 Foliations of Simultaneity and the Andromeda (M31) Walking Paradox • 2.3 Relativistic Null Wavevectors, Celestial Aberration, and Doppler Beaming Invariants • 2.4 Algebraic Anatomy of Tolman&#x27;s Tachyonic Anti-Telephone and Closed Causal Loops (+5 sections)</div></div><div class="toc-ch-item"><strong>Chapter 3: Covariant Electrodynamics, Stress-Energy Conservation, Rindler Horizons, and Unruh Acceleration Thermodynamics</strong> <span style="color:#64748b;font-size:0.84rem;">(9,350 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">3.1 Gauge Four-Potentials, the Antisymmetric Faraday Tensor F_μν, and Hodge Dual ⋆F^μν • 3.2 Lorentz Transformation of Electromagnetic Fields and Quadratic Field Invariants • 3.3 Covariant Maxwell Equations, Charge Continuity, and the Symmetric Stress-Energy Tensor T^(EM)_μν • 3.4 Relativistic Proper Acceleration, Bell&#x27;s Spaceship Paradox, and Born Rigidity (+4 sections)</div></div><div class="toc-part-label">PART II — RIEMANNIAN CURVATURE, EINSTEIN FIELD EQUATIONS, AND PRECISION GNSS METROLOGY</div><div class="toc-ch-item"><strong>Chapter 4: Equivalence Principles, Levi-Civita Connections, Geodesic Deviation, and Spaceborne Torsion-Accelerometer Tests</strong> <span style="color:#64748b;font-size:0.84rem;">(9,991 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">4.1 The Hierarchy of Equivalence Principles (WEP → EEP → SEP) and Schild&#x27;s Geometric Proof of Curved Spacetime • 4.2 Pseudo-Riemannian Manifolds, Tangent and Cotangent Bundles, and Tensor Calculus • 4.3 Affine Connections, the Koszul Derivation of the Unique Levi-Civita Connection Γ^λ_μν, and Riemann Normal Coordinates • 4.4 Geodesics, Parallel-Transport Loop Holonomy, and the Riemann Curvature Tensor R^ρ_σμν (+5 sections)</div></div><div class="toc-ch-item"><strong>Chapter 5: Einstein–Hilbert Variational Action, Bianchi Identities, Exact Schwarzschild Geometry, and ADM 3+1 Foliations</strong> <span style="color:#64748b;font-size:0.84rem;">(15,264 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">5.1 From Tidal Curvature to Dynamical Spacetime Elasticity — Motivation and Learning Objectives • 5.2 Variational Derivation of the Einstein Field Equations and the Gibbons–Hawking–York Boundary Term • 5.3 Contracted Bianchi Identities, Diffeomorphism Invariance, and Counting Radiative Degrees of Freedom • 5.4 Birkhoff&#x27;s Theorem, Exact Schwarzschild Exterior Solution, and Isometric Flamm Embedding (+5 sections)</div></div><div class="toc-ch-item"><strong>Chapter 6: Relativistic Celestial Mechanics, GRAVITY VLT S2 Pericenter Precession, and Cassini Shapiro Time Delay</strong> <span style="color:#64748b;font-size:0.84rem;">(10,618 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">6.1 From Le Verrier&#x27;s 43-Arcsecond Mercury Anomaly to Near-Infrared Galactic-Center Interferometry — Motivation and Learning Objectives • 6.2 Killing Vectors, Conserved Geodesic First Integrals, and the Exact Relativistic Binet Equation • 6.3 Classification of Bound Rosette Orbits, Unstable Photon Spheres, and Strong-Field Plunge Trajectories • 6.4 Analytical Perturbation Theory vs High-Order DOP853 Quadrature of Apsidal Precession — Mercury (42.98&quot;/cy) and VLT GRAVITY Star S2 (12.17&#x27;/orbit) (+4 sections)</div></div><div class="toc-ch-item"><strong>Chapter 7: Operational Relativistic Metrology: Multi-GNSS Clock Compensation (J₂ Geopotential) and Millimeter Optical Lattice Clocks</strong> <span style="color:#64748b;font-size:0.84rem;">(8,470 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">7.1 General Relativity Inside Every Smartphone — Operational PNT Metrology and Learning Objectives • 7.2 Geocentric Celestial vs Terrestrial Reference Frames (GCRS vs ITRS) and the Equipotential WGS-84 Geoid (Φ₀ / c²) • 7.3 Complete Weak-Field Proper-Time Expansion Across Multi-GNSS Constellations (ISS, Zero-Crossing, GPS, BeiDou-3, Galileo, GEO) • 7.4 Periodic Keplerian Eccentricity Modulation (Δt_e) and Rotating-Frame Sagnac Delay (207.39 ns) (+4 sections)</div></div><div class="toc-part-label">PART III — BLACK-HOLE ASTROPHYSICS, KERR RAY-TRACING, AND GRAVITATIONAL-WAVE INTERFEROMETRY</div><div class="toc-ch-item"><strong>Chapter 8: Kerr Rotating Black Holes, Ergosphere Penrose Superradiance, and General-Relativistic Null Ray-Tracing (EHT M87 and Sgr A)</strong> <span style="color:#64748b;font-size:0.84rem;">(9,871 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">8.1 Astrophysical Spin, Horizon-Scale 1.3 mm VLBI, and the No-Hair Theorem — Motivation and Learning Objectives • 8.2 Exact Kerr Geometry in Boyer–Lindquist and Kerr–Schild Horizon-Penetrating Coordinates • 8.3 The Oblate Ergosphere, Lense–Thirring Frame Dragging, Penrose Superradiance, and Blandford–Znajek Relativistic Jets • 8.4 Bardeen–Press–Teukolsky Prograde/Retrograde ISCO and Novikov–Thorne Accretion Radiative Efficiency (5.72% → 32.10%) (+4 sections)</div></div><div class="toc-ch-item"><strong>Chapter 9: Linearized Spin-2 Gravity, Post-Newtonian Inspiral Waveforms, Quasi-Normal Ringdown, and Matched-Filter Signal Processing</strong> <span style="color:#64748b;font-size:0.84rem;">(14,881 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">9.1 The Strain Detection Paradox and the 14 September 2015 Discovery of GW150914 • 9.2 Weak-Field Perturbation Theory, Infinitesimal Diffeomorphisms, and the Lorenz-Gauge Wave Equation • 9.3 Transverse-Traceless (TT) Gauge, Spin-2 Helicity ±2 Polarizations, and Multipole Selection Rules • 9.4 Retarded Green&#x27;s Functions, Einstein&#x27;s Quadrupole Formula, and the Isaacson Stress-Energy Tensor (+5 sections)</div></div><div class="toc-ch-item"><strong>Chapter 10: Multi-Messenger Gravitational Astronomy: LVK O4 (GWTC-4.0 / GWTC-5.0), Frequency-Dependent Quantum Squeezing, and Spaceborne LISA TDI</strong> <span style="color:#64748b;font-size:0.84rem;">(11,380 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">10.1 The &quot;Stretching Laser Ruler&quot; Paradox and Proper Null-Geodesic Phase Accumulation • 10.2 Dual-Recycled Fabry–Pérot Michelson (DRFPMI) Architecture, Seismic Isolation, and Cryogenic KAGRA • 10.3 Heisenberg Measurement Back-Action, the Standard Quantum Limit (SQL), and 300-Meter Filter-Cavity Squeezing • 10.4 Multi-Messenger Astrophysics and Population Census Across GW170817 and LVK O4 (GWTC-4.0 → GWTC-5.0) (+4 sections)</div></div><div class="toc-part-label">PART IV — PRECISION COSMOLOGY, NANOHERTZ PULSAR ARRAYS, AND DYNAMICAL DARK ENERGY</div><div class="toc-ch-item"><strong>Chapter 11: FLRW Relativistic Cosmology, Baryon Acoustic Oscillations, the &gt;5σ Hubble Tension, and DESI DR2 Dynamical Dark Energy</strong> <span style="color:#64748b;font-size:0.84rem;">(9,918 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">11.1 Two Precision Rulers Disagreeing at &gt; 5.0σ: The Crisis in Standard Concordance Cosmology • 11.2 Maximally Symmetric 3-Spaces, the FLRW Metric, and Full Tensor Derivation of the Friedmann Equations • 11.3 Geodesic Redshift, Cosmological Distance Hierarchy, and Baryon Acoustic Oscillations (BAO) • 11.4 Anatomy of the &gt; 5.0σ Hubble Tension and the H₀ – r_d Sound-Horizon Trap (+4 sections)</div></div><div class="toc-ch-item"><strong>Chapter 12: Nanohertz Stochastic Gravitational-Wave Backgrounds, Pulsar Timing Arrays (NANOGrav 15-Year), and Inflationary Tensor Modes</strong> <span style="color:#64748b;font-size:0.84rem;">(9,422 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">12.1 Twenty Decades of Gravitational-Wave Frequency: Turning the Milky Way Into a Kiloparsec-Arm Interferometer • 12.2 Stochastic Gravitational-Wave Background (SGWB) Energetics and the f^(-2/3) SMBHB Power Law • 12.3 Earth-Term vs Pulsar-Term Response and Complete Derivation of the Hellings–Downs Curve Γ_HD(θ) • 12.4 Primordial Inflationary Tensor Perturbations, Slow-Roll Consistency r = -8 n_T, and CMB B-Mode Polarization (+3 sections)</div></div><div class="toc-part-label">PART V — BLACK-HOLE THERMODYNAMICS, QUANTUM GEOMETRY, AND HOLOGRAPHIC EMERGENT SPACETIME</div><div class="toc-ch-item"><strong>Chapter 13: Penrose–Hawking Singularity Theorems, Black-Hole Thermodynamics, Quantum Extremal Surfaces, and the Unitary Page Curve</strong> <span style="color:#64748b;font-size:0.84rem;">(12,418 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">13.1 Operational Paradox: From Remnant Horizons in GWTC-5.0 to the Breakdown of Classical and Semiclassical Spacetime • 13.2 Geodesic Incompleteness and the Raychaudhuri Focusing Equation • 13.3 Closed Trapped Surfaces, Penrose&#x27;s Singularity Theorem, and Maximal Causal Diagrams • 13.4 The Four Laws of Black-Hole Mechanics and Hawking Radiation (+4 sections)</div></div><div class="toc-ch-item"><strong>Chapter 14: Background-Independent Quantum Geometry: Ashtekar–Barbero SU(2) Connections, Loop Quantum Gravity Spin Networks, and Quantum Bounce Cosmology</strong> <span style="color:#64748b;font-size:0.84rem;">(8,845 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">14.1 Operational Crisis: Perturbative Two-Loop Non-Renormalizability and the Demand for Background-Independent Kinematics • 14.2 Co-Triads, Ashtekar–Barbero SU(2) Connections, and the Holonomy-Flux Algebra • 14.3 SU(2) Spin Networks and Complete Derivation of the Rovelli–Smolin Discrete Area and Volume Spectra • 14.4 Covariant Spinfoam (EPRL) Dynamics and Loop Quantum Cosmology (LQC) Bounce (+3 sections)</div></div><div class="toc-ch-item"><strong>Chapter 15: Holographic Spacetime Emergence: AdS/CFT Duality, Ryu–Takayanagi Entanglement Geodesics, HaPPY Quantum Error-Correcting Codes, and ER = EPR</strong> <span style="color:#64748b;font-size:0.84rem;">(8,499 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">15.1 Operational Counting Paradox: Why Local Bulk Quantum Field Theory Overcounts Gravitational Degrees of Freedom • 15.2 Anti-de Sitter (AdS_{d+1}) Geometry and Maldacena&#x27;s AdS/CFT Dictionary • 15.3 The Ryu–Takayanagi (RT / HRT) Entanglement Geodesic Formula and ER = EPR • 15.4 The Radial Locality Puzzle and HaPPY Holographic Quantum Error-Correcting Codes (+3 sections)</div></div><div class="toc-ch-item"><strong>Chapter 16: End-to-End Computational Relativity and Multi-Messenger Pipeline Capstone: Deterministic Telemetry, Parameter Inference, and Verification Architecture</strong> <span style="color:#64748b;font-size:0.84rem;">(8,385 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">16.1 Systems Engineering Synthesis: Architecting an Audit-Grade Multi-Messenger Observatory Pipeline (telemetry.gw-obs.example) • 16.2 Relativistic Time-Scale Metrology and Solar-System Barycentric Arrival-Time Reduction • 16.3 Geometric Numerical Integration: Symplectic vs High-Order Adaptive Geodesic Solvers • 16.4 Joint Multi-Messenger Bayesian Parameter Inference (MCMC) and Standard-Siren Cosmology (+3 sections)</div></div><div class="toc-ch-item"><strong>Appendix: Differential Geometry Formula Compendium, Open-Access Bibliography, Glossary, and Verification Suite</strong> <span style="color:#64748b;font-size:0.84rem;">(4,159 words)</span><div style="color:#475569;font-size:0.84rem;margin-top:2px;">A.1 Differential Geometry, Relativistic Tensor, and Quantum-Spacetime Formula Compendium • A.2 Verified Open-Access Scientific Bibliography ([REF-01] – [REF-40]) • A.3 Institutional Glossary of Relativistic, Interferometric, and Quantum-Spacetime Terms • A.4 Computational Verification Matrix and Standalone Audit Suite</div></div>
+  </div>
+
+  <div id="online-sample" class="sample-box">
+    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:14px 18px;margin-bottom:24px;font-family:'Segoe UI',sans-serif;font-size:0.92rem;">
+      <strong>Official Publisher Sample Excerpt (~18% Preview)</strong> — Authorized public preview hosted by copyright owner <strong>Nguyen Van Kien (Kien Tech Publishing, ngay29t9@gmail.com)</strong>. Chapters 3–14 and the Technical Reference Appendix are reserved exclusively for the paid commercial edition ($149.99 USD).
+    </div>
+    <h1 id="u00_s1">Preface, Tensor Conventions, CODATA 2022 Constants, and Reproducibility Manifest</h1>
+<h2 id="u00_s2">1. Why Spacetime Physics Requires an Institutional Computational Rewrite After 2015</h2>
+<p>For nearly a century after Albert Einstein's November 1915 formulation of the gravitational field equations <code>G_μν + Λ g_μν = (8πG / c⁴) T_μν</code>, general relativity and quantum gravity were taught across two disconnected pedagogical silos. At one extreme stood qualitative popular expositions built around two-dimensional rubber-sheet analogies—metaphors that obscure why time dilation rather than spatial curvature dominates terrestrial gravity, why gravitational waves are transverse spin-2 tidal strains rather than scalar acoustic ripples, and why black-hole event horizons possess thermodynamic entropy proportional to surface area rather than interior volume. At the opposite extreme stood classical differential-geometry treatises drafted prior to 2015, before humanity had ever recorded a single direct gravitational-wave strain transient, before horizon-scale millimeter Very Long Baseline Interferometry (<code>VLBI</code>) resolved the photon rings of supermassive black holes, before spaceborne drag-free accelerometers verified the Weak Equivalence Principle to <code>10⁻¹⁵</code>, and before replica-wormhole Quantum Extremal Surfaces (<code>QES</code>) and dynamical dark-energy spectroscopic surveys reshaped modern theoretical physics.</p>
+<p>Between September 2015 and December 2026, observational and theoretical spacetime physics underwent a structural transformation across five interlocking frontiers:</p>
+<ol><li><strong>High-Rate Multi-Messenger Gravitational-Wave Interferometry (<code>2015–2026</code>):</strong> Beginning with <code>GW150914</code> (<code>14 September 2015</code>) and the binary neutron-star kilonova <code>GW170817</code> (<code>17 August 2017</code>, constraining the fractional speed difference between gravity and light to <code>|c_gw - c| / c ≤ 4.2 × 10⁻¹⁶</code>), the LIGO–Virgo–KAGRA (<code>LVK</code>) network deployed <code>300</code>-meter filter-cavity frequency-dependent quantum squeezed light throughout its Fourth Observing Run (<code>O4</code>, <code>2023–2026</code>). Through the <code>GWTC-4.0</code> (<code>arXiv:2508.18082</code>) and <code>GWTC-5.0</code> (<code>arXiv:2605.27090</code>, <code>arXiv:2607.19293</code>, <code>arXiv:2612.24172</code>) catalog releases, cumulative confirmed compact-binary coalescences reached <strong><code>390</code> events</strong>, transforming strong-field general relativity into a precision statistical discipline.</li><li><strong>Horizon-Scale Black-Hole Ray-Tracing and Galactic-Center Astrometry (<code>2019–2026</code>):</strong> The Event Horizon Telescope (<code>EHT</code>) <code>1.3 mm</code> global <code>VLBI</code> array resolved the relativistic shadow and magnetically arrested disk (<code>MAD</code>) polarization structure of <code>M87*</code> (<code>6.5 × 10⁹ M_⊙</code>, ring diameter <code>42.0 ± 3.0 µas</code>) and <code>Sagittarius A*</code> (<code>4.15 × 10⁶ M_⊙</code>, ring diameter <code>51.8 ± 2.3 µas</code>), while the VLT <code>GRAVITY</code> near-infrared interferometer measured the <code>12.16 arcmin/orbit</code> Schwarzschild pericenter precession and gravitational redshift of star <code>S2</code> deep inside the Galactic Center potential well.</li><li><strong>Sub-Millimeter Optical Clock Metrology and Multi-GNSS Relativistic Engineering (<code>2018–2026</code>):</strong> Transportable <code>⁸⁷Sr</code> optical lattice clocks measured gravitational redshift across a <code>450 m</code> elevation differential at Tokyo Skytree (<code>Δf/f = 4.91 × 10⁻¹⁴</code>), while JILA resolved gravitational time dilation across a <strong><code>1.0 mm</code></strong> cold-atom cloud (<code>Δf/f = 1.09 × 10⁻¹⁹</code>). Simultaneously, accidental eccentric orbit injection of Galileo satellites <code>GSAT0201</code> and <code>GSAT0202</code> (<code>e = 0.162</code>, producing <code>±380.7 ns</code> periodic relativistic clock excursions) turned global navigation satellite constellations (<code>GPS</code>, <code>Galileo</code>, <code>BeiDou-3</code>) into permanent orbital laboratories for general relativity.</li><li><strong>Precision Cosmological Tensions and Nanohertz Gravitational-Wave Backgrounds (<code>2023–2026</code>):</strong> James Webb Space Telescope (<code>JWST</code>) Cepheid photometry confirmed the <code>&gt;5.0σ</code> Hubble expansion-rate tension between early-universe <code>Planck</code> Cosmic Microwave Background inference (<code>H₀ = 67.4 ± 0.5 km s⁻¹ Mpc⁻¹</code>) and late-universe distance ladders (<code>H₀ = 73.04 ± 1.04 km s⁻¹ Mpc⁻¹</code>). Concurrently, the Dark Energy Spectroscopic Instrument (<code>DESI DR1</code> and <code>DESI DR2</code>, <code>arXiv:2503.14738</code>, mapping over <code>14 million</code> galaxies and quasars) uncovered <code>2.8σ–4.2σ</code> evidence for time-evolving dynamical dark energy (<code>w₀ &gt; -1, w_a &lt; 0</code>), while the <code>NANOGrav</code> 15-Year Pulsar Timing Array detected the quadrupolar <strong>Hellings–Downs</strong> cross-correlation of a nanohertz stochastic gravitational-wave background.</li><li><strong>Holographic Emergent Spacetime, Quantum Error Correction, and the Unitary Page Curve (<code>2019–2026</code>):</strong> Semiclassical gravitational path integrals incorporating Quantum Extremal Surfaces and the <strong>Island Formula</strong> reproduced the unitary <strong>Page Curve</strong> of black-hole evaporation without violating horizon smoothness, while discrete <code>SU(2)</code> <strong>Loop Quantum Gravity</strong> (<code>LQG</code>) spin-network kinematics and <strong>AdS/CFT</strong> holographic stabilizer quantum error-correcting tensor networks (<code>HaPPY</code> codes) established concrete mathematical bridges between quantum entanglement and spacetime geometry.</li></ol>
+<h3 id="u00_s3">Pedagogical Architecture of This Institutional Monograph</h3>
+<p>This volume is authored as a rigorous graduate reference and engineering handbook designed for physicists, astrophysicists, satellite navigation (<code>GNSS/PNT</code>) engineers, scientific software architects, and advanced STEM researchers. Every chapter integrates four non-negotiable pillars:</p>
+<ul><li><strong>Physical Paradox or Operational System First:</strong> Every mathematical formalism is anchored in an actual physical measurement, satellite telemetry stream, interferometer noise budget, or astrophysical dataset before abstract tensor definitions are introduced.</li><li><strong>Unabridged Mechanism and Tensor Derivation:</strong> Concepts are derived from first principles—from <code>SO⁺(1,3)</code> and <code>SL(2,C)</code> Lie algebras, Levi-Civita connections, variational Einstein–Hilbert actions, and <code>3+1</code> <code>ADM/BSSN</code> foliations to Boyer–Lindquist Carter constants, matched-filter inner products, and <code>SU(2)</code> holonomy-flux operators.</li><li><strong>Exclusive Experimental Systematics and Engineering Failure Postmortems:</strong> Real scientific computing and experimental physics fail at subtle systematic boundaries. Across Chapters <code>1</code> through <code>16</code>, we dissect sixteen distinct real-world failure modes and systematic audits—from the <code>CERN OPERA</code> <code>73 ns</code> fiber-optic timing anomaly, <code>Galileo</code> eccentric-orbit clock excursions, and <code>LIGO-Livingston</code> <code>GW170817</code> instrumental glitches to unstabilized <code>ADM</code> numerical relativity blow-ups, <code>BICEP2</code> polarized dust foregrounds, and floating-point horizon cancellation.</li><li><strong>Deterministic Executable Python Verification Laboratories:</strong> Every chapter concludes with a self-contained, zero-dependency Python 3 computational laboratory (<code>if __name__ == "__main__":</code>) that reproduces the chapter's physical invariants numerically, complemented by <code>26</code> publication-grade <code>300 DPI</code> computational figures generated from our deterministic <code>SciPy</code> / <code>SymPy</code> / <code>NumPy</code> benchmark suite.</li></ul>
+<hr/>
+<h2 id="u00_s4">2. Sign Conventions, Tensor Index Rules, and Differential Geometry Notation</h2>
+<p>One of the most frequent sources of sign errors in computational relativity arises from mixing incompatible metric, Riemann-tensor, and Einstein-tensor conventions across textbooks and simulation codes. Throughout all sixteen chapters and executable laboratories in this monograph, we enforce the <strong>Misner–Thorne–Wheeler (<code>MTW</code> <code>(+, +, +)</code>) / Carroll / Wald Lorentzian East-Coast Convention</strong>:</p>
+<h3 id="u00_s5">2.1 Metric Signature and Index Alphabets</h3>
+<ol><li><strong>Spacetime Metric Signature (<code>(-, +, +, +)</code>):</strong> In local inertial Minkowski coordinates <code>x^μ = (x⁰, x¹, x², x³) = (ct, x, y, z)</code>, the flat metric tensor <code>η_μν</code> and its inverse <code>η^μν</code> take the diagonal form:</li></ol>
+<pre><code>η_μν = η^μν = diag(-1, +1, +1, +1)
+
+Infinitesimal Line Element:
+  ds² = g_μν dx^μ dx^ν
+
+Causal Interval Classification:
+  • ds² &lt; 0  : Timelike separation  (proper time dτ = √(-ds²) / c &gt; 0)
+  • ds² = 0  : Null / Lightlike     (photon &amp; graviton bicharacteristics)
+  • ds² &gt; 0  : Spacelike separation (proper distance ds = √(+ds²) &gt; 0)</code></pre>
+<ol><li><strong>Index Conventions and Einstein Summation:</strong></li></ol>
+<ul><li><strong>Greek indices (<code>μ, ν, ρ, σ, α, β ∈ {0, 1, 2, 3}</code>)</strong> run over all four spacetime dimensions (<code>0</code> denotes the temporal coordinate <code>x⁰ = ct</code>, unless explicitly stated in coordinate time <code>t</code> for astronomical metrics).</li><li><strong>Latin spatial indices (<code>i, j, k, l ∈ {1, 2, 3}</code>)</strong> run strictly over three-dimensional spatial hypersurfaces <code>Σ_t</code>.</li><li><strong>Latin frame/tetrad indices (<code>a, b, c, d ∈ {0, 1, 2, 3}</code> with hats <code>e_â^μ</code>)</strong> denote local orthonormal Lorentz frames satisfying <code>g_μν e_â^μ e_b̂^ν = η_âb̂</code>.</li><li>Repeated upper (contravariant) and lower (covariant) indices are implicitly summed (<code>A^μ B_μ ≡ ∑_{μ=0}³ A^μ B_μ</code>).</li></ul>
+<ol><li><strong>Symmetrization, Antisymmetrization, and Covariant Operators:</strong></li></ol>
+<pre><code>Symmetrization &amp; Antisymmetrization:
+  T_(μν) = (1/2) (T_μν + T_νμ)
+  T_[μν] = (1/2) (T_μν - T_νμ)
+
+Partial &amp; Covariant Derivatives:
+  ∂_μ ≡ ∂ / ∂x^μ
+  ∇_μ V^ν = ∂_μ V^ν + Γ^ν_μλ V^λ
+  ∇_μ ω_ν = ∂_μ ω_ν - Γ^λ_μν ω_λ
+
+Levi-Civita Metric-Compatible Torsion-Free Connection:
+  Γ^λ_μν = (1/2) g^λσ (∂_μ g_νσ + ∂_ν g_σμ - ∂_σ g_μν)
+
+Wave / d'Alembertian Operator:
+  □ φ ≡ g^μν ∇_μ ∇_ν φ = (1 / √(-g)) ∂_μ ( √(-g) g^μν ∂_ν φ )
+  In flat Minkowski coordinates: □ = -(1/c²) ∂²/∂t² + ∇²</code></pre>
+<h3 id="u00_s6">2.2 Curvature Tensor and Field Equation Sign Conventions (<code>MTW (+, +, +)</code>)</h3>
+<pre><code>Riemann Curvature Tensor:
+  R^ρ_σμν = ∂_μ Γ^ρ_νσ - ∂_ν Γ^ρ_μσ + Γ^ρ_μλ Γ^λ_νσ - Γ^ρ_νλ Γ^λ_μσ
+  (Commutator on covectors: [∇_μ, ∇_ν] ω_σ = R^ρ_σμν ω_ρ)
+
+Ricci Tensor (Contraction on 1st and 3rd Indices):
+  R_μν = R^λ_μλν
+
+Ricci Scalar Curvature:
+  R = g^μν R_μν
+
+Einstein Tensor &amp; Contracted Bianchi Identity:
+  G_μν = R_μν - (1/2) R g_μν,     ∇^μ G_μν ≡ 0
+
+Einstein Field Equations (with Cosmological Constant Λ):
+  G_μν + Λ g_μν = (8πG / c⁴) T_μν</code></pre>
+<p>Under this <code>(-, +, +, +)</code> and <code>(+, +, +)</code> convention, a perfect fluid with rest-frame energy density <code>ρ c²</code> and isotropic pressure <code>P</code> has stress-energy tensor <code>T_μν = (ρ + P/c²) u_μ u_ν + P g_μν</code> (normalized to <code>u_μ u^μ = -c²</code>), so <code>T_00 = +ρ c² &gt; 0</code> in a local orthonormal rest frame, and positive dark-energy cosmological constant <code>Λ &gt; 0</code> corresponds to vacuum energy density <code>ρ_Λ c² = Λ c⁴ / (8πG) &gt; 0</code> and negative vacuum pressure <code>P_Λ = -ρ_Λ c²</code>.</p>
+<hr/>
+<h2 id="u00_s7">3. CODATA 2022 and IAU Nominal Physical &amp; Astronomical Constants</h2>
+<p>To ensure exact numerical consistency across every analytical equation, orbital simulation, gravitational-wave matched filter, and quantum-gravity eigenvalue benchmark in Chapters <code>1</code>–<code>16</code>, Table <code>0.1</code> codifies the reference constants adopted throughout our verification suite (<code>CODATA 2022</code> / <code>NIST</code>, Mohr et al. <code>2025</code>, <code>Rev. Mod. Phys. 97, 025002</code>, <code>arXiv:2409.03787</code>, and <code>IAU 2015 Resolution B3</code> nominal conversion constants).</p>
+<table><thead><tr><th>Physical / Astronomical Quantity</th><th>Symbol</th><th>Verified Reference Value</th><th>SI Unit</th></tr></thead><tbody><tr><td>Speed of light in vacuum</td><td><code>c</code></td><td><code>299,792,458</code> (exact)</td><td><code>m s⁻¹</code></td></tr><tr><td>Newtonian constant of gravitation</td><td><code>G</code></td><td><code>6.67430 × 10⁻¹¹</code></td><td><code>m³ kg⁻¹ s⁻²</code></td></tr><tr><td>Reduced Planck constant</td><td><code>ħ = h / (2π)</code></td><td><code>1.054571817 × 10⁻³⁴</code></td><td><code>J s</code></td></tr><tr><td>Boltzmann constant</td><td><code>k_B</code></td><td><code>1.380649 × 10⁻²³</code> (exact)</td><td><code>J K⁻¹</code></td></tr><tr><td>Effective spacetime elastic stiffness</td><td><code>c⁴ / (8πG)</code></td><td><code>4.8155 × 10⁴²</code></td><td><code>N</code> (<code>J m⁻¹</code>)</td></tr><tr><td>WGS-84 geocentric gravitational parameter</td><td><code>GM_⊕</code></td><td><code>3.986004418 × 10¹⁴</code></td><td><code>m³ s⁻²</code></td></tr><tr><td>WGS-84 Earth equatorial radius</td><td><code>R_⊕</code></td><td><code>6,378,137.0</code></td><td><code>m</code></td></tr><tr><td>WGS-84 Earth dynamical form factor (<code>J₂</code>)</td><td><code>J₂</code></td><td><code>1.08262668 × 10⁻³</code></td><td>dimensionless</td></tr><tr><td>Earth mean rotation angular velocity</td><td><code>ω_⊕</code></td><td><code>7.2921151467 × 10⁻⁵</code></td><td><code>rad s⁻¹</code></td></tr><tr><td>IERS reference geoid potential</td><td><code>Φ₀ / c²</code></td><td><code>-6.969290134 × 10⁻¹⁰</code></td><td>dimensionless</td></tr><tr><td>IAU nominal solar gravitational parameter</td><td><code>GM_⊙</code></td><td><code>1.3271244 × 10²⁰</code></td><td><code>m³ s⁻²</code></td></tr><tr><td>Nominal solar mass (<code>GM_⊙ / G</code>)</td><td><code>M_⊙</code></td><td><code>1.98841 × 10³⁰</code></td><td><code>kg</code></td></tr><tr><td>Solar Schwarzschild radius (<code>2 GM_⊙ / c²</code>)</td><td><code>r_{s,⊙}</code></td><td><code>2,953.25</code></td><td><code>m</code></td></tr><tr><td>Terrestrial Schwarzschild radius (<code>2 GM_⊕ / c²</code>)</td><td><code>r_{s,⊕}</code></td><td><code>8.870056 × 10⁻³</code> (<code>8.87 mm</code>)</td><td><code>m</code></td></tr><tr><td>Astronomical Unit</td><td><code>AU</code></td><td><code>149,597,870,700</code> (exact)</td><td><code>m</code></td></tr><tr><td>Parsec &amp; Megaparsec</td><td><code>pc</code>, <code>Mpc</code></td><td><code>3.085677581 × 10¹⁶</code>, <code>3.085677581 × 10²²</code></td><td><code>m</code></td></tr><tr><td>Planck length (<code>√(ħG / c³)</code>)</td><td><code>ℓ_P</code></td><td><code>1.616255 × 10⁻³⁵</code></td><td><code>m</code></td></tr><tr><td>Planck time (<code>√(ħG / c⁵)</code>)</td><td><code>t_P</code></td><td><code>5.391247 × 10⁻⁴⁴</code></td><td><code>s</code></td></tr><tr><td>Planck mass (<code>√(ħc / G)</code>)</td><td><code>m_P</code></td><td><code>2.176434 × 10⁻⁸</code></td><td><code>kg</code></td></tr></tbody></table>
+<hr/>
+<h2 id="u00_s8">4. Computational Reproducibility Manifest and Benchmark Summary</h2>
+<p>Every quantitative plot and numerical claim in this monograph is backed by deterministic Python 3 simulation scripts (<code>scripts/run_real_experiments.py</code> and the sixteen self-contained chapter laboratories). Table <code>0.2</code> summarizes the primary benchmark invariants recorded in <code>benchmarks/results.json</code> (<code>CPython 3.11.18</code>, <code>NumPy 2.4.0</code>, <code>SciPy 1.17.1</code>, <code>SymPy 1.14.0</code>):</p>
+<table><thead><tr><th>Domain &amp; Chapter Anchor</th><th>Physical Observable / Numerical Experiment</th><th>Verified Output (<code>benchmarks/results.json</code>)</th></tr></thead><tbody><tr><td><strong>Ch 01 — Muon Kinematics</strong></td><td>Atmospheric muon (<code>β = 0.9994</code>, <code>γ = 28.8718</code>) <code>15 km</code> sea-level survival</td><td><code>SR = 45.42%</code> vs <code>Classical = 1.27 × 10⁻¹⁰</code></td></tr><tr><td><strong>Ch 01 — Lorentz Lie Group</strong></td><td>Orthogonal boosts (<code>β_x = β_y = 0.6</code>) Thomas–Wigner rotation angle</td><td><code>θ_W = 12.6804°</code> (<code>||[L_y, L_x]||_F = 0.8795</code>)</td></tr><tr><td><strong>Ch 02 — Causal Projection</strong></td><td>Andromeda walking simultaneity shift (<code>1.34 m/s</code>) &amp; blazar <code>0.99c</code> jet</td><td><code>±4.142 days</code> M31 shift; peak <code>β_app = 7.018c</code></td></tr><tr><td><strong>Ch 06 — Strong-Field Orbits</strong></td><td><code>Sgr A*</code> star <code>S2</code> (<code>e = 0.884649</code>) Schwarzschild apsidal precession</td><td><code>12.156'/orbit</code> (analytic) vs <code>12.167'/orbit</code> (<code>DOP853</code>)</td></tr><tr><td><strong>Ch 07 — Multi-GNSS Clocks</strong></td><td>Secular clock drift (<code>ISS</code> / Zero-Crossing / <code>GPS</code> / <code>BeiDou-3</code> / <code>Galileo</code>)</td><td><code>-24.402</code> / <code>0.00 @ 3,171.22 km</code> / <code>+38.574</code> / <code>+39.618</code> / <code>+40.796 µs/day</code></td></tr><tr><td><strong>Ch 07 — Optical Geodesy</strong></td><td>Eccentric Galileo <code>e = 0.162</code> peak &amp; <code>⁸⁷Sr</code> <code>450 m</code> / <code>1 mm</code> redshifts</td><td><code>±380.70 ns</code> (<code>12.94 h</code>); <code>4.910 × 10⁻¹⁴</code> &amp; <code>1.091 × 10⁻¹⁹</code></td></tr><tr><td><strong>Ch 08 — EHT Ray-Tracing</strong></td><td>Predicted GR shadow diameter vs <code>1.3 mm</code> EHT VLBI (<code>M87*</code> &amp; <code>Sgr A*</code>)</td><td><code>M87*: 39.69</code> (<code>42.0±3.0 µas</code>); <code>Sgr A*: 52.10</code> (<code>51.8±2.3 µas</code>)</td></tr><tr><td><strong>Ch 09 — GW Matched Filter</strong></td><td><code>GW150914</code> (<code>M_c = 28.10 M_⊙</code>) raw colored-noise vs PSD-whitened SNR</td><td>Raw <code>SNR = 3.19</code> → Whitened Matched-Filter <code>SNR = 44.36</code></td></tr><tr><td><strong>Ch 11 — DESI DR2 Cosmology</strong></td><td>Hubble tension (<code>Planck</code> vs <code>JWST</code>) &amp; <code>DESI DR2</code> (<code>w₀=-0.75, w_a=-0.86</code>)</td><td><code>5.0σ</code> (<code>67.4</code> vs <code>73.04</code>); BAO <code>D_M/r_d</code> shifts up to <code>-2.29%</code></td></tr><tr><td><strong>Ch 13–15 — Quantum Gravity</strong></td><td><code>1 M_⊙</code> <code>T_H</code>, Page transition <code>t_Page</code>, <code>LQG</code> area gap <code>A_min</code>, <code>AdS₃</code> RT</td><td><code>6.170 × 10⁻⁸ K</code>; <code>0.6018 τ_evap</code>; <code>5.1693 ℓ_P²</code>; <code>|ΔS/S| = 9.1 × 10⁻⁵</code></td></tr></tbody></table>
+<hr/>
+<h2 id="u00_s9">5. Academic Integrity, Originality, and Scope Notice</h2>
+<ol><li><strong>100% Original Monograph Authoring:</strong> Every chapter, derivation, pedagogical narrative, failure postmortem, computational plot, and Python code listing in this book was authored from scratch by <strong>Nguyen Van Kien</strong> (<code>Kien Tech Publishing</code>). No prose, figure, or proprietary problem set has been copied or adapted from any commercial textbook or handbook. All empirical measurements and physical constants reference primary peer-reviewed scientific publications, public astronomical archives (<code>GWOSC</code>, <code>EHT</code>, <code>NANOGrav</code>, <code>DESI</code>, <code>Planck</code>, <code>CODATA/NIST</code>), and open-access <code>arXiv</code> preprints cataloged in the Appendix Bibliography (<code>[REF-01]</code> through <code>[REF-40]</code>).</li><li><strong>Distinction Between Exact Solutions, Observational Data, and Reduced-Order Models:</strong> Following strict scientific verification standards, each chapter explicitly distinguishes exact analytical theorems, direct observational measurements (with published <code>1σ</code> uncertainties), and reduced-order numerical demonstrations designed for single-workstation execution. Where composite observatory pipeline software architectures are illustrated, reserved <code>IETF RFC 2606</code> <code>.example</code> domains (<code>telemetry.gw-obs.example</code>) are used.</li></ol>
+<hr style='margin:36px 0;border:none;border-top:1px solid #cbd5e1;'/>
+<div class="part-banner">PART I — LORENTZIAN GEOMETRY, CAUSAL STRUCTURE, AND RELATIVISTIC FIELD THEORY</div>
+<h1 id="u01_s1">Chapter 1: Minkowski Geometry, Lorentz Lie Algebras, SL(2,C) Spinor Maps, and High-Energy Particle Kinematics</h1>
+<h2 id="u01_s2">1.1 The Atmospheric Cosmic-Ray Muon Survival Paradox and Failure of Galilean Kinematics</h2>
+<p>Every square meter of Earth's ocean surface is struck continuously by approximately <code>10,000</code> relativistic muons (<code>μ⁻</code> and <code>μ⁺</code>) per minute. These secondary leptons originate near the tropopause and lower stratosphere—at typical production altitudes around <code>H = 15.0 km</code>—when primary galactic cosmic-ray protons and alpha nuclei (<code>10 GeV</code> to <code>100 TeV</code>) collide inelastically with atmospheric nitrogen (<code>¹⁴N</code>) and oxygen (<code>¹⁶O</code>) targets. Those hadronic cascades generate short-lived charged pions (<code>π±</code>, mean proper lifetime <code>τ_π = 26.033 ns</code>), which decay almost immediately via the weak interaction (<code>π⁻ → μ⁻ + ν̄_μ</code> and <code>π⁺ → μ⁺ + ν_μ</code>) into high-energy muons carrying rest mass <code>m_μ c² = 105.6583755 MeV</code> (<code>[REF-11]</code>).</p>
+<p>Measured at rest inside an underground scintillation stopper or muon storage ring, the muon is an unstable particle whose weak-decay channel (<code>μ⁻ → e⁻ + ν̄_e + ν_μ</code>) follows strict exponential survival statistics with a Particle Data Group (<code>PDG</code>) mean proper lifetime of:</p>
+<pre><code>τ₀ = 2.1969811 ± 0.0000022 µs     (2.1969811 × 10⁻⁶ s)</code></pre>
+<p>Consider a mono-energetic benchmark cohort of atmospheric muons descending vertically from <code>H = 15,000.0 m</code> toward a sea-level Cherenkov counter (<code>h = 0.0 m</code>) at dimensionless speed <code>β = v / c = 0.9994</code>, corresponding to total relativistic energy <code>E_μ = 3.0506 GeV</code> (the median momentum band routinely sampled in sea-level cosmic-ray spectrometers). Using the exact CODATA 2022 vacuum speed of light <code>c = 299,792,458 m s⁻¹</code> (<code>[REF-11]</code>), we evaluate what pre-relativistic Newtonian kinematics predicts for the surviving flux at sea level.</p>
+<p>Under Galilean space and time (<code>t' = t</code>), an internal atomic or weak-decay clock ticks at an identical universal rate regardless of the particle's translational velocity relative to Earth's surface. In one mean lifetime <code>τ₀</code>, a muon traveling at <code>v = 0.9994 c = 2.9961258 × 10⁸ m s⁻¹</code> traverses a characteristic classical e-folding decay distance <code>L_Newton</code>:</p>
+<pre><code>Classical Galilean Decay Length and Sea-Level Survival (H = 15,000 m, β = 0.9994):
+  L_Newton = β c τ₀
+           = (0.9994) × (299,792,458 m s⁻¹) × (2.1969811 × 10⁻⁶ s)
+           = 658.2422 m  (≈ 658.24 m)
+
+  Number of Elapsed Mean Lifetimes Across 15.0 km:
+    N_lifetimes = H / L_Newton = 15,000.0 m / 658.2422 m = 22.7880 lifetimes
+
+  Predicted Classical Sea-Level Survival Fraction:
+    P_Newton(h = 0) = N(0) / N₀ = exp(-H / L_Newton)
+                    = exp(-22.7880)
+                    = 1.2686 × 10⁻¹⁰   (or 1.27 × 10⁻⁸ %)</code></pre>
+<p>If Galilean kinematics governed high-velocity particle transport, fewer than two muons out of every ten billion produced at <code>15 km</code> altitude could reach sea level. Even if a primary hadronic shower generated <code>10⁸</code> pions in the upper atmosphere, a sea-level scintillator paddle would register virtually zero coincidences. Yet beginning with Bruno Rossi and David B. Hall's <code>1941</code> Mount Evans / Denver iron-absorber measurements (<code>[REF-05]</code>) and David H. Frisch and James H. Smith's <code>1963</code> Mount Washington (<code>1,910 m</code>) to Cambridge (<code>3 m</code>) time-of-flight experiment, particle detectors consistently record nearly half of the <code>β = 0.9994</code> cohort arriving intact at sea level.</p>
+<p>Special relativity (<code>[REF-01, REF-02]</code>) resolves this ten-order-of-magnitude discrepancy without modifying the internal weak-interaction coupling constant <code>G_F</code> of the muon. Instead, spacetime itself enforces invariance of the four-dimensional Lorentzian interval <code>ds² = -c² dt² + dx² + dy² + dz²</code> between production event <code>A</code> and decay event <code>B</code>. Along the muon's timelike worldline (<code>dx = v dt, dy = dz = 0</code>), its co-moving proper time increment <code>dτ</code> is related to terrestrial laboratory coordinate time <code>dt</code> by:</p>
+<pre><code>Relativistic Time Dilation and Dual-Frame Invariance (β = 0.9994):
+  ds² = -c² dτ² = -c² dt² + v² dt² = -c² dt² (1 - β²)
+
+  Lorentz Factor:
+    γ = (1 - β²)^(-1/2) = (1 - 0.9994²)^(-1/2)
+      = (0.00119964)^(-1/2) = 28.871845   (≈ 28.8718)
+
+  1. Terrestrial Laboratory Frame S (Time Dilation of Decay Clock):
+     Δt_mean = γ τ₀ = (28.871845) × (2.1969811 µs) = 63.4309 µs
+     L_SR    = γ β c τ₀ = γ L_Newton = 19,004.69 m
+     P_SR(0) = exp(-15,000.0 m / 19,004.69 m) = exp(-0.789279) = 0.45417  (45.42%)
+
+  2. Co-Moving Muon Rest Frame S' (Lorentz Contraction of Atmosphere):
+     H'      = H / γ = 15,000.0 m / 28.871845 = 519.537 m
+     Δτ_flight = H' / (β c) = 519.537 m / (2.996126 × 10⁸ m s⁻¹) = 1.73403 µs
+     P_SR(0) = exp(-Δτ_flight / τ₀) = exp(-1.73403 / 2.1969811) = 0.45417  (45.42%)</code></pre>
+<p>Notice the exact structural duality between the two inertial descriptions. In the terrestrial observatory frame <code>S</code>, the atmospheric column remains <code>15,000.0 m</code> deep, while the moving muon's mean coordinate lifetime stretches by <code>γ = 28.8718</code> from <code>2.197 µs</code> to <code>63.431 µs</code>, expanding its e-folding attenuation length from <code>658.24 m</code> to <code>19,004.69 m</code>. In the muon's co-moving rest frame <code>S'</code>, the muon is stationary (<code>p⃗' = 0</code>), its internal weak-decay lifetime remains strictly <code>τ₀ = 2.1969811 µs</code>, and Earth's surface rushes upward at <code>0.9994 c</code> across a Lorentz-contracted atmospheric thickness of only <code>H' = 519.54 m</code>, requiring <code>1.7340 µs</code> (<code>0.7893 τ₀</code>) of proper time. Both frames compute an identical scalar observable—the surviving probability <code>P_SR = 0.4542</code> (<code>45.42%</code>)—because <code>Δτ / τ₀</code> is a Lorentz scalar invariant.</p>
+<figure><img src="../assets/cgrq_en_fig_ch01_muon_flux_altitude.png" alt="Figure 1.2: Cosmic-Ray Muon Survival Profile Descending from 15 km to Sea Level (β = 0.9994, γ = 28.8718) — Relativistic Lorentz Dilation (45.42%) vs Classical Decay Collapse"/><figcaption>Figure 1.2: Cosmic-Ray Muon Survival Profile Descending from 15 km to Sea Level (β = 0.9994, γ = 28.8718) — Relativistic Lorentz Dilation (45.42%) vs Classical Decay Collapse</figcaption></figure>
+<p><strong>Figure 1.2</strong> plots the deterministic altitude attenuation curves extracted from our benchmark verification suite (<code>benchmarks/results.json</code>), contrasting relativistic Lorentz dilation (<code>L_SR = 19,004.69 m</code>) against classical decay (<code>L_Newton = 658.24 m</code>) across the <code>15.0 km</code> tropospheric column. Table <code>1.1</code> tabulates the numerical checkpoint values at representative atmospheric altitudes from stratosphere to sea level.</p>
+<table><thead><tr><th>Atmospheric Altitude <code>h</code> (<code>km</code>)</th><th>Propagation Depth <code>D = 15 - h</code> (<code>m</code>)</th><th>Co-Moving Proper Time <code>Δτ</code> (<code>µs</code>)</th><th>Relativistic Survival <code>N_SR(h) / N₀</code></th><th>Relativistic Percentage (<code>%</code>)</th><th>Classical Survival <code>N_Newton(h) / N₀</code></th><th>Discrepancy Ratio <code>N_SR / N_Newton</code></th></tr></thead><tbody><tr><td><code>15.0</code> (Production)</td><td><code>0.0</code></td><td><code>0.0000</code></td><td><code>1.00000</code></td><td><code>100.00%</code></td><td><code>1.0000 × 10⁰</code></td><td><code>1.00 × 10⁰</code></td></tr><tr><td><code>14.0</code></td><td><code>1,000.0</code></td><td><code>0.1156</code></td><td><code>0.94874</code></td><td><code>94.87%</code></td><td><code>2.1889 × 10⁻¹</code></td><td><code>4.33 × 10⁰</code></td></tr><tr><td><code>12.0</code></td><td><code>3,000.0</code></td><td><code>0.3468</code></td><td><code>0.85397</code></td><td><code>85.40%</code></td><td><code>1.0487 × 10⁻²</code></td><td><code>8.14 × 10¹</code></td></tr><tr><td><code>10.0</code> (Jet Cruise)</td><td><code>5,000.0</code></td><td><code>0.5780</code></td><td><code>0.76867</code></td><td><code>76.87%</code></td><td><code>5.0247 × 10⁻⁴</code></td><td><code>1.53 × 10³</code></td></tr><tr><td><code>7.5</code></td><td><code>7,500.0</code></td><td><code>0.8670</code></td><td><code>0.67392</code></td><td><code>67.39%</code></td><td><code>1.1263 × 10⁻⁵</code></td><td><code>5.98 × 10⁴</code></td></tr><tr><td><code>5.0</code> (High Alpine)</td><td><code>10,000.0</code></td><td><code>1.1560</code></td><td><code>0.59085</code></td><td><code>59.09%</code></td><td><code>2.5247 × 10⁻⁷</code></td><td><code>2.34 × 10⁶</code></td></tr><tr><td><code>2.5</code></td><td><code>12,500.0</code></td><td><code>1.4450</code></td><td><code>0.51802</code></td><td><code>51.80%</code></td><td><code>5.6594 × 10⁻⁹</code></td><td><code>9.15 × 10⁷</code></td></tr><tr><td><code>0.0</code> (Sea Level)</td><td><code>15,000.0</code></td><td><code>1.7340</code></td><td><code>0.45417</code></td><td><code>45.42%</code></td><td><code>1.2686 × 10⁻¹⁰</code></td><td><code>3.58 × 10⁹</code></td></tr></tbody></table>
+<p>At sea level, special relativity enhances the surviving muon flux by a factor of <code>3.58 × 10⁹</code>. In modern circular muon colliders and the Fermilab Muon <code>g - 2</code> storage ring (<code>p_μ = 3.094 GeV/c</code>, magic Lorentz factor <code>γ = 29.30</code>, dilated lifetime <code>γ τ₀ = 64.37 µs</code>), this exact kinematic time-dilation factor enables precision spin-precession spectroscopy across hundreds of cyclotron revolutions before weak decay terminates the beam.</p>
+<hr/>
+<h2 id="u01_s3">1.2 Breakdown of Galilean Invariance in Maxwell's Wave Operator and Null Aether Searches</h2>
+<p>Historically, the incompatibility between Newtonian mechanics and electrodynamics surfaced long before high-energy meson beams were discovered. Newtonian dynamics (<code>F⃗ = m d²x⃗ / dt²</code> with distance-dependent central forces <code>F⃗(|x⃗₁ - x⃗₂|)</code>) is strictly invariant under the ten-parameter <strong>Galilei group</strong> <code>Gal(3)</code>, whose uniform boost along the <code>+x</code> axis at relative velocity <code>v</code> takes the form:</p>
+<pre><code>Galilean Coordinate Transformation (G_v):
+  t' = t
+  x' = x - v t
+  y' = y
+  z' = z</code></pre>
+<p>Because <code>d²x' / dt'² = d²(x - v t) / dt² = d²x / dt²</code>, second-order acceleration vanishes identically for constant <code>v</code>. However, in <code>1865</code> James Clerk Maxwell unified Gauss's laws, Faraday's law of induction, and the Ampere–Maxwell displacement-current law in vacuum (<code>ρ = 0, J⃗ = 0</code>), demonstrating that every Cartesian component <code>ψ(t, x, y, z)</code> of the electric field <code>E⃗</code> and magnetic field <code>B⃗</code> obeys the homogeneous linear hyperbolic wave equation:</p>
+<pre><code>□ ψ(t, x, y, z) ≡ ( -(1 / c²) ∂²/∂t² + ∂²/∂x² + ∂²/∂y² + ∂²/∂z² ) ψ = 0</code></pre>
+<p>where the propagation constant <code>c = (ε₀ μ₀)^(-1/2) = 299,792,458 m s⁻¹</code> depends exclusively on vacuum permittivity <code>ε₀</code> and permeability <code>μ₀</code> without reference to any emitter or observer velocity.</p>
+<p>Let us apply the multivariable chain rule to transform the differential operators <code>(∂/∂t, ∂/∂x)</code> under the Galilean boost <code>(t', x') = (t, x - v t)</code>:</p>
+<pre><code>First-Order Partial Derivative Chain Rule Under Galilean Boost:
+  ∂ / ∂t = (∂t' / ∂t) ∂/∂t' + (∂x' / ∂t) ∂/∂x' = ∂/∂t' - v ∂/∂x'
+  ∂ / ∂x = (∂t' / ∂x) ∂/∂t' + (∂x' / ∂x) ∂/∂x' = ∂/∂x'
+  ∂ / ∂y = ∂/∂y',     ∂ / ∂z = ∂/∂z'
+
+Second-Order Temporal and Spatial Operators:
+  ∂² / ∂t² = (∂/∂t' - v ∂/∂x')² = ∂²/∂t'² - 2 v ∂²/(∂t' ∂x') + v² ∂²/∂x'²
+  ∂² / ∂x² = ∂²/∂x'²
+
+Transformed Wave Operator in Galilean Frame S':
+  □ ψ = -(1 / c²) [ ∂²/∂t'² - 2 v ∂²/(∂t' ∂x') + v² ∂²/∂x'² ] ψ + (∂²/∂x'² + ∂²/∂y'² + ∂²/∂z'²) ψ
+      = [ -(1 / c²) ∂²/∂t'² + (2 v / c²) ∂²/(∂t' ∂x') + (1 - v² / c²) ∂²/∂x'² + ∂²/∂y'² + ∂²/∂z'² ] ψ</code></pre>
+<p>The Galilean-transformed wave operator ceases to be isotropic! It acquires a non-vanishing mixed spatio-temporal cross derivative <code>(2 v / c²) ∂²/(∂t' ∂x')</code> and an anisotropic longitudinal coefficient <code>(1 - v²/c²)</code>. Substituting a plane monochromatic wave <code>ψ = ψ₀ exp[i(k' x' - ω' t')]</code> yields the dispersion relation <code>(ω' + v k')² = c² k'²</code>, or phase velocities <code>v_phase = ω' / k' = ±c - v</code>.</p>
+<p>During the late nineteenth century, physicists contemplated three mutually exclusive resolutions to this structural clash between <code>Gal(3)</code> mechanics and <code>□ ψ = 0</code>:</p>
+<ol><li><strong>Luminiferous Aether Hypothesis (Preferred Rest Frame):</strong> Maxwell's equations hold in canonical form only inside one privileged absolute rest frame (the hypothetical elastic aether), while terrestrial laboratories moving through that medium at Earth's orbital velocity <code>v_⊕ ≈ 29.78 km s⁻¹</code> (<code>β_⊕ ≈ 9.93 × 10⁻⁵</code>) experience an anisotropic optical wind of order <code>β_⊕</code> (first-order aberration/Roemer tests) and <code>β_⊕² ≈ 9.87 × 10⁻⁹</code> (two-way round-trip interferometry).</li><li><strong>Ballistic Emission Theories (Ritz <code>1908</code>):</strong> Electrodynamics is modified so light propagates at <code>c</code> relative to its <em>emitting source</em> rather than an aether, preserving Galilean symmetry.</li><li><strong>Relativistic Reformulation of Spacetime Kinematics (Einstein <code>1905</code> <code>[REF-01]</code>):</strong> Maxwell's wave operator <code>□</code> is fundamentally exact in <em>every</em> inertial frame, whereas Galilean time <code>t' = t</code> is merely a low-velocity (<code>β ≪ 1</code>) singular truncation of a deeper four-dimensional symmetry group.</li></ol>
+<p>Empirical spectroscopy and precision interferometry systematically falsified the first two hypotheses across every accessible regime:</p>
+<ul><li><strong>Michelson–Morley Equal-Arm Interferometry (<code>1887</code>):</strong> Splitting a monochromatic beam across orthogonal <code>11 m</code> effective folded optical arms <code>L₁ = L₂ = L</code> on a mercury-floated sandstone table should produce a round-trip differential time delay <code>Δt = (2L/c)[(1 - β²)^(-1) - (1 - β²)^(-1/2)] ≈ (L/c) β²</code> between arms parallel and perpendicular to the aether wind. Rotating the interferometer by <code>90°</code> swaps the arms, predicting a fringe shift <code>ΔN = 2 L β_⊕² / λ ≈ 0.40</code> fringes at <code>λ = 590 nm</code>. Michelson and Morley measured <code>&lt; 0.01</code> fringes—null to within instrumental noise.</li><li><strong>Kennedy–Thorndike Unequal-Arm Interferometry (<code>1932</code>):</strong> George FitzGerald and Hendrik Lorentz initially attempted to salvage the aether by positing physical longitudinal compression of intermolecular forces <code>L(v) = L₀ √(1 - β²)</code> while retaining universal time <code>t' = t</code>. Roy Kennedy and Edward Thorndike tested an <em>unequal-arm</em> interferometer (<code>ΔL = L₁ - L₂ = 16 cm</code>) over six months as Earth's orbital velocity vector modulated against the solar barycenter. Pure length contraction without relativistic time dilation leaves an uncompensated round-trip phase drift <code>Δφ = (4π ΔL / λ₀) (v₁² - v₂²) / c²</code> modulated diurnally and seasonally. Their null result proved that clock frequencies must also dilate by <code>γ⁻¹ = √(1 - β²)</code>.</li><li><strong>Binary Pulsar &amp; Double-Star Ballistic Refutation (De Sitter <code>1913</code>, Brecher <code>1977</code>):</strong> If Ritz ballistic emission (<code>c' = c + v_source</code>) held, X-ray pulses emitted by a binary neutron star moving toward Earth (<code>+v_orb</code>) would overtake earlier pulses emitted while receding (<code>-v_orb</code>) across kiloparsec baselines (<code>D ≈ 1–10 kpc</code>), scrambling orbital light curves into multi-valued ghosts. Sharp sinusoidal X-ray eclipse timing from <code>Her X-1</code>, <code>Cen X-3</code>, and <code>SMC X-1</code> bounds source-velocity dependence <code>c' = c + k v_source</code> to <code>|k| &lt; 2 × 10⁻⁹</code>, while the <code>1964</code> CERN <code>π⁰ → γ + γ</code> time-of-flight measurement at <code>β_π = 0.99975</code> verified <code>|c_γ - c| / c &lt; 10⁻⁴</code> directly at ultra-relativistic emitter speeds.</li><li><strong>Modern Cryogenic Optical Resonator Bounds (<code>2015–2026</code>):</strong> Crossed ultra-low-expansion (<code>ULE</code>) and cryogenic silicon Fabry–Pérot optical cavities interrogated by frequency combs limit directional light-speed anisotropy to <code>|Δc / c| ≤ 10⁻¹⁸</code>—ten orders of magnitude tighter than Michelson and Morley's original sensitivity.</li></ul>
+<hr/>
+<h2 id="u01_s4">1.3 Einstein's Two Postulates, Minkowski Pseudo-Euclidean Geometry, and Hyperbolic Rapidity</h2>
+<p>In his June <code>1905</code> paper <em>Zur Elektrodynamik bewegter Körper</em> (<code>[REF-01]</code>), Albert Einstein discarded mechanical aether models entirely and elevated two operational physical principles into exact axioms of spacetime kinematics:</p>
+<ol><li><strong>Principle of Relativity (Equivalence of Inertial Frames):</strong> The fundamental laws of physics—encompassing both mechanics and electrodynamics—take identical mathematical form in all inertial frames of reference (frames in which force-free test bodies move along straight trajectories at constant velocity).</li><li><strong>Invariance of Vacuum Light Speed (<code>c</code>):</strong> Light propagates through empty space at a definite constant speed <code>c = 299,792,458 m s⁻¹</code> in every inertial frame, strictly independent of the state of motion of the emitting body or the receiving observer.</li></ol>
+<h3 id="u01_s5">1.3.1 First-Principles Derivation of the Lorentz Transformation and Metric Tensor <code>η_μν</code></h3>
+<p>Three years after Einstein's kinematic derivation, Hermann Minkowski (<code>1908</code> <code>[REF-02]</code>) revealed that these two postulates endow four-dimensional spacetime <code>ℝ^(1,3)</code> with a rigid pseudo-Euclidean metric structure. Let <code>x^μ = (x⁰, x¹, x², x³) = (ct, x, y, z)</code> and <code>x'^μ = (ct', x', y', z')</code> denote spacetime coordinates assigned to the same physical event by two inertial observers <code>S</code> and <code>S'</code> whose coordinate origins coincide at <code>x^μ = x'^μ = 0</code>.</p>
+<p>First, <strong>homogeneity of space and time</strong> together with Newton's first law demands that every force-free rectilinear worldline <code>x^i(t) = x₀^i + u^i t</code> in <code>S</code> maps to a rectilinear worldline <code>x'^i(t') = x'₀^i + u'^i t'</code> in <code>S'</code>. A smooth map <code>ℝ⁴ → ℝ⁴</code> carrying every affine line to an affine line and mapping the origin to the origin is necessarily linear (by the fundamental theorem of projective/affine geometry on <code>ℝ⁴</code> once light-cone causality excludes discontinuous field automorphisms):</p>
+<pre><code>x'^μ = Λ^μ_ν(v⃗) x^ν</code></pre>
+<p>Second, consider a spherical electromagnetic wavefront emitted from the common origin <code>x^μ = 0</code> at <code>t = t' = 0</code>. By the second postulate, the wavefront satisfies the null cone equation <code>-(x⁰)² + (x¹)² + (x²)² + (x³)² = 0</code> in <code>S</code> <em>if and only if</em> it satisfies <code>-(x'⁰)² + (x'¹)² + (x'²)² + (x'³)² = 0</code> in <code>S'</code>. Defining the diagonal Minkowski metric matrix <code>η_μν = diag(-1, +1, +1, +1)</code>, the quadratic form <code>Q(x) = η_μν x^μ x^ν</code> and the transformed quadratic form <code>Q'(x) = η_αβ Λ^α_μ Λ^β_ν x^μ x^ν</code> share the exact same three-dimensional null locus <code>Q(x) = 0</code>. Because <code>Q(x)</code> is an irreducible quadratic polynomial over <code>ℝ[x⁰, x¹, x², x³]</code>, Hilbert's Nullstellensatz (or elementary polynomial division along <code>x⁰ = ±√(x⃗ · x⃗)</code>) forces <code>Q'(x)</code> to be a scalar multiple of <code>Q(x)</code>:</p>
+<pre><code>ds'² ≡ η_αβ dx'^α dx'^β = κ(v⃗) η_μν dx^μ dx^ν ≡ κ(v⃗) ds²</code></pre>
+<p>Third, <strong>spatial isotropy</strong> implies that the conformal scale factor <code>κ(v⃗) = κ(|v⃗|)</code> can depend only on the magnitude <code>v = |v⃗|</code> of the relative boost speed, never on its spatial direction <code>v̂</code>. Inverting the transformation from <code>S'</code> back to <code>S</code> corresponds to relative velocity <code>-v⃗</code>, yielding <code>ds² = κ(|-v⃗|) ds'² = κ(v) [κ(v) ds²] = κ(v)² ds²</code>. Hence <code>κ(v)² = 1</code>, so <code>κ(v) = ±1</code>. Continuity with the identity transformation at <code>v = 0</code> (<code>Λ^μ_ν(0) = δ^μ_ν</code>, where <code>κ(0) = +1</code>) fixes <strong><code>κ(v) ≡ +1</code></strong> identically for all <code>0 ≤ v &lt; c</code>!</p>
+<p>Consequently, every homogeneous inertial transformation <code>Λ</code> must satisfy the fundamental pseudo-orthogonal matrix invariance identity:</p>
+<pre><code>Λ^T η Λ = η     ⇔     η_αβ Λ^α_μ Λ^β_ν = η_μν</code></pre>
+<p>Let us solve <code>Λ^T η Λ = η</code> explicitly for a standard boost along the <code>+x¹</code> axis (<code>S'</code> moving at <code>v = β c</code> along <code>+x</code> relative to <code>S</code>), leaving transverse coordinates unchanged (<code>x'² = x²</code>, <code>x'³ = x³</code>). Restricting to the <code>(x⁰, x¹)</code> plane:</p>
+<pre><code>2×2 Boost Ansatz Preserving -(dx'⁰)² + (dx'¹)² = -(dx⁰)² + (dx¹)²:
+  (Λ⁰_0)² - (Λ¹_0)² = 1
+  (Λ¹_1)² - (Λ⁰_1)² = 1
+  -Λ⁰_0 Λ⁰_1 + Λ¹_0 Λ¹_1 = 0</code></pre>
+<p>Preserving forward time orientation (<code>∂t'/∂t = Λ⁰_0 ≥ 1</code>) and right-handed spatial orientation (<code>det Λ = +1</code>), the first two hyperbolic identities are parameterized uniquely by a single real angle <code>φ ∈ (-∞, +∞)</code>—the <strong>hyperbolic rapidity</strong>:</p>
+<pre><code>Hyperbolic Rapidity Parameterization of a Standard Boost Along +x:
+  Λ⁰_0 = cosh φ,     Λ¹_0 = -sinh φ
+  Λ⁰_1 = -sinh φ,    Λ¹_1 = cosh φ
+
+  Spatial Origin of S' (x'¹ = 0  ⇒  x¹ = v t = β x⁰):
+    0 = x'¹ = (-sinh φ) x⁰ + (cosh φ) (β x⁰)   ⇒   tanh φ = β = v / c
+
+  Recovering γ and γβ from Hyperbolic Trigonometry (cosh²φ - sinh²φ = 1):
+    cosh φ = (1 - tanh²φ)^(-1/2) = (1 - β²)^(-1/2) = γ
+    sinh φ = tanh φ cosh φ = γ β
+    φ      = artanh(β) = (1/2) ln( (1 + β) / (1 - β) )
+
+  Explicit Standard Boost Matrix L_x(β):
+    [ ct' ]   [  cosh φ   -sinh φ   0   0 ] [ ct ]   [  γ     -γ β   0   0 ] [ ct ]
+    [ x'  ] = [ -sinh φ    cosh φ   0   0 ] [ x  ] = [ -γ β    γ     0   0 ] [ x  ]
+    [ y'  ]   [    0         0      1   0 ] [ y  ]   [  0      0     1   0 ] [ y  ]
+    [ z'  ]   [    0         0      0   1 ] [ z  ]   [  0      0     0   1 ] [ z  ]</code></pre>
+<p>Whereas Euclidean planar rotations <code>R(θ)</code> rotate orthogonal axes <code>(x, y)</code> in opposite senses (<code>+θ</code> and <code>+θ</code>) along invariant circles <code>x² + y² = r²</code>, a Lorentzian hyperbolic boost <code>L_x(φ)</code> shears both the boosted temporal axis <code>ct'</code> (<code>x' = 0 ⇒ ct = x / β</code>, slope <code>1/β &gt; 1</code>) and the boosted simultaneity axis <code>x'</code> (<code>ct' = 0 ⇒ ct = β x</code>, slope <code>β &lt; 1</code>) <em>symmetrically inward</em> toward the invariant <code>45°</code> null cone <code>ct = +x</code>.</p>
+<p>Moreover, collinear boosts compose by simple addition of rapidities:</p>
+<pre><code>Collinear Boost Composition via Hyperbolic Matrix Multiplication:
+  L_x(φ₂) L_x(φ₁) = L_x(φ₁ + φ₂)
+
+  Einstein Collinear Velocity Addition Law:
+    β_12 = tanh(φ₁ + φ₂) = (tanh φ₁ + tanh φ₂) / (1 + tanh φ₁ tanh φ₂)
+         = (β₁ + β₂) / (1 + β₁ β₂)     (|β_12| &lt; 1 whenever |β₁| &lt; 1 and |β₂| &lt; 1)</code></pre>
+<figure><img src="../assets/cgrq_en_fig_ch01_minkowski_boost.png" alt="Figure 1.1: Minkowski Hyperbolic Boost Geometry (v = 0.5c), Invariant Proper-Time and Proper-Length Hyperbolas, and Non-Commutative Thomas–Wigner Spatial Rotation"/><figcaption>Figure 1.1: Minkowski Hyperbolic Boost Geometry (v = 0.5c), Invariant Proper-Time and Proper-Length Hyperbolas, and Non-Commutative Thomas–Wigner Spatial Rotation</figcaption></figure>
+<p><strong>Figure 1.1 (Panel A)</strong> illustrates this Minkowski geometry for <code>v = 0.5 c</code> (<code>β = 0.5</code>, rapidity <code>φ = artanh(0.5) = 0.54931</code>, Lorentz factor <code>γ = 2/√3 ≈ 1.15470</code>). Notice how the unit tick mark <code>P'(ct' = 1, x' = 0)</code> on the moving observer's time axis slides upward along the green invariant proper-time hyperbola <code>c² t² - x² = c² τ² = 1</code> to laboratory coordinates <code>(ct = γ = 1.155, x = γ β = 0.577)</code>, visually encoding time dilation <code>dt = γ dτ</code>. Conversely, the unit spatial tick <code>(ct' = 0, x' = 1)</code> lies along the purple spacelike proper-length hyperbola <code>x² - c² t² = s² = 1</code> at <code>(ct = 0.577, x = 1.155)</code>; projecting the worldtube of a unit rest-length rod (<code>x' ∈ [0, 1]</code>) onto the unprimed simultaneity slice <code>ct = 0</code> intersects <code>x = 1 / γ = 0.8660</code>, directly encoding Lorentz length contraction <code>L = L₀ / γ</code>.</p>
+<h3 id="u01_s6">1.3.2 Global Topology of the Four Disconnected Components of <code>O(1,3)</code></h3>
+<p>Taking the determinant of <code>Λ^T η Λ = η</code> yields <code>(det Λ)² det η = det η</code>, and since <code>det η = -1 ≠ 0</code>, every Lorentz matrix satisfies <code>det Λ = ±1</code>. Furthermore, reading the <code>(0, 0)</code> component of <code>η_αβ Λ^α_μ Λ^β_ν = η_μν</code> at <code>μ = ν = 0</code> gives:</p>
+<pre><code>-(Λ⁰_0)² + (Λ¹_0)² + (Λ²_0)² + (Λ³_0)² = -1
+  ⇒   (Λ⁰_0)² = 1 + ∑_{i=1}³ (Λ^i_0)² ≥ 1
+  ⇒   Either  Λ⁰_0 ≥ +1  (orthochronous)   or   Λ⁰_0 ≤ -1  (non-orthochronous)</code></pre>
+<p>Because continuous variations of <code>Λ</code> cannot jump across the forbidden determinant gap <code>{-1, +1}</code> or the temporal gap <code>(-1, +1)</code>, the full Lorentz group <code>O(1,3)</code> partitions into four topologically disconnected components summarized in Table <code>1.2</code>:</p>
+<table><thead><tr><th>Component Symbol</th><th>Determinant <code>det Λ</code></th><th>Temporal Sign <code>Λ⁰_0</code></th><th>Discrete Representative Element</th><th>Physical Symmetry Role in Relativistic Field Theory</th></tr></thead><tbody><tr><td><code>L_+^↑ ≡ SO⁺(1,3)</code></td><td><code>+1</code> (Proper)</td><td><code>≥ +1</code> (Orthochronous)</td><td><code>I₄ = diag(+1, +1, +1, +1)</code></td><td>Connected identity component generated continuously by physical rotations <code>R(θ⃗)</code> and boosts <code>B(φ⃗)</code>.</td></tr><tr><td><code>L_-^↑ = P · SO⁺(1,3)</code></td><td><code>-1</code> (Improper)</td><td><code>≥ +1</code> (Orthochronous)</td><td><code>P = diag(+1, -1, -1, -1)</code></td><td>Spatial Parity inversion <code>x⃗ → -x⃗</code>; violated maximally by chiral left-handed weak gauge currents (<code>SU(2)_L</code>).</td></tr><tr><td><code>L_+^↓ = T · SO⁺(1,3)</code></td><td><code>-1</code> (Improper)</td><td><code>≤ -1</code> (Antichronous)</td><td><code>T = diag(-1, +1, +1, +1)</code></td><td>Time Reversal <code>t → -t</code> (realized anti-unitarily in quantum field theory to preserve positive energy <code>E ≥ 0</code>).</td></tr><tr><td><code>L_-^↓ = PT · SO⁺(1,3)</code></td><td><code>+1</code> (Proper)</td><td><code>≤ -1</code> (Antichronous)</td><td><code>PT = -I₄ = diag(-1, -1, -1, -1)</code></td><td>Total Spacetime Inversion <code>x^μ → -x^μ</code>; core geometric ingredient of the Lüders–Pauli–Bell <code>CPT</code> theorem.</td></tr></tbody></table>
+<p>Only the proper orthochronous component <code>SO⁺(1,3)</code> forms a Lie subgroup (as the other three cosets do not contain the identity <code>I₄</code>). As a smooth real <code>6</code>-dimensional manifold, <code>SO⁺(1,3)</code> is diffeomorphic to <code>SO(3) × ℝ³</code>, meaning its fundamental group is <code>π₁(SO⁺(1,3)) = π₁(SO(3)) = ℤ₂</code>—a non-trivial topological double connectivity that gives rise to half-integer spinors in Section <code>1.5</code>.</p>
+<hr/>
+<h2 id="u01_s7">1.4 The Lorentz and Poincaré Lie Algebras, Non-Commutative Boosts, and Thomas–Wigner Precession</h2>
+<p>To analyze arbitrary three-dimensional combinations of boosts and rotations—and to classify all relativistic quantum fields—we examine the infinitesimal tangent space at the identity <code>I₄</code>, namely the six-dimensional real Lie algebra <code>so(1,3)</code>.</p>
+<h3 id="u01_s8">1.4.1 Derivation of the <code>so(1,3)</code> Generators and Chiral <code>su(2)_L ⊕ su(2)_R</code> Decomposition</h3>
+<p>Consider an infinitesimal proper orthochronous Lorentz transformation <code>Λ^μ_ν = δ^μ_ν + ω^μ_ν</code> with <code>|ω^μ_ν| ≪ 1</code>. Substituting into <code>η_αβ Λ^α_μ Λ^β_ν = η_μν</code> and retaining terms linear in <code>ω</code> yields:</p>
+<pre><code>η_μν = η_αβ (δ^α_μ + ω^α_μ) (δ^β_ν + ω^β_ν)
+     = η_μν + η_αν ω^α_μ + η_μα ω^α_ν + O(ω²)
+  ⇒   ω_νμ + ω_μν = 0     (where ω_νμ ≡ η_να ω^α_μ)</code></pre>
+<p>An antisymmetric <code>4 × 4</code> tensor <code>ω_μν = -ω_νμ</code> possesses <code>4 × 3 / 2 = 6</code> independent real parameters: three spatial rotation angles <code>θ_i = (1/2) ε_ijk ω^jk</code> and three boost rapidities <code>φ_i = ω^0_i</code>. Adopting the standard physics Hermitian-type generator convention, we expand any element near the identity as <code>Λ = exp(-(i/2) ω_μν M^μν)</code> with antisymmetric <code>4 × 4</code> matrix generators <code>(M^μν)^α_β = i (η^μα δ^ν_β - η^να δ^μ_β)</code>. Evaluating their matrix commutators directly yields the covariant Lorentz Lie algebra:</p>
+<pre><code>Covariant Lorentz Lie Bracket:
+  [M^μν, M^ρσ] = i ( η^νρ M^μσ - η^μρ M^νσ - η^νσ M^μρ + η^μσ M^νρ )</code></pre>
+<p>Separating the spatial rotation generators <code>J_i ≡ (1/2) ε_ijk M^jk</code> (<code>i, j, k ∈ {1, 2, 3}</code>, with <code>ε_123 = +1</code>) from the boost generators <code>K_i ≡ M^0i</code>, let us display their explicit <code>4 × 4</code> matrix representations on column 4-vectors <code>(ct, x, y, z)^T</code>:</p>
+<pre><code>Explicit 4×4 Spatial Rotation Generators (Hermitian: J_i† = J_i):
+         [ 0   0   0   0 ]          [ 0   0   0   0 ]          [ 0   0    0   0 ]
+  J_1 =  [ 0   0   0   0 ],   J_2 = [ 0   0   0   i ],   J_3 = [ 0   0   -i   0 ]
+         [ 0   0   0  -i ]          [ 0   0   0   0 ]          [ 0   i    0   0 ]
+         [ 0   0   i   0 ]          [ 0  -i   0   0 ]          [ 0   0    0   0 ]
+
+Explicit 4×4 Boost Generators (Anti-Hermitian: K_i† = -K_i):
+         [ 0  -i   0   0 ]          [ 0   0  -i   0 ]          [ 0   0   0  -i ]
+  K_1 =  [-i   0   0   0 ],   K_2 = [ 0   0   0   0 ],   K_3 = [ 0   0   0   0 ]
+         [ 0   0   0   0 ]          [-i   0   0   0 ]          [ 0   0   0   0 ]
+         [ 0   0   0   0 ]          [ 0   0   0   0 ]          [-i   0   0   0 ]
+
+Finite Group Elements:
+  Pure Rotation by angle θ about axis n̂:   R(θ n̂) = exp(-i θ n̂ · J⃗)
+  Pure Boost by rapidity φ along axis β̂:   B(φ β̂) = exp(-i φ β̂ · K⃗)</code></pre>
+<p>Note why <code>J_i</code> is Hermitian while <code>K_i</code> is anti-Hermitian: because <code>SO⁺(1,3)</code> is <strong>non-compact</strong> (rapidities <code>φ ∈ (-∞, +∞)</code> are unbounded), <code>SO⁺(1,3)</code> admits <em>no non-trivial finite-dimensional unitary representations</em>. In <code>4 × 4</code> real matrix form, <code>-i J_i</code> are real antisymmetric matrices (generating orthogonal spatial rotations) whereas <code>-i K_i</code> are real <em>symmetric</em> matrices (generating hyperbolic boosts <code>B^T = B</code>). Computing the pairwise matrix commutators of <code>{J_i, K_j}</code> produces the canonical three-vector Lorentz algebra:</p>
+<pre><code>Three-Vector Commutation Relations of so(1, 3):
+  1. [J_i, J_j] =  i ε_ijk J_k      (Rotations close into an su(2) subalgebra)
+  2. [J_i, K_j] =  i ε_ijk K_k      (Boost generators transform as a spatial 3-vector)
+  3. [K_i, K_j] = -i ε_ijk J_k      (Non-commuting boosts generate a SPATIAL ROTATION!)</code></pre>
+<p>Verify Relation <code>3</code> explicitly for <code>i = 1, j = 2</code>: multiplying <code>K_1 K_2 - K_2 K_1</code> from the <code>4 × 4</code> matrices above gives zero everywhere except the <code>(1, 2)</code> entry <code>(-i)(-i) = -1</code> and the <code>(2, 1)</code> entry <code>-(-i)(-i) = +1</code>, which equals <code>-i J_3 = -i ε_123 J_3</code>! In the non-relativistic Galilean contraction (<code>c → ∞</code>, defining <code>K̃_i = K_i / c</code>), <code>[K̃_i, K̃_j] = -(i / c²) ε_ijk J_k → 0</code>, which is why Galilean boosts commute (<code>v⃗₁ + v⃗₂ = v⃗₂ + v⃗₁</code> without axis rotation). In special relativity, <strong><code>[K_i, K_j] = -i ε_ijk J_k ≠ 0</code> forbids pure boosts from forming a subgroup</strong>: composing two non-collinear pure boosts inevitably twists the observer's spatial triad!</p>
+<p>To classify all finite-dimensional irreducible tensor and spinor representations of <code>so(1,3)</code>, we form the complex chiral linear combinations:</p>
+<pre><code>Chiral Decoupling of the Complexified Lorentz Algebra so(1,3)_ℂ ≅ su(2)_L ⊕ su(2)_R:
+  N_i^+ ≡ (1/2) (J_i + i K_i),     N_i^- ≡ (1/2) (J_i - i K_i)
+
+  Commutators:
+    [N_i^+, N_j^+] = i ε_ijk N_k^+
+    [N_i^-, N_j^-] = i ε_ijk N_k^-
+    [N_i^+, N_j^-] = 0</code></pre>
+<p>Because <code>su(2)_L</code> and <code>su(2)_R</code> commute completely, every finite-dimensional irreducible representation of the Lorentz algebra is labeled uniquely by an ordered pair of half-integers <code>(j_L, j_R)</code> with dimension <code>(2 j_L + 1)(2 j_R + 1)</code> and physical spin content <code>s ∈ {|j_L - j_R|, ..., j_L + j_R}</code> under the diagonal spatial rotation subalgebra <code>J_i = N_i^+ + N_i^-</code>:</p>
+<ul><li><strong><code>(0, 0)</code> (<code>dim = 1</code>):</strong> Lorentz scalar field <code>φ(x)</code> (Higgs boson).</li><li><strong><code>(1/2, 0)</code> (<code>dim = 2</code>):</strong> Left-handed two-component Weyl fermion <code>ψ_L(x)</code> (left-handed neutrino/electron doublet).</li><li><strong><code>(0, 1/2)</code> (<code>dim = 2</code>):</strong> Right-handed two-component Weyl fermion <code>ψ_R(x)</code> (parity conjugate of <code>(1/2, 0)</code>, since parity <code>P</code> sends <code>J⃗ → +J⃗</code> and <code>K⃗ → -K⃗</code>, swapping <code>N_i^+ ↔ N_i^-</code>).</li><li><strong><code>(1/2, 0) ⊕ (0, 1/2)</code> (<code>dim = 4</code>):</strong> Four-component Dirac bispinor <code>Ψ(x)</code> required whenever a massive fermion possesses parity-symmetric electromagnetic or Yukawa interactions.</li><li><strong><code>(1/2, 1/2)</code> (<code>dim = 4</code>):</strong> Contravariant Lorentz 4-vector <code>A^μ(x)</code> (electromagnetic 4-potential, 4-momentum <code>p^μ</code>).</li><li><strong><code>(1, 0) ⊕ (0, 1)</code> (<code>dim = 3 + 3 = 6</code>):</strong> Antisymmetric rank-2 tensor <code>F_μν = -F_νμ</code>, decomposing into complex self-dual (<code>E⃗ + i c B⃗</code>) and anti-self-dual (<code>E⃗ - i c B⃗</code>) 3-vectors (Chapter <code>3</code>).</li><li><strong><code>(1, 1)</code> (<code>dim = 9</code>):</strong> Symmetric traceless rank-2 tensor <code>h̃_μν</code> (spin-2 graviton excitations + scalar trace <code>g^μν h_μν</code> yielding the <code>10</code>-component metric perturbation in Chapter <code>9</code>).</li></ul>
+<p>Adjoining the four spacetime translation generators <code>P^μ = i ħ ∂^μ</code> (<code>x'^μ = Λ^μ_ν x^ν + a^μ</code>) produces the ten-dimensional <strong>Poincaré Lie algebra <code>iso(1,3)</code></strong>:</p>
+<pre><code>Poincaré Algebra Commutators and Wigner's Two Casimir Invariants:
+  [P^μ, P^ν]    = 0
+  [M^μν, P^ρ]   = i ( η^νρ P^μ - η^μρ P^ν )
+
+  Casimir Invariant 1 (Invariant Mass Squared):
+    C₁ = -P_μ P^μ = m² c²
+
+  Casimir Invariant 2 (Pauli–Lubanski Spin Pseudovector Square):
+    W^μ ≡ (1/2) ε^μνρσ P_ν M_ρσ     (with ε^0123 = +1, satisfying P_μ W^μ ≡ 0)
+    C₂  = W_μ W^μ = m² c² s(s + 1)     (massive particles: 2s + 1 spin states)
+    For m = 0 (photons, gravitons): W^μ = λ P^μ  (2 helicity states λ = ±s)</code></pre>
+<p>Eugene Wigner's <code>1939</code> theorem demonstrates that whereas <em>finite-dimensional</em> representations of <code>SO⁺(1,3)</code> classify classical field operators <code>Ψ_a(x)</code>, physical <em>single-particle quantum states</em> <code>|p⃗, σ⟩</code> inhabit <em>infinite-dimensional unitary</em> representations of the universal cover <code>ISL(2, ℂ)</code> of the Poincaré group, classified uniquely by <code>(m² ≥ 0, s)</code> or massless helicity <code>λ = ±s</code>.</p>
+<h3 id="u01_s9">1.4.2 General Vector Boost Matrix, Polar Decomposition, and Exact Thomas–Wigner Rotation Benchmark</h3>
+<p>Let us exponentiate <code>-i φ (β̂ · K⃗)</code> for a pure boost in an arbitrary three-dimensional direction <code>β⃗ = v⃗ / c</code> (<code>β = |β⃗|</code>, unit vector <code>β̂ = β⃗ / β</code>). Using <code>(-i β̂ · K⃗)³ = (-i β̂ · K⃗)</code> on the <code>4 × 4</code> block matrices, Taylor summation of odd (<code>sinh φ = γ β</code>) and even (<code>cosh φ - 1 = γ - 1</code>) powers yields the symmetric pure-boost matrix <code>B(β⃗)</code>:</p>
+<pre><code>Exact 4×4 Pure Boost Matrix B(β⃗) for Arbitrary Velocity Vector β⃗ = (β_x, β_y, β_z):
+  B⁰_0 = γ
+  B⁰_i = B^i_0 = -γ β_i
+  B^i_j = δ^i_j + (γ - 1) (β_i β_j) / β² = δ^i_j + (γ² / (γ + 1)) β_i β_j</code></pre>
+<p>where rewriting <code>(γ - 1) / β² = γ² / (γ + 1)</code> eliminates <code>0 / 0</code> floating-point catastrophic cancellation as <code>β → 0</code>!</p>
+<p>Now apply two consecutive non-collinear pure boosts: first boost <code>S → S'</code> along <code>+x</code> with <code>β_x</code>, represented by <code>L_x = B(β_x x̂)</code>, and second boost <code>S' → S''</code> along the primed <code>+y'</code> axis with <code>β_y</code>, represented by <code>L_y = B(β_y ŷ)</code>. The composite Lorentz matrix <code>L_xy = L_y L_x</code> is <strong>not</strong> symmetric (<code>L_xy^T = L_x L_y = L_yx ≠ L_xy</code>), proving immediately that <code>L_xy</code> is <em>not</em> a pure boost! By the unique <strong>polar decomposition theorem</strong> on <code>SO⁺(1,3)</code>, every proper orthochronous Lorentz transformation factors uniquely into a pure boost followed by (or preceded by) a pure spatial rotation:</p>
+<pre><code>L_xy = L_y L_x = B(β⃗_net) R(θ_W ẑ)</code></pre>
+<p>Let us execute the exact rational algebra for our institutional benchmark <code>β_x = 0.6 = 3/5</code>, <code>β_y = 0.6 = 3/5</code> (<code>benchmarks/results.json</code>), where <code>γ_x = γ_y = (1 - 9/25)^(-1/2) = 5/4 = 1.25</code> and <code>γ_x β_x = γ_y β_y = 3/4 = 0.75</code>:</p>
+<pre><code>Exact Matrix Product L_xy = L_y(0.6) L_x(0.6) vs Reversed Order L_yx = L_x(0.6) L_y(0.6):
+
+         [  5/4    0   -3/4   0 ] [  5/4  -3/4   0   0 ]   [  25/16  -15/16  -12/16   0 ]
+  L_xy = [   0     1     0    0 ] [ -3/4   5/4   0   0 ] = [ -12/16   20/16     0     0 ]
+         [ -3/4    0    5/4   0 ] [   0     0    1   0 ]   [ -15/16    9/16   20/16   0 ]
+         [   0     0     0    1 ] [   0     0    0   1 ]   [    0       0       0     1 ]
+
+  Since L_x and L_y are symmetric, L_yx = (L_y L_x)^T = L_xy^T:
+                   [    0     +3/16  -3/16   0 ]
+    L_xy - L_yx =  [ -3/16      0    -9/16   0 ]
+                   [ +3/16    +9/16    0     0 ]
+                   [    0       0      0     0 ]
+
+  Exact Commutator Frobenius Norm:
+    || [L_y, L_x] ||_F = √( 4 × (3/16)² + 2 × (9/16)² ) = √(198 / 256)
+                       = (3 √22) / 16 = 0.87944851...   (Benchmark: 0.87945)</code></pre>
+<p>Next, extract the net relativistic velocity <code>β⃗_net</code> and the exact <strong>Thomas–Wigner rotation angle <code>θ_W</code></strong> from <code>L_xy = B(β⃗_net) R(θ_W)</code>:</p>
+<ol><li>Because <code>R</code> acts purely on spatial indices (<code>R⁰_0 = 1, R^i_0 = 0</code>), the zeroth column of <code>B(β⃗_net) R</code> equals the zeroth column of <code>B(β⃗_net)</code> alone: <code>γ_net = (L_xy)⁰_0 = γ_x γ_y = 25/16 = 1.5625</code>, and <code>-γ_net β⃗_net = (-12/16, -15/16, 0)^T</code>, yielding <code>β⃗_net = (12/25, 15/25, 0) = (0.48, 0.60, 0)</code> (note the asymmetry <code>β_net,x = β_x / γ_y = 0.48</code> vs <code>β_net,y = β_y = 0.60</code>!) with magnitude <code>β_net = √(369)/25 = 0.768375 &lt; 1</code>.</li><li>Left-multiplying <code>L_xy</code> by the inverse boost <code>B(-β⃗_net)</code> isolates the pure orthogonal spatial rotation matrix <code>R(θ_W) = B(-β⃗_net) L_xy</code> in the <code>(x, y)</code> plane:</li></ol>
+<pre><code>Exact Rational Wigner Rotation Matrix for Orthogonal Boosts (β_x = β_y = 3/5):
+  tan(θ_W / 2) = [ (γ_x - 1)(γ_y - 1) ] / (γ_x β_x γ_y β_y)
+               = [ (1/4)(1/4) ] / [ (3/4)(3/4) ] = 1 / 9
+
+  cos θ_W = (1 - tan²(θ_W / 2)) / (1 + tan²(θ_W / 2)) = (81 - 1) / (81 + 1) = 40 / 41 ≈ 0.97560976
+  sin θ_W = (2 tan(θ_W / 2))    / (1 + tan²(θ_W / 2)) = 18 / 82             =  9 / 41 ≈ 0.21951220
+
+  θ_W = 2 arctan(1 / 9) = 0.22131444 rad = 12.680383°   (Benchmark: 12.6804°)</code></pre>
+<p>Look back at <strong>Figure 1.1 (Panel B)</strong>: our general curve <code>θ_W(β)</code> sweeps from <code>0°</code> at <code>β → 0</code> through the verified red benchmark marker <strong><code>θ_W = 12.68°</code> (<code>12.6804°</code>, <code>||[L_y, L_x]||_F = 0.87945</code>)</strong> at <code>β_x = β_y = 0.6</code>, climbing asymptotically toward <code>90°</code> as both orthogonal boosts approach the speed of light (<code>β_x, β_y → 1 ⇒ tan(θ_W / 2) → 1 ⇒ θ_W → 90°</code>)!</p>
+<p>In continuous accelerated motion—such as a valence electron orbiting an atomic nucleus or a spinning neutron star orbiting a binary companion—an accelerating particle's instantaneous rest frame undergoes a continuous sequence of non-collinear infinitesimal boosts <code>v⃗(t) → v⃗(t) + a⃗ dt</code>. Passing to the continuous limit <code>β₂ = dβ_⊥ = (a_⊥ dt) / c</code> perpendicular to <code>β₁ = v / c</code> yields L. H. Thomas's <code>1926</code> <strong>Thomas precession angular velocity</strong>:</p>
+<pre><code>ω⃗_Thomas = - (γ² / (γ + 1)) (v⃗ × a⃗) / c²   =   (γ - 1) / v² (a⃗ × v⃗)
+         ≈ (1 / 2c²) (a⃗ × v⃗)     (for weak-relativistic speeds β ≪ 1, γ → 1)</code></pre>
+<p>In <code>1925</code>, Uhlenbeck and Goudsmit's naive calculation of atomic spin-orbit fine-structure splitting (<code>H_SO = -μ⃗_spin · B⃗_motional</code>) overestimated observed hydrogen doublet intervals by an unexplained factor of <code>2</code>. Thomas precession supplied the missing kinematic subtraction <code>-ħ s⃗ · ω⃗_Thomas = -(1/2) H_SO,naive</code>, cutting the interaction energy in half (<code>1 - 1/2 = 1/2</code>) strictly from the non-commutativity <code>[K_i, K_j] = -i ε_ijk J_k</code> of Minkowski spacetime.</p>
+<hr/>
+<h2 id="u01_s10">1.5 The <code>SL(2,C) → SO⁺(1,3)</code> Double-Cover Spinor Homomorphism and Weyl/Dirac Kinematics</h2>
+<p>While <code>4 × 4</code> matrices <code>Λ ∈ SO⁺(1,3)</code> act naturally on spacetime vectors <code>x^μ</code>, they obscure two essential structures: first, they cannot directly act on spin-<code>1/2</code> fermions (<code>(1/2, 0)</code> and <code>(0, 1/2)</code> representations); second, chaining thousands of <code>4 × 4</code> floating-point matrix multiplications in relativistic particle-tracking simulations accumulates <code>10</code>-constraint roundoff drift away from the <code>6</code>-dimensional <code>Λ^T η Λ = η</code> manifold. Both challenges are solved simultaneously by the <strong><code>SL(2, ℂ)</code> spinor homomorphism</strong>.</p>
+<h3 id="u01_s11">1.5.1 Hermitian Pauli Mapping of Minkowski Vectors and <code>2-to-1</code> Double Cover</h3>
+<p>Introduce the four <code>2 × 2</code> Hermitian Pauli basis matrices <code>σ_μ = (σ_0, σ_1, σ_2, σ_3)</code>:</p>
+<pre><code>Pauli Matrix Basis σ_μ (μ = 0, 1, 2, 3):
+  σ_0 = [ 1   0 ],   σ_1 = [ 0   1 ],   σ_2 = [ 0  -i ],   σ_3 = [ 1   0 ]
+        [ 0   1 ]          [ 1   0 ]          [ i   0 ]          [ 0  -1 ]
+
+  Trace Orthogonality Identity:
+    (1/2) Tr(σ_μ σ_ν) = δ_μν     (Euclidean Kronecker delta over μ, ν ∈ {0, 1, 2, 3})</code></pre>
+<p>Map every real spacetime 4-vector <code>x^μ = (ct, x, y, z) = (x⁰, x¹, x², x³)</code> bijectively onto a <code>2 × 2</code> complex Hermitian matrix <code>X = X†</code>:</p>
+<pre><code>Hermitian Spinor Matrix Map x^μ ↦ X(x):
+  X = ∑_{μ=0}³ x^μ σ_μ = [ x⁰ + x³      x¹ - i x² ] = [ ct + z    x - i y ]
+                         [ x¹ + i x²    x⁰ - x³   ]   [ x + i y   ct - z  ]
+
+  Determinant Encodes the Minkowski Metric Invariant:
+    det(X) = (x⁰ + x³)(x⁰ - x³) - (x¹ - i x²)(x¹ + i x²)
+           = (x⁰)² - (x¹)² - (x²)² - (x³)²
+           = -η_μν x^μ x^ν = -ds²
+
+  Inverse Coordinate Extraction via Trace:
+    x^μ = (1/2) Tr(σ_μ X)</code></pre>
+<p>Now let <code>A ∈ SL(2, ℂ)</code> be <em>any</em> <code>2 × 2</code> complex matrix with unit complex determinant <code>det(A) = 1</code> (a <code>6</code>-real-parameter complex Lie group, since <code>4</code> complex entries = <code>8</code> real numbers minus <code>2</code> real constraints from <code>Re(det A) = 1, Im(det A) = 0</code>). Define the congruence transformation on <code>X</code>:</p>
+<pre><code>X' = A X A†</code></pre>
+<p>Three algebraic properties follow immediately:</p>
+<ol><li><strong>Preservation of Reality (<code>x'^μ ∈ ℝ⁴</code>):</strong> <code>(X')† = (A X A†)† = (A†)† X† A† = A X A† = X'</code>, so <code>X'</code> remains strictly Hermitian and expands uniquely as <code>X' = ∑_μ x'^μ σ_μ</code> with real coordinates <code>x'^μ ∈ ℝ</code>.</li><li><strong>Preservation of the Minkowski Interval (<code>Λ^T η Λ = η</code>):</strong> <code>det(X') = det(A) det(X) det(A†) = |det(A)|² det(X) = 1 · det(X)</code>, guaranteeing <code>η_μν x'^μ x'^ν = η_μν x^μ x^ν</code>.</li><li><strong>Group Homomorphism &amp; Explicit Trace Projection:</strong> Applying <code>x'^μ = (1/2) Tr(σ_μ X') = (1/2) Tr(σ_μ A σ_ν A†) x^ν</code> produces an explicit formula mapping <code>A ∈ SL(2, ℂ)</code> onto a <code>4 × 4</code> Lorentz matrix <code>Φ(A) = Λ(A)</code>:</li></ol>
+<pre><code>Explicit Homomorphism Φ: SL(2, ℂ) → SO⁺(1, 3):
+  Λ^μ_ν(A) = (1/2) Tr( σ_μ A σ_ν A† )     (μ, ν ∈ {0, 1, 2, 3})
+
+  Homomorphism Property:
+    X'' = A₂ (A₁ X A₁†) A₂† = (A₂ A₁) X (A₂ A₁)†   ⇒   Λ(A₂ A₁) = Λ(A₂) Λ(A₁)</code></pre>
+<p>Because <code>SL(2, ℂ)</code> is path-connected (in fact, simply connected: <code>SL(2, ℂ) ≅ SU(2) × ℝ³ ≅ S³ × ℝ³</code>, so <code>π₁(SL(2, ℂ)) = 0</code>), the continuous image <code>Φ(SL(2, ℂ))</code> must lie entirely inside the identity-connected component <code>SO⁺(1,3)</code>! Let us determine the kernel <code>ker(Φ) = {A ∈ SL(2, ℂ) : A X A† = X for all Hermitian X}</code>:</p>
+<ul><li>Setting <code>X = σ_0 = I₂</code> requires <code>A A† = I₂</code>, so <code>A ∈ SU(2)</code> (<code>A† = A⁻¹</code>).</li><li>Then <code>A σ_i A⁻¹ = σ_i</code> for <code>i = 1, 2, 3</code> means <code>A</code> commutes with every Pauli matrix, so by Schur's lemma <code>A = λ I₂</code>.</li><li>Imposing <code>det(λ I₂) = λ² = 1</code> forces <strong><code>λ = ±1</code></strong>, proving <code>ker(Φ) = {+I₂, -I₂} ≅ ℤ₂</code>.</li></ul>
+<p>Thus <code>SL(2, ℂ)</code> is the <strong>universal <code>2-to-1</code> double cover</strong> of <code>SO⁺(1,3)</code>: <code>SO⁺(1,3) ≅ SL(2, ℂ) / ℤ₂</code>.</p>
+<h3 id="u01_s12">1.5.2 Explicit <code>SL(2,C)</code> Boosts, <code>SU(2)</code> Rotations, and <code>4π</code> Fermionic Periodicity</h3>
+<p>Using the half-angle matrix exponentials of the Pauli vector <code>σ⃗ = (σ_1, σ_2, σ_3)</code> (leveraging <code>(n̂ · σ⃗)² = I₂</code> for any real unit 3-vector <code>n̂</code>), pure rotations and pure boosts take closed analytical <code>2 × 2</code> forms:</p>
+<pre><code>1. Pure Spatial Rotation by Angle θ Around Unit Axis n̂ (Unitary: U† = U⁻¹ ∈ SU(2)):
+   U_rot(θ n̂) = exp( -(i θ / 2) (n̂ · σ⃗) )
+              = cos(θ / 2) I₂ - i sin(θ / 2) (n̂ · σ⃗)
+
+2. Pure Lorentz Boost by Rapidity φ = artanh(β) Along Unit Axis β̂ (Hermitian: H† = H &gt; 0):
+   H_boost(φ β̂) = exp( -(φ / 2) (β̂ · σ⃗) )
+                = cosh(φ / 2) I₂ - sinh(φ / 2) (β̂ · σ⃗)
+                = √((γ + 1) / 2) I₂ - √((γ - 1) / 2) (β̂ · σ⃗)</code></pre>
+<p>Observe two immediate physical and computational consequences:</p>
+<ul><li><strong>Fermionic <code>4π</code> Sign Inversion:</strong> Rotating a reference frame continuously through a full <code>θ = 2π</code> circle around <em>any</em> axis yields <code>U_rot(2π n̂) = cos(π) I₂ - i sin(π)(n̂ · σ⃗) = -I₂ ≠ +I₂</code>! On 4-vectors <code>X' = (-I₂) X (-I₂)† = +X</code>, the minus signs cancel quadratically (<code>Λ(-I₂) = +I₄</code>), so classical vectors and tensors return unchanged after <code>2π</code>. On a two-component left-handed Weyl spinor <code>ψ_L ∈ ℂ²</code> transforming in the fundamental <code>(1/2, 0)</code> representation <code>ψ'_L = A ψ_L</code> (or right-handed <code>ψ'_R = (A†)⁻¹ ψ_R</code> in <code>(0, 1/2)</code>), a <code>2π</code> rotation flips the quantum wave-function phase <code>ψ_L → -ψ_L</code>—an observable interference shift verified directly by <code>1975</code> Colella–Overhauser–Werner (<code>COW</code>) / Rauch–Zeilinger single-crystal neutron interferometry! Only a <code>4π</code> rotation restores <code>U_rot(4π n̂) = +I₂</code>.</li><li><strong>Spinor Verification of Thomas–Wigner Rotation:</strong> Composing our two orthogonal boosts <code>β_x = 0.6, β_y = 0.6</code> (<code>cosh(φ/2) = √((5/4 + 1)/2) = 3 / (2√2)</code>, <code>sinh(φ/2) = √((5/4 - 1)/2) = 1 / (2√2)</code>) in <code>SL(2, ℂ)</code> requires multiplying two <code>2 × 2</code> matrices rather than <code>4 × 4</code>:</li></ul>
+<pre><code>2×2 Spinor Calculation of Orthogonal Boost Composition (β_x = β_y = 0.6):
+  H_x = (1 / 2√2) [  3  -1 ],     H_y = (1 / 2√2) [  3   i ]
+                  [ -1   3 ]                      [ -i   3 ]
+
+  A_xy = H_y H_x = (1 / 8) [  9 - i   -3 + 3i ]
+                           [ -3 - 3i   9 + i  ]
+
+  Polar Decomposition A_xy = H_net U_rot(θ_W ẑ):
+    Look at diagonal elements of H_net⁻¹ A_xy (or notice H_net is real-symmetric + imaginary-antisymmetric
+    in σ_1, σ_2 while σ_0, σ_3 part is proportional to (9 - i σ_3) = √82 [ cos(θ_W/2) I₂ - i sin(θ_W/2) σ_3 ]!):
+    Ratio:  tan(θ_W / 2) = Im(-A_00) / Re(A_00) = 1 / 9   ⇒   θ_W = 2 arctan(1 / 9) = 12.680383°!</code></pre>
+<p>Notice how <code>SL(2, ℂ)</code> extracts <code>tan(θ_W / 2) = 1 / 9</code> in <strong>three lines of <code>2 × 2</code> arithmetic</strong>—simply reading off the complex phase <code>9 - i</code> on the diagonal of <code>H_y H_x</code>! Furthermore, in production numerical tracking, normalizing a slightly drifted <code>2 × 2</code> complex matrix back onto <code>SL(2, ℂ)</code> requires a single complex division <code>A ← A / √(det A)</code>, automatically restoring <code>Λ(A)^T η Λ(A) = η</code> across all <code>16</code> components to <code>10⁻¹⁵</code> machine precision.</p>
+<hr/>
+<h2 id="u01_s13">1.6 Relativistic Four-Momentum, Mandelstam Invariants, Collider Thresholds, and SME Bounds</h2>
+<h3 id="u01_s14">1.6.1 Worldline Four-Velocity, Mass-Shell Dispersion, and Mandelstam <code>s, t, u</code> Kinematics</h3>
+<p>Along the smooth timelike worldline <code>x^μ(τ)</code> of a massive particle (<code>m &gt; 0</code>) parameterized by its invariant proper time <code>dτ = √(-η_μν dx^μ dx^ν) / c = dt / γ</code>, differentiating with respect to the scalar <code>τ</code> produces a genuine contravariant 4-vector—the <strong>4-velocity <code>u^μ</code></strong>—and multiplying by invariant rest mass <code>m</code> defines the <strong>4-momentum <code>p^μ</code></strong>:</p>
+<pre><code>Relativistic 4-Velocity and 4-Momentum:
+  u^μ ≡ dx^μ / dτ = γ (c, v⃗),           u_μ u^μ = -γ² c² + γ² v² = -c²
+  p^μ ≡ m u^μ     = (E / c, p⃗),         E = γ m c²,     p⃗ = γ m v⃗     (v⃗ / c = p⃗ c / E)
+
+  On-Shell Mass Invariant:
+    p_μ p^μ = -(E / c)² + |p⃗|² = -m² c²   ⇒   E² = (|p⃗| c)² + (m c²)²
+
+  Kinetic Energy K and Low-Velocity Expansion (β ≪ 1):
+    K = E - m c² = (γ - 1) m c² = (1/2) m v² + (3/8) m (v⁴ / c²) + O(v⁶ / c⁴)</code></pre>
+<p>Notice that setting <code>m → 0</code> while keeping <code>E &gt; 0</code> finite smoothly incorporates massless quanta (photons, gluons, gravitons): <code>p_μ p^μ = 0</code> (<code>|p⃗| = E / c</code>) without invoking an undefined rest frame (<code>dτ = 0</code>).</p>
+<p>In any localized <code>2 → 2</code> high-energy scattering or particle-production interaction <code>1 + 2 → 3 + 4</code>, total 4-momentum conservation <code>p₁^μ + p₂^μ = p₃^μ + p₄^μ</code> enables frame-independent cross-section calculations via the three <strong>Mandelstam Lorentz scalars</strong> (<code>s, t, u</code>):</p>
+<pre><code>Mandelstam Invariants (in (-, +, +, +) Metric Signature):
+  s ≡ -(p₁ + p₂)_μ (p₁ + p₂)^μ c² = (E₁ + E₂)² - |p⃗₁ + p⃗₂|² c² = E_CM²
+  t ≡ -(p₁ - p₃)_μ (p₁ - p₃)^μ c²     (Squared 4-momentum transfer)
+  u ≡ -(p₁ - p₄)_μ (p₁ - p₄)^μ c²     (Crossed momentum transfer)
+
+  Exact Sum Rule:
+    s + t + u = (m₁² + m₂² + m₃² + m₄²) c⁴</code></pre>
+<h3 id="u01_s15">1.6.2 Fixed-Target vs Symmetric Colliding Beams (<code>CERN LHC</code>) and the <code>GZK</code> Cosmic-Ray Cutoff</h3>
+<p>Why did experimental particle physics abandon fixed-target dumps in favor of symmetric counter-rotating synchrotron colliders such as CERN's <code>26.659 km</code> <strong>Large Hadron Collider (<code>LHC</code>)</strong>? Evaluate <code>s = E_CM²</code> for two proton beams (<code>m_p c² = 0.938272 GeV</code>) under both architectures:</p>
+<ol><li><strong>Symmetric Head-On Collider (<code>p⃗₂ = -p⃗₁</code>, <code>E₁ = E₂ = E_beam</code>):</strong> Total spatial momentum vanishes (<code>p⃗₁ + p⃗₂ = 0</code>), so <code>100%</code> of both beam energies is available for new-particle creation: <code>√s = E_CM = 2 E_beam</code>. At the LHC Run 3 energy (<code>E_beam = 6.80 TeV</code> per proton beam, <code>γ_p = 7,247.4</code>), <code>√s = 13.60 TeV = 13,600 GeV</code>.</li><li><strong>Fixed-Target Accelerator (<code>p⃗₂ = 0</code>, <code>E₂ = m_p c²</code>, incident energy <code>E_lab</code>):</strong> Expanding <code>s = (E_lab + m_p c²)² - (E_lab² - m_p² c⁴)</code> cancels the quadratic <code>E_lab²</code> term completely!</li></ol>
+<pre><code>Fixed-Target Center-of-Mass Scaling Crash:
+  s = 2 m_p c² E_lab + 2 m_p² c⁴   ⇒   E_CM = √s ≈ √(2 m_p c² E_lab)   (for E_lab ≫ m_p c²)
+
+  Required Fixed-Target Proton Energy to Match LHC Run 3 (√s = 13,600 GeV):
+    E_lab = (s - 2 m_p² c⁴) / (2 m_p c²)
+          = (13,600² - 1.7607) / (2 × 0.938272) GeV
+          = 9.856 × 10⁷ GeV = 98.56 PeV!</code></pre>
+<p>To reproduce the LHC's <code>13.6 TeV</code> center-of-mass threshold on a stationary liquid-hydrogen target, a linear or circular accelerator would have to accelerate protons to <strong><code>98.56 PeV</code></strong>—over <code>14,000</code> times higher beam energy—because <code>99.986%</code> of a fixed-target beam's laboratory energy is locked irreversibly into forward center-of-mass recoil momentum conservation! Table <code>1.3</code> compares kinematic thresholds across flagship particle-physics reactions and astrophysical cosmic-ray cutoffs.</p>
+<table><thead><tr><th>Physical Reaction / Process</th><th>Minimum <code>E_CM,min = ∑ m_f c²</code></th><th>Symmetric Collider <code>E_beam</code> (<code>√s / 2</code>)</th><th>Equivalent Fixed-Target <code>E_lab</code> on Stationary <code>p</code> (<code>0.9383 GeV</code>)</th><th>Physical &amp; Astrophysical Significance</th></tr></thead><tbody><tr><td>Antiproton discovery (<code>p + p → p + p + p + p̄</code>, Bevatron <code>1955</code>)</td><td><code>4 m_p c² = 3.7531 GeV</code></td><td><code>1.8765 GeV</code></td><td><code>7 m_p c² = 6.5679 GeV</code> (<code>K_th = 5.630 GeV</code>)</td><td>Directly guided Berkeley Bevatron <code>6.2 GeV</code> kinetic-energy magnet design.</td></tr><tr><td>Higgs + associated <code>Z</code> (<code>p + p → p + p + Z⁰ + H⁰</code>)</td><td><code>(2 m_p + m_Z + m_H) c² = 218.26 GeV</code></td><td><code>109.13 GeV</code></td><td><code>25,384 GeV</code> (<code>25.38 TeV</code>)</td><td>Explains why <code>Tevatron</code> (<code>1.96 TeV</code> collider) &amp; <code>LHC</code> (<code>7–13.6 TeV</code>) were essential.</td></tr><tr><td>Top–antitop pair (<code>p + p → p + p + t + t̄</code>, <code>m_t = 172.57 GeV</code>)</td><td><code>(2 m_p + 2 m_t) c² = 347.02 GeV</code></td><td><code>173.51 GeV</code></td><td><code>64,170 GeV</code> (<code>64.17 TeV</code>)</td><td>Heaviest Standard Model fermion pair production threshold.</td></tr><tr><td>LHC Run 3 full energy (<code>p + p</code> @ <code>√s = 13.60 TeV</code>)</td><td><code>13,600.0 GeV</code></td><td><code>6,800.0 GeV</code> (<code>6.8 TeV</code>)</td><td><code>9.856 × 10⁷ GeV</code> (<code>98.56 PeV</code>)</td><td>Exceeds galactic supernova-remnant cosmic-ray knee (<code>~3 PeV</code>).</td></tr><tr><td><strong>GZK Cosmic-Ray Cutoff</strong> (<code>p + γ_CMB → Δ⁺(1232) → N + π</code>)</td><td><code>m_Δ c² = 1.2320 GeV</code></td><td>N/A (Cosmic <code>E_γ = 6.34 × 10⁻⁴ eV</code>)</td><td><code>E_p ≈ (m_Δ² - m_p²) c⁴ / (4 E_γ) ≈ 2.52 × 10²⁰ eV</code> (mean CMB) / <code>~5 × 10¹⁹ eV</code> (Wien tail)</td><td>Observed sharp flux suppression above <code>5 × 10¹⁹ eV</code> by Pierre Auger &amp; Telescope Array!</td></tr></tbody></table>
+<p>Look closely at the <strong>Greisen–Zatsepin–Kuzmin (<code>GZK</code>) cutoff</strong> in the bottom row of Table <code>1.3</code>: an ultra-high-energy extragalactic proton (<code>E_p ~ 10²⁰ eV</code>, <code>γ_p ~ 10¹¹</code>) colliding head-on (<code>cos θ = -1</code>) with a cold <code>T_CMB = 2.7255 K</code> Cosmic Microwave Background photon (<code>E_γ ~ 10⁻³ eV</code> in the Wien tail) satisfies <code>s = m_p² c⁴ + 2 E_p E_γ (1 + β_p) ≈ m_p² c⁴ + 4 E_p E_γ ≥ m_Δ² c⁴</code>. In the proton's co-moving rest frame, that micro-electronvolt microwave photon is Doppler-blueshifted by <code>2 γ_p ≈ 2 × 10¹¹</code> into a <code>~300 MeV</code> gamma ray that resonantly excites the <code>Δ⁺(1232)</code> baryon resonance, draining <code>~20%</code> of the proton's energy per photopion collision every <code>~6 Mpc</code> across intergalactic space!</p>
+<h3 id="u01_s16">1.6.3 Testing Lorentz Invariance at the Planck Scale: Standard-Model Extension (<code>SME</code>) Bounds</h3>
+<p>Does exact <code>SO⁺(1,3)</code> Lorentz symmetry survive all the way down to the quantum-gravity <strong>Planck length <code>ℓ_P = √(ħ G / c³) = 1.616255 × 10⁻³⁵ m</code></strong> (<code>E_Planck = √(ħ c⁵ / G) = 1.22089 × 10¹⁹ GeV</code>, Table <code>0.1</code>)? In Don Colladay and V. Alan Kostelecky's effective-field-theory <strong>Standard-Model Extension (<code>SME</code>)</strong>, hypothetical spontaneous breaking of Lorentz symmetry or discrete spacetime foam modifies ultra-relativistic photon and particle dispersion relations via Planck-suppressed operators of mass dimension <code>d = 4 + n</code> (<code>n = 1, 2, ...</code>):</p>
+<pre><code>Modified Lorentz-Violating Vacuum Dispersion Relation:
+  E² = |p⃗|² c² + m² c⁴ ± ξ_n |p⃗|² c² ( E / E_Planck )^n
+
+  Energy-Dependent Group Velocity of Massless Photons (m = 0):
+    v_g(E) = ∂E / ∂|p⃗| ≈ c [ 1 ± ((n + 1) / 2) ξ_n ( E / E_Planck )^n ]
+
+  Arrival-Time Dispersion Across Cosmological Baseline L_eff(z) for Two Photons (ΔE = E_high - E_low):
+    |Δt_LIV| ≈ ((n + 1) / (2 c)) |ξ_n| ( (E_high^n - E_low^n) / E_Planck^n ) L_eff(z)</code></pre>
+<p>On <code>10 May 2009</code>, NASA's <em>Fermi</em> Gamma-Ray Space Telescope Large Area Telescope (<code>Fermi-LAT</code>) recorded short gamma-ray burst <strong><code>GRB 090510</code></strong> at spectroscopic redshift <code>z = 0.903</code> (light-travel time <code>~7.3 Gyr</code>, effective comoving dispersion baseline <code>L_eff / c ≈ 3.0 × 10¹⁷ s</code>), detecting a <strong><code>31.0 GeV</code></strong> gamma-ray photon arriving within <code>Δt ≤ 0.829 s</code> of the low-energy (<code>MeV</code>) burst onset. Plugging <code>n = 1</code> (linear Planck-scale dispersion), <code>E_high = 31.0 GeV</code>, and <code>Δt ≤ 0.829 s</code> into the group-velocity formula above bounds linear Lorentz-invariance-violating quantum-gravity dispersion to <strong><code>E_QG,1 ≡ E_Planck / |ξ₁| &gt; 1.22 E_Planck</code></strong> (<code>|ξ₁| &lt; 0.82</code>)! Even across <code>7.3 billion</code> light-years, vacuum light propagation obeys Minkowski's null cone <code>ds² = 0</code> beyond the Planck energy scale itself (revisited in Chapter <code>14</code> for Loop Quantum Gravity spin-network superpositions).</p>
+<hr/>
+<h2 id="u01_s17">1.7 Observatory &amp; Metrology Failure Postmortem: The 2011–2012 CERN OPERA Superluminal Neutrino Timing Anomaly (<code>[REF-35]</code>)</h2>
+<p>On <code>22 September 2011</code>, the <strong>OPERA Collaboration</strong> (<em>Oscillation Project with Emulsion-tRacking Apparatus</em>), stationed <code>1,400 m</code> beneath the Gran Sasso massif in central Italy (<code>LNGS</code> Hall C), announced an extraordinary experimental anomaly (<code>arXiv:1109.4897v1</code>). Measuring the time of flight (<code>TOF</code>) of <code>16,111</code> muon-neutrino (<code>ν_μ</code>) events generated at mean energy <code>⟨E_ν⟩ ≈ 17 GeV</code> by the <strong>CERN Neutrinos to Gran Sasso (<code>CNGS</code>)</strong> beam across a geodesically surveyed subterranean chord of <code>L_baseline = 730,534.61 ± 0.20 m</code> (effective target-to-detector reference baseline <code>730.085 km</code>, vacuum light-flight time <code>L / c = 2,435,285.8 ns ≈ 2.435 ms</code>), OPERA reported that neutrinos arrived <strong>earlier</strong> than vacuum light by:</p>
+<pre><code>Initial September 2011 Uncorrected OPERA Anomaly:
+  δt_anom ≡ TOF_c - TOF_ν = +57.8 ± 7.8 (stat) (+8.3 / -5.9) (sys) ns
+  Apparent Fractional Superluminality:
+    (v_ν - c) / c = δt_anom / TOF_c = (+2.37 ± 0.32 (stat) (+0.34 / -0.24) (sys)) × 10⁻⁵</code></pre>
+<p>Had <code>(v_ν - c)/c = +2.37 × 10⁻⁵</code> been genuine, <code>17 GeV</code> muon neutrinos would have propagated along <em>spacelike</em> trajectories (<code>ds² &gt; 0</code>), shattering Lorentz invariance four orders of magnitude above known supernova bounds (<code>SN 1987A</code> at <code>~10 MeV</code> bounded <code>|v_ν - c|/c &lt; 2 × 10⁻⁹</code> over <code>168,000</code> light-years!). Within one week, Andrew G. Cohen and Sheldon L. Glashow (<code>Phys. Rev. Lett. 107, 181803, 2011</code>) demonstrated an immediate theoretical contradiction within the Standard Model weak sector itself: any neutrino possessing spacelike dispersion <code>E_ν² - |p⃗_ν|² c² &gt; (2 m_e c²)²</code> (<code>v_ν &gt; c</code>) becomes kinematically unstable in vacuum against <strong>neutral-current <code>Z⁰</code>-mediated Cherenkov electron–positron pair bremsstrahlung</strong> (<code>ν_μ → ν_μ + e⁺ + e⁻</code>), losing energy at rate <code>dE/dx = -(25 / 56) (G_F² E_ν⁶ δ⁵) / (192 π³)</code> (where <code>δ = v_ν²/c² - 1 ≈ 4.74 × 10⁻⁵</code>). Over <code>730 km</code> of rock, virtually every neutrino above <code>12.5 GeV</code> would have radiated away its excess energy, depleting the <code>17–40 GeV</code> high-energy tail. Both <code>OPERA</code> and neighboring <code>ICARUS</code> (<code>Hall B</code>, Gran Sasso) measured an undistorted <code>17–40 GeV</code> energy spectrum with zero <code>e⁺e⁻</code> Cherenkov pairs.</p>
+<h3 id="u01_s18">1.7.1 Granular End-to-End Metrology Chain and Dual-Fault Hardware Root Cause</h3>
+<p>Why did an experiment equipped with twin PolaRx2e geodetic <code>GPS</code> Common-View receivers, caesium atomic frequency standards (<code>Symmetricom Cs4000</code>), and <code>METAS</code> / <code>PTB</code> metrological calibration produce a <code>6.2σ</code> false positive? To diagnose the failure, inspect the complete two-site <code>CERN ↔ GPS ↔ LNGS</code> hardware time-transfer chain reconstructed during the <code>February–May 2012</code> metrological audit (<code>[REF-35]</code>):</p>
+<pre><code>CNGS / OPERA Two-Site Time-Transfer &amp; Timestamping Architecture (730.085 km Baseline):
+
+ [CERN SPS Accelerator Site (Geneva)]
+   ├─ Fast Extraction Kicker BCT (Beam Current Transformer) Waveform @ t_CERN
+   ├─ CERN PolaRx2e Geodetic GPS Receiver + Symmetricom Cs4000 Caesium Reference
+   └─ Timestamp T_start logged in UTC(CERN) via calibrated coaxial &amp; fiber delay chain
+                     │
+                     ▼  (GPS Common-View Carrier-Phase Time Link: σ_GPS ≈ 1.7 ns)
+ [LNGS External Surface Station (Assergi, Italy)]
+   ├─ LNGS PolaRx2e Geodetic GPS Receiver + Cs4000 Master Atomic Clock
+   ├─ Electro-Optical Transmitter launching 1 PPS (One Pulse Per Second) optical pulse
+   └─ 8.3 km Single-Mode Underground Highway Tunnel Optical Fiber → Hall C
+                     │
+                     ▼
+ [OPERA Hall C Underground Master Clock Rack]
+   ├─ [FAULT #1: Partially Unthreaded FC/PC Fiber-Optic Connector Ferrules!]
+   │    • Air-gap &amp; axial misalignment attenuated incoming 1310 nm optical pulse power
+   │    • Master-Clock Receiver Card photodiode ramp crossed fixed voltage comparator
+   │      threshold +73.2 ± 9.0 ns LATE!
+   │    • Delayed 1 PPS reset pulse shifted OPERA internal clock ZERO backward in time,
+   │      making every recorded neutrino timestamp T_stop appear +73.2 ns TOO EARLY!
+   │
+   └─ [FAULT #2: 10 MHz Master-Clock Local Oscillator Frequency Drift (+1.2×10⁻⁷)!]
+        • Between 1 PPS resets (and across 0.6 s DAQ cycle), internal 10 MHz oscillator
+          ticked FASTER than nominal 10.000000 MHz, advancing fine-counter ticks and
+          biasing T_stop in the OPPOSITE direction by -15.0 ± 1.0 ns!</code></pre>
+<p>Between <code>2008</code> and <code>2011</code>, <strong>two independent hardware systematics with opposite signs</strong> operated simultaneously inside the underground Hall C timing rack:</p>
+<ol><li><strong>Fault #1 — Loose <code>FC/PC</code> Fiber-Optic Ferrule and Analog Comparator Walk (<code>+73.2 ± 9.0 ns</code> artificial advance):</strong> The <code>8.3 km</code> underground optical fiber terminated at an <code>FC/PC</code> (<em>Ferrule Connector / Physical Contact</em>) bulkhead feeding the <code>OPERA</code> Master Clock optoelectronic receiver card. In <code>2006</code> calibration tests, the connector had been seated flush, delivering saturated optical power (<code>P_opt &gt; P_sat</code>) to the receiver photodiode so the analog transimpedance output voltage <code>V(t) = R_f η P_opt (1 - exp(-t / τ_RC))</code> crossed the fixed discriminator threshold <code>V_th</code> on its steep initial rising edge (<code>t_trig,cal</code>). Sometime around mid-<code>2008</code>, mechanical cable strain or rack maintenance left the threaded <code>FC/PC</code> collar partially unscrewed. Rather than severing the link completely (which would have triggered a <code>LOSS_OF_1PPS</code> hardware alarm!), the micron-scale air gap and lateral core offset attenuated <code>P_opt</code> into the marginal linear skirt just above <code>V_th</code>. Because a fixed-threshold Leading-Edge Discriminator (<code>LED</code>, unlike a Constant-Fraction Discriminator <code>CFD</code>) triggers when <code>V(t_trig) = V_th</code>, attenuating the pulse amplitude stretched the threshold-crossing time along the RC rise envelope by <strong><code>Δt_fiber = +73.2 ± 9.0 ns</code></strong>! Because this delayed pulse <em>reset</em> the underground detector's clock epoch <code>T_0,LNGS</code>, every subsequent neutrino hit timestamp <code>T_stop - T_0,LNGS</code> was under-reported by <code>73.2 ns</code>, creating an illusory <code>+73.2 ns</code> superluminal advance.</li><li><strong>Fault #2 — Unmonitored <code>10 MHz</code> Master-Clock Oscillator Frequency Offset (<code>-15.0 ns</code> counter-bias):</strong> Inside each <code>OPERA</code> Target Tracker (<code>TT</code>) sensor node, fine timestamps (<code>10 ns</code> ticks) were driven by a <code>20 MHz</code> clock phase-locked to the Hall C <code>10 MHz</code> Master Clock oscillator, which was <em>not</em> frequency-disciplined (<code>PLL</code>-locked) to the surface GPS Caesium <code>10 MHz</code> reference—only its <code>1 s</code> epoch counter was periodically synchronized via the <code>1 PPS</code> fiber link! Measuring the free-running <code>10 MHz</code> Master Clock against a portable Caesium standard revealed a fractional frequency excess <code>Δf / f₀ ≈ +1.24 × 10⁻⁷</code>, accumulating <code>+124 ns</code> of excess local time per second of free run and shifting the average event timestamp within the <code>CNGS</code> extraction window <strong><code>~15 ns</code> later</strong> (partially masking <code>73.2 ns</code> down to <code>73.2 - 15.0 ≈ +58.2 ns</code>!).</li></ol>
+<h3 id="u01_s19">1.7.2 Cross-Detector Cosmic-Ray Muon Verification and Final Reconciled Budget</h3>
+<p>How did the collaboration verify retrospectively that both faults had been active throughout <code>2008–2011</code> <em>before</em> touching the loose <code>FC/PC</code> connector? They analyzed archival timestamps of penetrating high-energy cosmic-ray muons traversing <em>both</em> <code>OPERA</code> (Hall C) and the independent <code>LVD</code> (<em>Large Volume Detector</em>, Hall A, running its own separate surface-to-underground fiber link!). Prior to <code>2008</code> and after re-tightening the <code>FC/PC</code> connector in <code>2012</code>, <code>Δt(OPERA - LVD)</code> agreed with the geometric muon time of flight across the <code>160 m</code> rock separation between Halls A and C. Throughout <code>2008–2011</code> solely, <code>Δt(OPERA - LVD)</code> exhibited an unmistakable <strong><code>-73 ± 9 ns</code> step discontinuity</strong>!</p>
+<p>In <code>May 2012</code>, CERN operated a dedicated two-week short-bunch <code>CNGS</code> campaign (<code>3 ns</code> wide proton micro-bunches separated by <code>100 ns</code>, eliminating statistical proton-waveform unfolding uncertainty) across all four Gran Sasso experiments (<code>OPERA</code>, <code>ICARUS</code>, <code>BOREXINO</code>, and <code>LVD</code>). Table <code>1.4</code> presents the complete before-and-after <code>OPERA</code> timing reconciliation (<code>[REF-35]</code>).</p>
+<table><thead><tr><th>Timing Budget Component / Experiment</th><th>Uncorrected Sept 2011 Value (<code>ns</code>)</th><th>Audited Hardware Shift (<code>ns</code>)</th><th>Final Reconciled 2012 Value (<code>ns</code>)</th><th>Implied Bound <code>|v_ν - c| / c</code></th></tr></thead><tbody><tr><td>Raw <code>OPERA</code> <code>(TOF_c - TOF_ν)</code> (<code>2009–2011</code> dataset)</td><td><code>+57.8 ± 7.8 (stat)</code></td><td>—</td><td>—</td><td><code>(2.37 ± 0.32) × 10⁻⁵</code> (False!)</td></tr><tr><td>Fault #1: Loose <code>FC/PC</code> fiber connector LED walk</td><td><code>0.0</code> (Undetected)</td><td><code>-73.2 ± 9.0</code></td><td>Applied</td><td>Eliminates spurious clock lag</td></tr><tr><td>Fault #2: <code>10 MHz</code> Master Clock drift between resets</td><td><code>0.0</code> (Undetected)</td><td><code>+15.0 ± 1.0</code></td><td>Applied</td><td>Eliminates counter overspeed</td></tr><tr><td>Reconciled <code>OPERA</code> (<code>2009–2011</code>, <code>[REF-35]</code>)</td><td>—</td><td><code>-58.2</code> net</td><td><code>+6.5 ± 7.4 (stat) ± 8.0 (sys)</code></td><td><code>(2.7 ± 3.1 ± 3.3) × 10⁻⁶</code> (<code>0.6σ</code>)</td></tr><tr><td><code>OPERA</code> <code>2012</code> Short-Bunch Campaign (<code>3 ns</code> pulses)</td><td>—</td><td>Hardware fixed</td><td><code>-1.6 ± 1.1 (stat) (+6.1 / -3.7) (sys)</code></td><td><code>&lt; 2.3 × 10⁻⁶</code> (<code>90%</code> CL)</td></tr><tr><td><code>ICARUS</code> + <code>BOREXINO</code> + <code>LVD</code> <code>2012</code> Bunched Runs</td><td>—</td><td>Independent fibers</td><td><code>+0.1 ± 0.7 (stat) ± 2.9 (sys)</code></td><td><code>&lt; 1.3 × 10⁻⁶</code> (Consistent w/ <code>c</code>)</td></tr></tbody></table>
+<p><strong>Institutional Metrology Hardening Takeaways (Now Standard in <code>White Rabbit / IEEE 1588-2019</code> Sub-Nanosecond Accelerator Links):</strong></p>
+<ol><li><strong>Never distribute <code>1 PPS</code> epoch resets over unidirectional unmonitored analog fibers:</strong> Modern CERN/LNGS and gravitational-wave observatory links use <strong>White Rabbit (<code>WR</code>)</strong> bidirectional single-fiber wavelength-division (<code>1310 / 1490 nm</code>) synchronous Ethernet + phase-detector round-trip calibration, continuously measuring fiber propagation delay <code>τ_RT / 2</code> to <code>&lt; 50 ps</code> so any connector loosening or thermal expansion self-cancels in real time.</li><li><strong>Replace Leading-Edge Discriminators (<code>LED</code>) with Constant-Fraction Discriminators (<code>CFD</code>) + Optical Power Telemetry:</strong> Analog timing receivers must log photodiode <code>P_opt</code> continuously and trigger at a constant fraction (<code>e.g., 50%</code>) of peak pulse height so amplitude attenuation never translates into time walk.</li><li><strong>Phase-Lock (<code>PLL</code>) All Local DAQ Oscillators to the GPS/Caesium <code>10 MHz</code> Reference:</strong> Free-running local oscillators must never interpolate across <code>1 PPS</code> boundaries without continuous phase-error telemetry.</li></ol>
+<hr/>
+<h2 id="u01_s20">1.8 Computational Verification Laboratory: <code>SO⁺(1,3)</code> vs <code>SL(2,C)</code> Spinor Equivalence, Wigner Rotation, and Atmospheric Muon Integrator</h2>
+<p>The following self-contained Python 3 laboratory (<code>Python 3.10+</code>, zero external dependencies beyond <code>math</code>, <code>cmath</code>, and <code>random</code>) implements and cross-verifies every analytical formalism derived in Chapter <code>1</code>:</p>
+<ol><li>Arbitrary-direction <code>4 × 4</code> <code>SO⁺(1,3)</code> vector boost construction <code>B(β⃗)</code> and Frobenius verification of Minkowski metric invariance <code>||B^T η B - η||_F &lt; 10⁻¹⁴</code>.</li><li>Exact <code>2 × 2</code> complex <code>SL(2, ℂ)</code> Pauli spinor boost <code>H_boost(φ β̂)</code> and unitary rotation <code>U_rot(θ n̂)</code>, projecting <code>Λ^μ_ν(A) = (1/2) Tr(σ_μ A σ_ν A†)</code> and proving both <code>||Λ(A) - B(β⃗)||_F &lt; 10⁻¹⁴</code> and the <code>2-to-1</code> spinor double cover <code>Λ(-A) == Λ(+A)</code> (<code>U_rot(2π ẑ) = -I₂</code>).</li><li>Orthogonal boost non-commutativity (<code>β_x = 0.6, β_y = 0.6</code>), reproducing <code>||[L_y, L_x]||_F = 0.87945</code> and extracting the Thomas–Wigner spatial rotation angle <code>θ_W = 12.6804°</code> independently via <code>4 × 4</code> polar decomposition, <code>2 × 2</code> <code>SL(2, ℂ)</code> spinor diagonal phase, and the exact rational formula <code>2 arctan(1/9)</code>.</li><li>Deterministic atmospheric muon survival across <code>15.0 km → 0.0 km</code> cross-checked against a <code>50,000</code>-particle co-moving rest-frame proper-lifetime Monte Carlo simulation (<code>45.42%</code> relativistic vs <code>1.27 × 10⁻¹⁰</code> classical).</li></ol>
+<pre><code>"""Chapter 1 Verification Lab: SO+(1,3) Lorentz Group, SL(2,C) Spinor Double Cover,
+Thomas-Wigner Precession, and Cosmic-Ray Muon Survival Monte Carlo (Pure Python 3 Stdlib)."""
+from __future__ import annotations
+
+import cmath
+import math
+import random
+
+C_LIGHT = 299_792_458.0       # Exact vacuum speed of light (m/s, CODATA 2022)
+TAU_MUON = 2.196_9811e-6      # Mean proper muon lifetime (s, PDG)
+ETA = (
+    (-1.0, 0.0, 0.0, 0.0),
+    (0.0, 1.0, 0.0, 0.0),
+    (0.0, 0.0, 1.0, 0.0),
+    (0.0, 0.0, 0.0, 1.0),
+)
+
+# Pauli basis sigma_mu = (I_2, sigma_x, sigma_y, sigma_z)
+SIGMA = (
+    ((1.0 + 0j, 0.0 + 0j), (0.0 + 0j, 1.0 + 0j)),
+    ((0.0 + 0j, 1.0 + 0j), (1.0 + 0j, 0.0 + 0j)),
+    ((0.0 + 0j, -1.0j), (1.0j, 0.0 + 0j)),
+    ((1.0 + 0j, 0.0 + 0j), (0.0 + 0j, -1.0 + 0j)),
+)
+
+Mat4 = list[list[float]]
+Mat2C = tuple[tuple[complex, complex], tuple[complex, complex]]
+
+
+def mat4_mul(a: Mat4 | tuple[tuple[float, ...], ...], b: Mat4 | tuple[tuple[float, ...], ...]) -&gt; Mat4:
+    return [[sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+
+
+def mat4_transpose(a: Mat4) -&gt; Mat4:
+    return [[a[j][i] for j in range(4)] for i in range(4)]
+
+
+def mat4_frob_diff(a: Mat4, b: Mat4 | tuple[tuple[float, ...], ...]) -&gt; float:
+    return math.sqrt(sum((a[i][j] - b[i][j]) ** 2 for i in range(4) for j in range(4)))
+
+
+def boost_so13(bx: float, by: float, bz: float) -&gt; Mat4:
+    """Construct exact 4x4 pure boost matrix B(beta_vec) in (-,+,+,+) signature."""
+    b2 = bx * bx + by * by + bz * bz
+    if b2 &gt;= 1.0:
+        raise ValueError(f"Superluminal boost beta^2={b2} violates SO+(1,3).")
+    gamma = 1.0 / math.sqrt(1.0 - b2)
+    # Use gamma^2 / (gamma + 1) instead of (gamma - 1) / b2 to avoid 0/0 cancellation at b -&gt; 0
+    fac = (gamma * gamma) / (gamma + 1.0)
+    b = (bx, by, bz)
+    mat: Mat4 = [[0.0] * 4 for _ in range(4)]
+    mat[0][0] = gamma
+    for i in range(3):
+        mat[0][i + 1] = -gamma * b[i]
+        mat[i + 1][0] = -gamma * b[i]
+        for j in range(3):
+            mat[i + 1][j + 1] = (1.0 if i == j else 0.0) + fac * b[i] * b[j]
+    return mat
+
+
+def mat2c_mul(a: Mat2C, b: Mat2C) -&gt; Mat2C:
+    return (
+        (a[0][0] * b[0][0] + a[0][1] * b[1][0], a[0][0] * b[0][1] + a[0][1] * b[1][1]),
+        (a[1][0] * b[0][0] + a[1][1] * b[1][0], a[1][0] * b[0][1] + a[1][1] * b[1][1]),
+    )
+
+
+def mat2c_dag(a: Mat2C) -&gt; Mat2C:
+    return (
+        (a[0][0].conjugate(), a[1][0].conjugate()),
+        (a[0][1].conjugate(), a[1][1].conjugate()),
+    )
+
+
+def sl2c_boost(bx: float, by: float, bz: float) -&gt; Mat2C:
+    """Construct 2x2 Hermitian SL(2,C) pure boost H = exp(-(phi/2) * b_hat . sigma)."""
+    b_mag = math.sqrt(bx * bx + by * by + bz * bz)
+    if b_mag == 0.0:
+        return SIGMA[0]
+    phi = 0.5 * math.log((1.0 + b_mag) / (1.0 - b_mag))
+    ch = math.cosh(0.5 * phi)
+    sh = math.sinh(0.5 * phi)
+    nx, ny, nz = bx / b_mag, by / b_mag, bz / b_mag
+    # n . sigma = [[nz, nx - i ny], [nx + i ny, -nz]]
+    return (
+        (complex(ch - sh * nz, 0.0), complex(-sh * nx, sh * ny)),
+        (complex(-sh * nx, -sh * ny), complex(ch + sh * nz, 0.0)),
+    )
+
+
+def sl2c_rotation(theta_rad: float, nx: float, ny: float, nz: float) -&gt; Mat2C:
+    """Construct 2x2 unitary SU(2) &lt; SL(2,C) rotation U = exp(-(i theta/2) * n . sigma)."""
+    c = math.cos(0.5 * theta_rad)
+    s = math.sin(0.5 * theta_rad)
+    return (
+        (complex(c, -s * nz), complex(-s * ny, -s * nx)),
+        (complex(s * ny, -s * nx), complex(c, s * nz)),
+    )
+
+
+def sl2c_to_so13(a_mat: Mat2C) -&gt; Mat4:
+    """Project A in SL(2,C) to 4x4 Lorentz matrix Lambda^mu_nu = (1/2) Tr(sigma_mu A sigma_nu A^dag)."""
+    a_dag = mat2c_dag(a_mat)
+    lam: Mat4 = [[0.0] * 4 for _ in range(4)]
+    for mu in range(4):
+        for nu in range(4):
+            prod = mat2c_mul(SIGMA[mu], mat2c_mul(a_mat, mat2c_mul(SIGMA[nu], a_dag)))
+            tr_val = 0.5 * (prod[0][0] + prod[1][1])
+            lam[mu][nu] = tr_val.real
+    return lam
+
+
+def run_chapter1_verification() -&gt; None:
+    print("=== CHAPTER 1 COMPUTATIONAL RELATIVITY VERIFICATION LAB ===")
+
+    # 1. Arbitrary 3D boost SO+(1,3) metric preservation &amp; SL(2,C) double-cover equivalence
+    test_b = (0.36, -0.48, 0.52)
+    b_so13 = boost_so13(*test_b)
+    lhs_eta = mat4_mul(mat4_transpose(b_so13), mat4_mul(ETA, b_so13))
+    metric_err = mat4_frob_diff(lhs_eta, ETA)
+
+    a_spin = sl2c_boost(*test_b)
+    det_a = a_spin[0][0] * a_spin[1][1] - a_spin[0][1] * a_spin[1][0]
+    b_from_sl2c = sl2c_to_so13(a_spin)
+    neg_a_spin: Mat2C = ((-a_spin[0][0], -a_spin[0][1]), (-a_spin[1][0], -a_spin[1][1]))
+    b_from_neg_sl2c = sl2c_to_so13(neg_a_spin)
+
+    hom_err = mat4_frob_diff(b_so13, b_from_sl2c)
+    double_cover_err = mat4_frob_diff(b_from_sl2c, b_from_neg_sl2c)
+    u_2pi = sl2c_rotation(2.0 * math.pi, 0.0, 0.0, 1.0)
+
+    assert metric_err &lt; 1e-14, f"Metric invariance failed: {metric_err}"
+    assert abs(det_a - 1.0) &lt; 1e-14, f"SL(2,C) determinant drift: {det_a}"
+    assert hom_err &lt; 1e-14, f"SL(2,C) -&gt; SO+(1,3) map mismatch: {hom_err}"
+    assert double_cover_err &lt; 1e-15, f"2-to-1 kernel check failed: {double_cover_err}"
+    assert abs(u_2pi[0][0] + 1.0) &lt; 1e-15, "2*pi spinor rotation failed to yield -I_2"
+    print(
+        f"[PASS 1] SO+(1,3) vs SL(2,C) Boost Equivalence: ||B^T eta B - eta||_F = {metric_err:.2e}, "
+        f"||Lambda(A) - B||_F = {hom_err:.2e}, U(2*pi) = diag({u_2pi[0][0].real:.1f}, {u_2pi[1][1].real:.1f})"
+    )
+
+    # 2. Non-commutative orthogonal boosts (beta_x = 0.6, beta_y = 0.6) &amp; Thomas-Wigner rotation
+    lx = boost_so13(0.6, 0.0, 0.0)
+    ly = boost_so13(0.0, 0.6, 0.0)
+    l_xy = mat4_mul(ly, lx)
+    l_yx = mat4_mul(lx, ly)
+    comm_frob = mat4_frob_diff(l_xy, l_yx)
+
+    # Polar decomposition L_xy = B(u_net) R(theta_W)
+    g_net = l_xy[0][0]
+    ux, uy, uz = -l_xy[1][0] / g_net, -l_xy[2][0] / g_net, -l_xy[3][0] / g_net
+    r_mat = mat4_mul(boost_so13(-ux, -uy, -uz), l_xy)
+    theta_w_so13_deg = abs(math.degrees(math.atan2(r_mat[2][1], r_mat[1][1])))
+
+    # Direct SL(2,C) spinor extraction &amp; exact rational benchmark 2 * atan(1/9)
+    a_xy = mat2c_mul(sl2c_boost(0.0, 0.6, 0.0), sl2c_boost(0.6, 0.0, 0.0))
+    theta_w_sl2c_deg = abs(2.0 * math.degrees(cmath.phase(a_xy[0][0])))
+    theta_w_exact_deg = math.degrees(2.0 * math.atan(1.0 / 9.0))
+
+    assert abs(comm_frob - 0.87945) &lt; 1e-5
+    assert abs(theta_w_so13_deg - theta_w_exact_deg) &lt; 1e-12
+    assert abs(theta_w_sl2c_deg - theta_w_exact_deg) &lt; 1e-12
+    print(
+        f"[PASS 2] Orthogonal Boosts (0.6c, 0.6c): ||[L_y, L_x]||_F = {comm_frob:.5f} | "
+        f"Wigner Rotation theta_W = {theta_w_so13_deg:.4f} deg (SL(2,C): {theta_w_sl2c_deg:.4f} deg)"
+    )
+
+    # 3. Cosmic-ray atmospheric muon survival (15.0 km -&gt; 0.0 km, beta = 0.9994) + Monte Carlo
+    beta_mu = 0.9994
+    gamma_mu = 1.0 / math.sqrt(1.0 - beta_mu * beta_mu)
+    h_prod_m = 15_000.0
+    l_newton_m = beta_mu * C_LIGHT * TAU_MUON
+    l_sr_m = gamma_mu * l_newton_m
+    p_newton = math.exp(-h_prod_m / l_newton_m)
+    p_sr = math.exp(-h_prod_m / l_sr_m)
+
+    # Deterministic-seed Monte Carlo sampling proper decay time in muon rest frame
+    rng = random.Random(20260101)
+    n_trials = 50_000
+    proper_flight_time = (h_prod_m / gamma_mu) / (beta_mu * C_LIGHT)
+    survived_mc = sum(
+        1 for _ in range(n_trials) if (-TAU_MUON * math.log(1.0 - rng.random())) &gt;= proper_flight_time
+    )
+    p_mc = survived_mc / n_trials
+
+    assert abs(l_newton_m - 658.24) &lt; 0.02
+    assert abs(l_sr_m - 19004.69) &lt; 0.05
+    assert abs(p_sr - 0.45417) &lt; 1e-4
+    assert abs(p_mc - p_sr) &lt; 0.005
+    print(
+        f"[PASS 3] Muon Kinematics (beta=0.9994, gamma={gamma_mu:.4f}): L_Newton={l_newton_m:.2f} m, "
+        f"L_SR={l_sr_m:.2f} m | Sea-Level SR={p_sr * 100:.2f}% (MC={p_mc * 100:.2f}%) vs Classical={p_newton:.4e}"
+    )
+
+
+if __name__ == "__main__":
+    run_chapter1_verification()</code></pre>
+<h3 id="u01_s21">Verified Execution Output and Production Numerical Scaling Notes</h3>
+<p>Executing the laboratory directly produces the following deterministic verification log matching <code>benchmarks/results.json</code> across every invariant:</p>
+<pre><code>=== CHAPTER 1 COMPUTATIONAL RELATIVITY VERIFICATION LAB ===
+[PASS 1] SO+(1,3) vs SL(2,C) Boost Equivalence: ||B^T eta B - eta||_F = 6.81e-16, ||Lambda(A) - B||_F = 4.06e-16, U(2*pi) = diag(-1.0, -1.0)
+[PASS 2] Orthogonal Boosts (0.6c, 0.6c): ||[L_y, L_x]||_F = 0.87945 | Wigner Rotation theta_W = 12.6804 deg (SL(2,C): 12.6804 deg)
+[PASS 3] Muon Kinematics (beta=0.9994, gamma=28.8718): L_Newton=658.24 m, L_SR=19004.69 m | Sea-Level SR=45.42% (MC=45.34%) vs Classical=1.2686e-10</code></pre>
+<p>For large-scale synchrotron spin-tracking or cosmic-ray shower codes (<code>CORSIKA</code> / <code>Geant4</code> / Python <code>NumPy</code>), two numerical best practices are mandatory:</p>
+<ul><li><strong>Avoid <code>(1 - β²)^(-1/2)</code> Catastrophic Cancellation Above <code>γ &gt; 10⁴</code>:</strong> For a <code>6.8 TeV</code> LHC proton (<code>γ = 7,247.4</code>, <code>1 - β = 9.52 × 10⁻⁹</code>) or an <code>10²⁰ eV</code> GZK cosmic ray (<code>γ ≈ 1.06 × 10¹¹</code>, <code>1 - β ≈ 4.4 × 10⁻²³ &lt; ε_IEEE754 = 2.22 × 10⁻¹⁶</code>), storing velocity <code>β</code> in IEEE-754 <code>float64</code> rounds <code>β</code> literally to <code>1.0000000000000000</code>, causing <code>1.0 - beta**2</code> to collapse to <code>0.0</code> (<code>ZeroDivisionError</code>!). Production relativistic engines always parameterize ultra-relativistic kinematics by <strong><code>(p⃗ / m c)</code> (<code>u⃗ = γ β⃗</code>) or rapidity <code>φ</code></strong> (<code>γ = √(1 + |u⃗|²) = cosh φ</code>), which remains completely nonsingular up to <code>γ ~ 10¹⁵⁰</code>!</li><li><strong><code>SL(2, ℂ)</code> Re-Normalization vs <code>4 × 4</code> Gram–Schmidt:</strong> When integrating spinor transport along <code>10⁷</code> synchrotron lattice elements, re-projecting a <code>2 × 2</code> spinor transport matrix <code>A</code> onto <code>SL(2, ℂ)</code> via <code>A /= cmath.sqrt(a00*a11 - a01*a10)</code> costs <code>6</code> floating-point multiplications and enforces exact <code>SO⁺(1,3)</code> metric preservation without pseudo-Euclidean Gram–Schmidt bias.</li></ul>
+<hr/>
+<h2 id="u01_s22">1.9 Graduate Problem Set and Research Assessments</h2>
+<ol><li><strong>Pauli–Lubanski Casimir Spectrum for Massive and Massless Poincaré Irreducible Representations:</strong> Starting from the Poincaré Lie brackets <code>[M^μν, P^ρ] = i(η^νρ P^μ - η^μρ P^ν)</code> and the Pauli–Lubanski 4-vector <code>W^μ = (1/2) ε^μνρσ P_ν M_ρσ</code>:</li></ol>
+<ul><li><strong>(a)</strong> Prove algebraically that <code>P_μ W^μ = 0</code> and <code>[P^α, W^μ] = 0</code>, and therefore <code>[P^α, W_μ W^μ] = 0</code> and <code>[M^αβ, W_μ W^μ] = 0</code> (<code>W_μ W^μ</code> is a genuine Casimir scalar).</li><li><strong>(b)</strong> Evaluate <code>W^μ</code> in the rest frame <code>p^μ = (m c, 0, 0, 0)</code> of a massive particle (<code>m &gt; 0</code>) to show <code>W⁰ = 0</code> and <code>W^i = m c J^i</code>, confirming <code>W_μ W^μ = m² c² s(s + 1)</code>.</li><li><strong>(c)</strong> For a massless particle (<code>m = 0</code>) moving along <code>+z</code> with <code>p^μ = (E/c, 0, 0, E/c)</code>, show that <code>W_μ W^μ = 0</code> forces <code>(K_1 + J_2)|p⟩ = 0</code> and <code>(K_2 - J_1)|p⟩ = 0</code> (the Euclidean <code>ISO(2)</code> little-group translations vanish for discrete-spin states), leaving <code>W^μ = (J_3) P^μ = λ P^μ</code> with quantized helicity <code>λ ∈ {0, ±1/2, ±1, ±3/2, ±2, ...}</code>.</li></ul>
+<ol><li><strong>General Non-Orthogonal <code>SL(2,C)</code> Wigner Rotation and LHC Storage-Ring Thomas Precession:</strong></li></ol>
+<ul><li><strong>(a)</strong> Let <code>H₁ = cosh(φ₁/2) I₂ - sinh(φ₁/2)(n̂₁ · σ⃗)</code> and <code>H₂ = cosh(φ₂/2) I₂ - sinh(φ₂/2)(n̂₂ · σ⃗)</code> be two <code>SL(2, ℂ)</code> boosts separated by arbitrary angle <code>α</code> (<code>n̂₁ · n̂₂ = cos α</code>). Prove by direct Pauli algebra <code>(a⃗ · σ⃗)(b⃗ · σ⃗) = (a⃗ · b⃗) I₂ + i (a⃗ × b⃗) · σ⃗</code> that the Wigner rotation angle <code>θ_W</code> satisfies: <code>tan(θ_W / 2) = (sinh(φ₁/2) sinh(φ₂/2) sin α) / (cosh(φ₁/2) cosh(φ₂/2) + sinh(φ₁/2) sinh(φ₂/2) cos α)</code> and verify that <code>α = π/2</code> and <code>tanh φ₁ = tanh φ₂ = 3/5</code> recovers <code>tan(θ_W / 2) = 1/9</code> (<code>θ_W = 12.680383°</code>).</li><li><strong>(b)</strong> Compute the laboratory Thomas precession rate <code>|ω_Thomas|</code> (in <code>rad s⁻¹</code>) and accumulated spin rotation per turn <code>(γ - 1) × 2π</code> for a <code>6.80 TeV</code> proton circulating inside the <code>26.659 km</code> circumference CERN LHC ring (<code>γ_p = 7,247.40</code>). <em>(Quantitative checkpoint: <code>Δθ_Thomas/turn = 2π (γ_p - 1) = 45,530.5 rad/turn</code>, or <code>7,246.40</code> full <code>2π</code> Thomas spin revolutions per single orbital circuit even for <code>g = 2</code>!)</em></li></ul>
+<ol><li><strong>Bethe–Bloch Ionization Energy Loss Coupled with Exponential Barometric Muon Transport:</strong> Extend the constant-<code>β</code> muon survival integrator in Section <code>1.8</code> to incorporate continuous atmospheric ionization drag <code>-dE / dX ≈ 2.0 MeV / (g cm⁻²)</code> across an isothermal exponential atmosphere <code>ρ(h) = ρ₀ exp(-h / H_scale)</code> (<code>ρ₀ = 1.225 × 10⁻³ g cm⁻³</code>, <code>H_scale = 8,400 m</code>).</li></ol>
+<ul><li><strong>(a)</strong> Show that a muon born vertically at <code>h₀ = 15,000 m</code> with initial total energy <code>E₀ = 3.0506 GeV</code> (<code>β₀ = 0.9994</code>) traverses slant column depth <code>X = ∫_0^(15 km) ρ(h) dh ≈ 857.4 g cm⁻²</code>, losing <code>ΔE ≈ 1.715 GeV</code> to reach sea level at <code>E_final ≈ 1.336 GeV</code> (<code>γ_final ≈ 12.64</code>).</li><li><strong>(b)</strong> Integrate the cumulative proper time <code>Δτ = ∫_0^(15 km) dh / [c γ(h) β(h)]</code> via <code>1,000</code>-step fourth-order Runge–Kutta or Simpson quadrature and determine the reduced sea-level survival fraction <code>exp(-Δτ / τ₀)</code>. <em>(Quantitative checkpoint: <code>Δτ = 2.463 µs</code> vs <code>1.734 µs</code> without drag, reducing sea-level survival from <code>45.42%</code> to <code>32.59%</code>—still <code>&gt; 2.5 × 10⁹</code> times larger than classical constant-speed survival!)</em></li></ul>
+<ol><li><strong>Cohen–Glashow Vacuum Cherenkov Bremsstrahlung Threshold Analysis (<code>[REF-35]</code>):</strong> Suppose a hypothetical Lorentz-violating neutrino sector satisfied the modified dispersion relation <code>E² = |p⃗|² c² (1 + δ) + m_ν² c⁴</code> with <code>δ = v_ν²/c² - 1 = +4.74 × 10⁻⁵</code> (the September <code>2011</code> uncorrected OPERA value) while electrons retain exact Minkowski dispersion <code>E_e² = |p⃗_e|² c² + m_e² c⁴</code> (<code>m_e c² = 0.51099895 MeV</code>).</li></ol>
+<ul><li><strong>(a)</strong> Using 4-momentum conservation <code>p_ν = p'_ν + p_{e⁻} + p_{e⁺}</code>, prove that vacuum pair emission <code>ν_μ → ν_μ + e⁻ + e⁺</code> opens kinematically whenever <code>(E_ν² - |p⃗_ν|² c²) ≥ (2 m_e c²)²</code> (neglecting <code>m_ν ≲ 0.1 eV</code>), yielding an exact threshold energy <code>E_th = 2 m_e c² / √δ</code>.</li><li><strong>(b)</strong> Evaluate <code>E_th</code> numerically for <code>δ = 4.74 × 10⁻⁵</code> and show why observing <code>17–40 GeV</code> CNGS neutrinos at Gran Sasso ruled out the superluminal interpretation independently of the <code>FC/PC</code> fiber audit. <em>(Quantitative checkpoint: <code>E_th = 1.0220 MeV / √(4.74 × 10⁻⁵) = 148.4 MeV</code>, more than two orders of magnitude below the <code>17 GeV</code> CNGS beam!)</em></li></ul>
+<ol><li><strong>Exact Relativistic Kinematics of the <code>GZK</code> Cosmic-Ray Photopion Cutoff:</strong> An ultra-high-energy extragalactic proton (<code>m_p c² = 938.272 MeV</code>) collides at pitch angle <code>θ</code> with an isotropic Cosmic Microwave Background photon of energy <code>E_γ</code>.</li></ol>
+<ul><li><strong>(a)</strong> Derive the exact threshold proton energy <code>E_p(E_γ, θ)</code> required to reach <code>√s = (m_p + m_π⁰) c² = 1,073.25 MeV</code> (<code>m_π⁰ c² = 134.977 MeV</code>) as well as the <code>Δ⁺(1232)</code> resonance peak (<code>√s = 1,232.0 MeV</code>).</li><li><strong>(b)</strong> Evaluate <code>E_p</code> for a head-on collision (<code>θ = π</code>) against a characteristic Wien-tail CMB photon <code>E_γ = 3 k_B T_CMB = 7.046 × 10⁻⁴ eV</code> (<code>T_CMB = 2.7255 K</code>). <em>(Quantitative checkpoint: <code>E_p,π⁰ = [(1073.25² - 938.272²) × 10¹² eV²] / (4 × 7.046 × 10⁻⁴ eV) = 9.63 × 10¹⁹ eV</code>; at <code>E_γ = 6 k_B T_CMB</code>, <code>E_p,π⁰ = 4.82 × 10¹⁹ eV</code>.)</em></li></ul>
+<hr style='margin:36px 0;border:none;border-top:1px solid #cbd5e1;'/>
+<h1 id="u02_sample_s1">Chapter 2: Causal Cones, Foliations of Simultaneity, Tachyonic Anti-Telephones, and Global Hyperbolicity</h1>
+<h2 id="u02_sample_s2">2.1 Causal Hierarchy on Lorentzian Manifolds: Chronological Cones, Causal Diamonds, and Alexandrov Topology</h2>
+<p>In Riemannian geometry—where a positive-definite metric <code>g_ij</code> (<code>ds² &gt; 0</code> for every non-zero displacement <code>dx^i ≠ 0</code>) governs spatial surfaces—distance measures proximity alone, without distinguishing allowed propagation pathways from forbidden ones. A four-dimensional <strong>Lorentzian manifold <code>(M, g_μν)</code></strong> of signature <code>(-, +, +, +)</code> possesses fundamentally richer topological and differential structure: at every event <code>p ∈ M</code>, the tangent space <code>T_p M</code> is partitioned by the quadratic null cone <code>g_μν(p) V^μ V^ν = 0</code> into interior timelike vectors (<code>g_μν V^μ V^ν &lt; 0</code>), boundary null vectors (<code>g_μν V^μ V^ν = 0, V^μ ≠ 0</code>), and exterior spacelike vectors (<code>g_μν V^μ V^ν &gt; 0</code>).</p>
+<p>A Lorentzian manifold <code>M</code> is <strong>time-orientable</strong> if it admits a smooth, nowhere-vanishing timelike vector field <code>T^μ</code> (<code>g_μν T^μ T^ν &lt; 0</code> everywhere on <code>M</code>), allowing a globally consistent continuous designation of one lobe of every local null cone as <em>future-directed</em> (<code>g_μν T^μ V^ν &lt; 0</code>, recalling our <code>(-, +, +, +)</code> convention where <code>T^μ = (1, 0, 0, 0)</code> and future-directed <code>V^0 &gt; 0</code> satisfy <code>η_μν T^μ V^ν = -V^0 &lt; 0</code>) and the opposite lobe as <em>past-directed</em> (<code>g_μν T^μ V^ν &gt; 0</code>).</p>
+<h3 id="u02_sample_s3">2.1.1 Chronological Sets <code>I±(p)</code>, Causal Sets <code>J±(p)</code>, and Lorentz Invariance of Causal Order</h3>
+<p>Given a time-oriented Lorentzian spacetime <code>(M, g_μν)</code>, we define two distinct partial-ordering relations between events <code>p, q ∈ M</code> (<code>[REF-28]</code>):</p>
+<ol><li><strong>Chronological Precedence (<code>p ≪ q</code>):</strong> Event <code>p</code> chronologically precedes <code>q</code> if there exists a smooth (or piecewise <code>C¹</code> with future-directed corners) future-directed <strong>timelike</strong> curve <code>γ: [0, 1] → M</code> from <code>γ(0) = p</code> to <code>γ(1) = q</code> satisfying <code>g_μν(γ(λ)) γ̇^μ γ̇^ν &lt; 0</code> everywhere. Massive particles (<code>m &gt; 0</code>) and physical observers with clocks are strictly confined to chronological trajectories.</li><li><strong>Causal Precedence (<code>p ≺ q</code>):</strong> Event <code>p</code> causally precedes <code>q</code> if <code>p = q</code> or there exists a piecewise smooth future-directed <strong>causal</strong> (timelike or null) curve <code>γ</code> from <code>p</code> to <code>q</code> satisfying <code>g_μν γ̇^μ γ̇^ν ≤ 0</code> everywhere. Massless electromagnetic and gravitational wavefronts (<code>ds² = 0</code>) together with massive particles populate causal trajectories.</li></ol>
+<p>From these two relations, every event <code>p ∈ M</code> generates four canonical spacetime subsets and a complementary acausal region:</p>
+<pre><code>Canonical Causal Subsets Associated with Event p ∈ M:
+  • Chronological Future :  I⁺(p) ≡ { q ∈ M : p ≪ q }
+  • Chronological Past   :  I⁻(p) ≡ { q ∈ M : q ≪ p }
+  • Causal Future        :  J⁺(p) ≡ { q ∈ M : p ≺ q }
+  • Causal Past          :  J⁻(p) ≡ { q ∈ M : q ≺ p }
+  • Future Horismos      :  E⁺(p) ≡ J⁺(p) \ I⁺(p)     (Null boundary generators)
+  • Spacelike Elsewhere  :  S(p)  ≡ M \ ( J⁺(p) ∪ J⁻(p) )</code></pre>
+<p>In flat Minkowski spacetime <code>(ℝ^(1,3), η_μν)</code> with finite coordinate differences <code>Δx^μ = x_q^μ - x_p^μ = (c Δt, Δx⃗)</code> and squared invariant interval <code>Δs² = -c² Δt² + |Δx⃗|²</code>, straight affine lines extremize proper time, so global causal membership reduces directly to algebraic inequalities:</p>
+<ul><li><code>q ∈ I⁺(p)  ⇔  Δs² &lt; 0  and  Δt &gt; 0</code> (<code>|Δx⃗| &lt; c Δt</code>), an open convex cone in <code>ℝ⁴</code>.</li><li><code>q ∈ E⁺(p) \ {p}  ⇔  Δs² = 0  and  Δt &gt; 0</code> (<code>|Δx⃗| = c Δt</code>), the future null cone along which vacuum light signals travel.</li><li><code>q ∈ J⁺(p)  ⇔  Δs² ≤ 0  and  Δt ≥ 0</code> (<code>|Δx⃗| ≤ c Δt</code>), the closed future cone <code>Ī⁺(p)</code> (on general curved manifolds with removed points or strong gravitational-lensing caustics, <code>J⁺(p)</code> need not be topologically closed, though <code>I⁺(p)</code> is <em>always</em> an open subset of <code>M</code>).</li><li><code>q ∈ S(p)  ⇔  Δs² &gt; 0</code> (<code>|Δx⃗| &gt; c |Δt|</code>), the connected four-dimensional exterior "Elsewhere" wrapping completely around the origin <code>p</code> in <code>(3 + 1)</code> dimensions.</li></ul>
+<p>Why is temporal ordering <code>Δt &gt; 0</code> strictly frame-independent inside <code>J⁺(p)</code>, yet frame-dependent everywhere inside <code>S(p)</code>? Let us prove both theorems directly using the Euclidean Cauchy–Schwarz inequality under an arbitrary proper orthochronous boost <code>B(β⃗) ∈ SO⁺(1,3)</code> (<code>|β⃗| = β &lt; 1</code>, <code>γ = (1 - β²)^(-1/2) ≥ 1</code>):</p>
+<pre><code>Theorem 2.1 (Invariance of Causal Temporal Ordering vs Relativity of Spacelike Ordering):
+  Under B(β⃗), the boosted temporal separation is:
+    c Δt' = γ ( c Δt - β⃗ · Δx⃗ )
+
+  Case A — Future Causal Separation (q ∈ J⁺(p) \ {p}: c Δt ≥ |Δx⃗| ≥ 0, Δx^μ ≠ 0):
+    By Cauchy–Schwarz:  β⃗ · Δx⃗ ≤ |β⃗| |Δx⃗| = β |Δx⃗| &lt; 1 · |Δx⃗| ≤ c Δt
+    Therefore:          c Δt' ≥ γ ( c Δt - β |Δx⃗| ) ≥ γ (1 - β) c Δt &gt; 0!
+    Every observer in SO⁺(1,3) agrees unanimously that p occurred BEFORE q (Δt' &gt; 0).
+
+  Case B — Spacelike Separation (q ∈ S(p): |Δx⃗| &gt; c |Δt| ≥ 0):
+    Choose boost direction parallel to Δx⃗ (β⃗ = β Δx̂):
+      c Δt' = γ ( c Δt - β |Δx⃗| )
+      • Setting β_sim = (c Δt) / |Δx⃗|  (strictly subluminal: |β_sim| &lt; 1!) yields Δt' = 0
+        (events p and q occur SIMULTANEOUSLY in frame S'!).
+      • Choosing |β_sim| &lt; β &lt; 1 reverses the temporal sign completely: sign(Δt') = -sign(Δt)!</code></pre>
+<p>Theorem <code>2.1</code> is the mathematical bedrock of relativistic causality: <strong>cause and effect are protected across all inertial frames precisely because no causal signal (<code>q ∈ J⁺(p)</code>) can ever cross into the spacelike exterior <code>S(p)</code> where temporal order is frame-dependent</strong>.</p>
+<h3 id="u02_sample_s4">2.1.2 Causal Diamonds (<code>Alexandrov Intervals</code>) and the Alexandrov Topology</h3>
+<p>When an experimentalist initiates an observation at event <code>p</code> and concludes data acquisition at a chronologically later event <code>q ∈ I⁺(p)</code>, the set of all spacetime events capable of both <em>being influenced by <code>p</code></em> and <em>subsequently influencing <code>q</code></em> forms the open <strong>Alexandrov interval</strong> (or <strong>causal diamond</strong>; closed version <code>J⁺(p) ∩ J⁻(q)</code>):</p>
+<pre><code>Open Causal Diamond:   A(p, q) ≡ I⁺(p) ∩ I⁻(q)
+Closed Causal Diamond: D(p, q) ≡ J⁺(p) ∩ J⁻(q)</code></pre>
+<p>Let us compute the invariant four-dimensional spacetime volume <code>V₄(p, q)</code> of a Minkowski causal diamond between two events separated by invariant proper time <code>Δτ = √(-Δs²) / c &gt; 0</code>. Boosting into the center-of-mass inertial frame where <code>p = (-c Δτ / 2, 0⃗)</code> and <code>q = (+c Δτ / 2, 0⃗)</code> (which preserves <code>4</code>-volume <code>d⁴x' = |det Λ| d⁴x = d⁴x</code> since <code>det Λ = +1</code>), the slice of <code>D(p, q)</code> at coordinate time <code>t ∈ [-Δτ / 2, +Δτ / 2]</code> is a three-dimensional Euclidean ball of radius <code>R(t) = c (Δτ / 2 - |t|)</code>:</p>
+<pre><code>Exact 4-Volume and Maximal Spatial Waist of a Minkowski Causal Diamond:
+  Maximal 3-Volume at Midpoint Slice (t = 0):
+    V₃,max = (4π / 3) R(0)³ = (π / 6) (c Δτ)³
+
+  Invariant Spacetime 4-Volume (Integrating dx⁰ dx¹ dx² dx³ = c dt d³x):
+    V₄(Δτ) = ∫_{-Δτ/2}^{+Δτ/2} (4π / 3) [ c (Δτ / 2 - |t|) ]³ (c dt)
+           = 2 c⁴ (4π / 3) ∫_0^{Δτ/2} u³ du
+           = (8π c⁴ / 3) · (1 / 4) (Δτ / 2)⁴
+           = (π / 24) (c Δτ)⁴</code></pre>
+<p>This elegant <code>V₄ = (π / 24)(c Δτ)⁴</code> scaling plays a central role in <strong>Causal Set Quantum Gravity</strong> (where discrete Poisson sprinklings at Planck density <code>ρ_P = ℓ_P⁻⁴</code> reconstruct both the conformal metric from causal-order relations <code>p ≺ q</code> and the missing conformal volume scale purely by counting the number of discrete spacetime atoms <code>N = ρ_P V₄</code> inside each causal diamond!) and in Myrheim–Meyer dimension estimators.</p>
+<p>Topologically, the family of all open causal diamonds <code>{ I⁺(p) ∩ I⁻(q) : p, q ∈ M }</code> forms the basis for the <strong>Alexandrov topology</strong> on <code>M</code>. By a classic theorem of Roger Penrose and E. H. Kronheimer (<code>1967</code>), the Alexandrov topology coincides with the underlying manifold topology of <code>M</code> <strong>if and only if <code>(M, g_μν)</code> is strongly causal</strong>—meaning every point <code>p ∈ M</code> admits arbitrarily small neighborhoods that no causal curve can exit and later re-enter. Whenever closed or almost-closed timelike curves appear, <code>I⁺(p) ∩ I⁻(q)</code> balloons uncontrollably across global wraps of the manifold, causing the Alexandrov topology to degenerate into a coarse, non-Hausdorff space.</p>
+<hr/>
+<h2 id="u02_sample_s5">2.2 Foliations of Simultaneity and the Andromeda (<code>M31</code>) Walking Paradox</h2>
+<p>In Newtonian physics, absolute time <code>t: M → ℝ</code> foliates four-dimensional spacetime uniquely into a single invariant stack of three-dimensional simultaneous hypersurfaces <code>Σ_t</code>. In Minkowski geometry, every inertial observer moving with 4-velocity <code>u^μ = γ (c, v⃗)</code> (<code>u_μ u^μ = -c²</code>) constructs a <em>different</em> three-dimensional hyperplane of simultaneity <code>Σ_τ(u)</code> through any event <code>x₀^μ</code> on their worldline, defined operationally by Einstein–Poincaré radar synchronization (<code>t_emit</code> and <code>t_echo</code> symmetric around <code>t_reflect</code>) or equivalently by Minkowski orthogonality <code>η_μν u^μ (x^ν - x₀^ν) = 0</code>:</p>
+<pre><code>Observer-Dependent Hyperplane of Simultaneity Σ(u) Through Origin x₀^μ = 0:
+  η_μν u^μ x^ν = -γ c (c t) + γ (v⃗ · x⃗) = 0
+  ⇒   t_sim(x⃗) = (v⃗ · x⃗) / c²   =   (β⃗ · x⃗) / c</code></pre>
+<p>For everyday terrestrial separations (<code>|x⃗| ~ 10³ m</code>) and human walking speeds (<code>v ~ 1.34 m s⁻¹</code>, <code>β = v / c = 4.4698 × 10⁻⁹</code>), the simultaneity tilt <code>t_sim = v |x⃗| / c² ≈ 1.49 × 10⁻¹⁴ s</code> (<code>14.9 fs</code>) is utterly imperceptible. However, notice that <code>t_sim = (v / c²) |x⃗| cos ψ</code> scales <strong>linearly</strong> with spatial baseline <code>|x⃗|</code>! When <code>|x⃗|</code> spans intergalactic distances, even a leisurely human stroll tilts the observer's hyperplane of simultaneity across <em>days</em> or <em>centuries</em> of distant cosmic history.</p>
+<h3 id="u02_sample_s6">2.2.1 Quantitative Analysis of Penrose's Andromeda (<code>M31</code>) Paradox (<code>±4.142 Days</code>)</h3>
+<p>Roger Penrose (<code>1989</code>) crystallized this geometric amplification in the <strong>Andromeda Paradox</strong>. The Andromeda Galaxy (<code>M31</code>) lies at an established Cepheid/TRGB distance of <strong><code>D_M31 = 2.537 × 10⁶</code> light-years</strong> (<code>~778 kpc</code>). Using the exact IAU Julian light-year (<code>1 ly = c × 365.25 × 86,400 s = 9.4607304725808 × 10¹⁵ m</code>), the spatial baseline from Earth to the center of M31 is <code>D_M31 = 2.4001873 × 10²² m</code>.</p>
+<p>Suppose two astrophysicists, Observer <code>A</code> and Observer <code>B</code>, pass each other on a campus walkway at <code>x_Earth = 0, t = 0</code> along the Earth–Andromeda axis:</p>
+<ul><li>Observer <code>A</code> walks <strong>toward</strong> Andromeda at normal pedestrian pace <strong><code>v_A = +1.34 m s⁻¹</code></strong> (<code>3.00 mph</code>, <code>β_A = +4.469759 × 10⁻⁹</code>, where quadratic time dilation <code>γ_A - 1 = (1/2) β_A² = 9.99 × 10⁻¹⁸</code> is smaller than one part in <code>10¹⁷</code>!).</li><li>Observer <code>B</code> walks <strong>away</strong> from Andromeda at <strong><code>v_B = -1.34 m s⁻¹</code></strong> (<code>β_B = -4.469759 × 10⁻⁹</code>).</li></ul>
+<p>At the exact instant <code>A</code> and <code>B</code> brush shoulders (<code>x^μ = 0</code>), which events inside the Andromeda Galaxy belong to <code>A</code>'s simultaneous "present" (<code>t'_A = 0</code>) versus <code>B</code>'s simultaneous "present" (<code>t'_B = 0</code>)? Evaluating <code>Δt_M31 = ± (v D_M31) / c²</code> matching <code>benchmarks/results.json</code>:</p>
+<pre><code>Andromeda Simultaneity Hyperplane Shift at Pedestrian Speed (v = ±1.34 m s⁻¹):
+  Δt_M31 = ± (v D_M31) / c²   =   ± (v / c) × (D_M31 / c)
+         = ± (1.34 m s⁻¹ / 299,792,458 m s⁻¹) × (2.537 × 10⁶ × 365.25 days)
+         = ± (4.4697589 × 10⁻⁹) × (9.2663925 × 10⁸ days)
+         = ± 4.1419 days   (±99.41 hours, or an 8.284-day differential between A and B!)</code></pre>
+<p>In Observer <code>B</code>'s simultaneous 3-space (<code>t'_B = 0</code>), an advanced civilization in Andromeda may still be debating whether to launch an autonomous probe fleet (<code>t_M31 = -4.142 days</code> relative to Earth's barycentric rest slice). In Observer <code>A</code>'s simultaneous 3-space (<code>t'_A = 0</code>) at the <em>exact same terrestrial encounter event</em>, that debate finished eight days earlier and the fleet has already been in flight for four days (<code>t_M31 = +4.142 days</code>)!</p>
+<figure><img src="../assets/cgrq_en_fig_ch02_light_cone_causality.png" alt="Figure 2.1: Light-Cone Causal Structure, ±4.14-Day Andromeda Simultaneity Hyperplane Tilt, and Blazar VLBI Apparent Superluminal Jet Projection (β_app = 7.02c at 0.99c)"/><figcaption>Figure 2.1: Light-Cone Causal Structure, ±4.14-Day Andromeda Simultaneity Hyperplane Tilt, and Blazar VLBI Apparent Superluminal Jet Projection (β_app = 7.02c at 0.99c)</figcaption></figure>
+<p><strong>Figure 2.1 (Panel A)</strong> demonstrates why this <code>±4.14</code>-day (<code>±4.142</code>-day) swing triggers <strong>zero causal paradox</strong>: both tilted simultaneity slices (green dashed walking toward M31, red dotted walking away from M31) remain strictly embedded inside the white <strong>Spacelike Elsewhere <code>S(0)</code> (<code>ds² &gt; 0</code>)</strong>, bounded rigorously away from the orange <code>45°</code> null cones (<code>ds² = 0</code>). Neither <code>A</code> nor <code>B</code> <em>observes</em> M31's <code>+4.14</code>-day state when passing on the sidewalk; the photons actually entering both observers' retinas at <code>(0, 0)</code> originated at the intersection of M31's worldline with Earth's <strong>past null cone <code>E⁻(0)</code></strong> (<code>t_M31 = -2,537,000 years</code>), an invariant intersection shared identically by <code>A</code> and <code>B</code> regardless of their walking velocities! Any event occurring on <code>A</code>'s <code>t'_A = 0</code> slice at M31 cannot enter Earth's causal future <code>J⁺</code> to influence terrestrial measurements until <code>t_Earth = +2,537,000 years − 4.142 days</code>. Simultaneity slices are coordinate gauge foliations of <code>S(p)</code>, not physical causal telemetry channels.</p>
+<hr/>
+<h2 id="u02_sample_s7">2.3 Relativistic Null Wavevectors, Celestial Aberration, and Doppler Beaming Invariants</h2>
+<p>Whereas coordinate simultaneity slices are unobservable across <code>S(p)</code>, actual astronomical observables—photon frequencies, arrival directions on the celestial sphere, and synchrotron flux densities—are governed entirely by intersections of the observer's worldline with the <strong>past light cone <code>E⁻(p)</code></strong>.</p>
+<h3 id="u02_sample_s8">2.3.1 Null Four-Wavevector Transformation, Doppler Factor <code>δ_D</code>, and Möbius Aberration</h3>
+<p>In quantum electrodynamics, a monochromatic photon of energy <code>E = ħ ω</code> propagating along unit 3-vector <code>n̂</code> in frame <code>S</code> carries a null 4-momentum <code>p^μ = ħ k^μ</code>, where the <strong>null 4-wavevector</strong> is <code>k^μ = (ω / c, (ω / c) n̂)</code> (<code>k_μ k^μ = -(ω/c)² + |k⃗|² = 0</code>). Consider an astrophysical source (for instance, a relativistic plasma knot in an active galactic nucleus jet) moving through the observatory rest frame <code>S</code> at velocity <code>v⃗ = β c x̂</code> (<code>4</code>-velocity <code>u_src^μ = γ (c, β c, 0, 0)</code>) and emitting photons that travel toward Earth along angle <code>θ</code> relative to the jet velocity vector <code>x̂</code> (<code>n̂ = (cos θ, sin θ, 0)</code>).</p>
+<p>In the source's co-moving rest frame <code>S'</code>, the emitted photon frequency <code>ω_src = -u_src,μ k^μ</code> is a Lorentz scalar contraction! Evaluating <code>-u_src,μ k^μ</code> directly in observatory coordinates <code>S</code> yields the exact <strong>relativistic Doppler shift</strong>:</p>
+<pre><code>Invariant Scalar Derivation of the Relativistic Doppler Factor δ_D:
+  ω_src = -η_μν u_src^μ k^ν
+        = - [ (-1)(γ c)(ω_obs / c) + (+1)(γ β c)((ω_obs / c) cos θ) ]
+        = γ ω_obs (1 - β cos θ)
+
+  Relativistic Kinematic Doppler Factor δ_D:</code></pre>
+    <div class="purchase-callout" style="font-family:'Segoe UI',sans-serif;">
+      <strong>End of Free Sample Preview.</strong> The complete 14-chapter commercial monograph (176,069 words) is published by <strong>Nguyen Van Kien (Kien Tech Publishing)</strong> on Google Play Books (<strong>Catalog #KTP-2026-07</strong>) and available for direct institutional licensing via <a href="mailto:ngay29t9@gmail.com">ngay29t9@gmail.com</a>.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>© 2026 Nguyen Van Kien (Nguyễn Văn Kiên) — Kien Tech Publishing.</strong> All worldwide digital &amp; print rights reserved.<br/>
+      Official Publisher &amp; Rights Contact: <a style="color:#fde68a;" href="mailto:ngay29t9@gmail.com">ngay29t9@gmail.com</a>
+    </div>
+    <div>
+      Google Play Books Partner Center Publisher ID: <strong>10961800533626261157</strong><br/>
+      <a style="color:#93c5fd;" href="../verification.html">Copyright &amp; Imprint Verification Certificate</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
